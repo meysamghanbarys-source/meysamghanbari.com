@@ -1,0 +1,287 @@
+{
+  "id": "atlas-012",
+  "title": "Recovering utility communications after a fiber cut",
+  "slug": "recovering-utility-communications-after-a-fiber-cut",
+  "type": "Backup connectivity",
+  "industry": "telecommunications",
+  "family": "Service continuity",
+  "tags": [
+    "network resilience",
+    "utilities"
+  ],
+  "scope": "civilian",
+  "published": "2026-11-29",
+  "reviewed": "2026-11-29",
+  "orbits": [
+    "LEO",
+    "MEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite communications"
+  ],
+  "dek": "When an office loses its fiber connection, a dispatcher still needs to send a work order and receive the crew’s acknowledgment. A satellite backup earns its place if both messages get through within the utility’s deadline, including when the office is running on batteries.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "An electricity or water utility’s communications manager, with the dispatch supervisor who owns the recovery deadline."
+    },
+    {
+      "label": "Decision",
+      "value": "Which offices need a second connection, how long must it run on local power, and which tasks must it carry?"
+    },
+    {
+      "label": "Measure",
+      "value": "Time from loss of the primary link to the first acknowledged work order, battery runtime at measured load, and bytes used over a shift."
+    },
+    {
+      "label": "First purchase",
+      "value": "Request a location-specific price for one terminal, standby service, installation and support. A published US backup offer has a 24-month commitment. [2]"
+    }
+  ],
+  "problem": [
+    "Imagine an office where the desk phones and work-order system share the same fiber connection. A second contract offers little protection if both lines leave through the same damaged duct. A satellite terminal gives the office a radio path off the premises. The dispatch application, the office equipment and the route beyond the satellite gateway must also work.",
+    "Virginia’s review of Hurricane Helene reports that Appalachian Power invested in Starlink radios and used them in subsequent events. This documents a utility buyer and a reason to carry alternate communications. The report supplies no measured recovery time for an office fiber cut. The pilot below measures that separately. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Define a successful exchange",
+      "text": "Use a test work order with a unique reference. Record when the dispatcher sends it and when a colleague acknowledges it from a separate location. Repeat on the normal connection to establish a baseline. A router’s status light alone cannot confirm delivery."
+    },
+    {
+      "title": "Follow the radio path",
+      "text": "The terminal’s modem encodes the message onto a radio carrier. Its antenna directs the uplink to the satellite. A communications payload receives the signal and relays it toward a gateway. The carrier’s ground network forwards the packets to the application. The acknowledgment makes the reverse journey. HYLAS-1 illustrates how a flexible payload allocates bandwidth and power among regional beams. [3]"
+    },
+    {
+      "title": "Measure what survives the switch",
+      "text": "Time the loss of the primary test connection, the first traffic on the satellite path and the remote user’s first acknowledgment. An application may require a fresh sign-in after the connection changes. Count missing or repeated orders using the reference on each message."
+    },
+    {
+      "title": "Check the return to fiber",
+      "text": "Restore the test connection and repeat the exchange in both directions. Record any second interruption, queued messages and data usage. Give the supervisor a one-page record showing the longest observed interruption and which tasks needed a manual retry."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "At the office",
+      "text": "A working installation needs a clear sky view, a weather-rated mount and cable, a modem, a router that can use either connection, and backup power for the full chain. Starlink lists an electronic phased-array antenna and average power of 75–100 W for its Standard unit. Measure the installed load, including separate office equipment. [4]"
+    },
+    {
+      "title": "On the spacecraft",
+      "text": "A hosted relay would need compatible antennas, a receiver, a frequency conversion or on-board processing stage and a transmitter. Its host must supply pointing, electrical power and heat rejection. HYLAS-1 flew a flexible broadband payload. SES’s O3b mPOWER illustrates how a service can allocate beams to different regions from medium orbit. [3] [5]"
+    },
+    {
+      "title": "On the ground",
+      "text": "Ask the operator which gateway and onward carrier serve the region, what happens if that gateway loses power, and how a customer reaches support during an outage. Test the actual office application with both ends independently powered. An ordinary internet speed test cannot establish that a dispatcher can complete a work order."
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Commercial service used by a named utility",
+      "geometry": "Satellites move across the sky, so the terminal needs a sufficiently open view across its tracking area. [1] [4]",
+      "performance": "The shorter radio path reduces propagation delay. Trees, roofs and interruptions during handover can still affect the application.",
+      "decision": "Test the permanent mounting location and the longest observed interruption across repeated exchanges."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Commercial managed connectivity",
+      "geometry": "SES began commercial O3b mPOWER service in 2024. Its satellites operate at about 8,000 km. [5]",
+      "performance": "A longer path than LEO adds propagation time. A site needs a supported footprint, compatible tracking equipment and handovers as satellites move.",
+      "decision": "Request a managed-service quote and coverage confirmation when several offices or an aggregation site justify the equipment."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Flight-proven broadband relay",
+      "geometry": "A geostationary spacecraft remains in one apparent direction. HYLAS-1 illustrates regional Ka-band coverage. [3]",
+      "performance": "At roughly 35,786 km altitude, four vertical ground-to-space legs give a theoretical floor of about 0.48 seconds for a round trip via a gateway. Slant range, processing and terrestrial routing add delay.",
+      "decision": "A fixed dish can suit short acknowledged messages. Test interactive applications against the actual response-time requirement."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy backup connectivity",
+      "headline": "US$39.99 per month for service, plus equipment",
+      "unit": "US dealer listing checked 29 November 2026 · one business site",
+      "detail": "Ignite Services Group lists a Hughesnet continuity plan with 2 GB per month and a 24-month commitment. The lease adds $19.99 per month and a $99.99 setup fee. At those rates the two-year total is $1,539.51 before tax, nonstandard installation, backup power or extra data. The monthly service price assumes bank-account payment. Confirm eligibility, excess-data treatment and current terms in writing. [2]"
+    },
+    {
+      "model": "Host a communications payload",
+      "headline": "A relay for this utility would require a custom quote",
+      "unit": "Historical US dollars · constellation-wide hosting agreement",
+      "detail": "Iridium’s 2023 annual report records $200 million in agreed hosting fees for Aireon aircraft receivers and about $23.5 million per year for power and data. The receivers serve civil aviation. A two-way broadband relay also needs uplink and downlink capacity, spectrum arrangements and gateways. This contract illustrates the fees that can sit outside hardware procurement. A comparable relay price and minimum order were unavailable. [6]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$3 billion historical constellation upgrade",
+      "unit": "US dollars · completed Iridium NEXT program · 2019",
+      "detail": "Iridium’s figure covered a network upgrade in space and on the ground, including deployment. It cannot be used as the price of one satellite or one launch. One dedicated LEO satellite has gaps between passes. For continuous coverage, procure the required constellation or contracted capacity during gaps. A turnkey utility mission price and separate launch quote were unavailable. [7]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 37.54,
+      "longitude": -77.44,
+      "reason": "Virginia’s regulator documented Appalachian Power’s investment in satellite radios after Helene. A regional utility could use a dispatch office to test whether the same class of service meets its own restoration deadline. The map marker gives state-level context. [1]"
+    },
+    {
+      "country": "New Zealand",
+      "iso": "NZ",
+      "latitude": -40.34,
+      "longitude": 175.87,
+      "reason": "After Cyclone Gabrielle, Tararua District Council documented Starlink equipment for community emergency communications hubs. These are public recovery facilities. A local water utility considering an office pilot would need its own power plan, installation and service agreement. [8]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Appalachian Power and Starlink",
+      "status": "Reported field use",
+      "text": "Virginia’s regulator records radio use in later events. Ask a bidder for an office-level trial that captures message delivery and power consumption under the proposed subscription. [1] [4]"
+    },
+    {
+      "name": "SES O3b mPOWER",
+      "status": "Commercial MEO network",
+      "text": "Commercial service began in April 2024. Capacity and pricing for a utility site depend on coverage, terminal and contract. Request a written offer for the named location. [5]"
+    },
+    {
+      "name": "ESA and HYLAS-1",
+      "status": "Flown GEO payload example",
+      "text": "ESA describes adaptive bandwidth and power allocation on a regional broadband satellite. The mission documents the engineering approach. Obtain a current site-specific service offer from a carrier. [3]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Size the battery for the whole office task",
+      "text": "For illustration, assume 100 W for the terminal and 20 W for separate equipment. Four hours requires 480 Wh at the load. With 85% conversion efficiency and 80% usable battery capacity, the nominal battery needs about 706 Wh before temperature, aging or other devices. Measure the dispatcher’s workstation separately and include it if required. [4]"
+    },
+    {
+      "title": "Ask what two routes still share",
+      "text": "A satellite route bypasses the local fiber cut. Both paths may still reach the same unavailable application, depend on the same sign-in service or draw from the same empty office battery. Test the dispatch team’s offline procedure as well as the alternate connection."
+    },
+    {
+      "title": "Budget for a bad day",
+      "text": "Rain can weaken a high-frequency radio link, and trees can obstruct the terminal’s view. A large software update can also use a small standby allowance. Measure a representative shift with routine background traffic present, and check what priority applies once the allowance is used. [2] [3] [4]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose one office and agree on the deadline",
+      "text": "At a training desk, ask dispatch staff to nominate two essential tasks, such as assigning a crew and receiving its acknowledgment. Agree on maximum recovery time and required hours on batteries before testing. Use synthetic work orders and an independent recipient."
+    },
+    {
+      "title": "Run the same exercise on different shifts",
+      "text": "Use an isolated office test connection. Run repeated primary-to-satellite and satellite-to-primary transitions, including one battery-only session. Log delivery time, missed or duplicate acknowledgments, bytes transferred and measured energy use. Record sky conditions. Report the worst result and the number of trials."
+    },
+    {
+      "title": "Price the decision",
+      "text": "For a November 2026 planning example, assume 12 staff hours at $75/hour and $100 for local travel, or $1,000 before equipment or service. If the dealer’s two-year lease terms apply, adding that contract brings the example to $2,539.51 before tax, battery and nonstandard work. Ask for demonstration equipment or a trial agreement before authorizing a full term. [2]"
+    }
+  ],
+  "conclusion": [
+    "Buy the service that can deliver an acknowledged work order from the chosen office for the required hours on backup power. Put the observed recovery time, standby allowance and full contract price side by side before approving the second site."
+  ],
+  "sources": [
+    {
+      "publisher": "Virginia State Corporation Commission",
+      "title": "Utility preparation for and response to Hurricane Helene",
+      "date": "September 2024 event review",
+      "url": "https://pxl-sccvirginiagov.terminalfour.net/prod01/channel_3/media/sccvirginiagov-home/regulated-industries/utility-regulation/responsibilities/Preparation-For-and-Response-To-September-2024-Hurricane-Helene.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "Ignite Services Group, authorized Hughesnet sales partner",
+      "title": "Business Internet Continuity service and lease terms",
+      "date": "US listing checked 29 November 2026",
+      "url": "https://satelliteforinternet.com/backup-business-internet/",
+      "id": 2
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Hylas-1 advances European telecom technology",
+      "date": "Mission record",
+      "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Hylas-1_advances_European_telecom_technology",
+      "id": 3
+    },
+    {
+      "publisher": "Starlink",
+      "title": "Standard terminal specification sheet",
+      "date": "Consulted November 2026",
+      "url": "https://www.starlink.com/public-files/specification_sheet_standard.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "SES",
+      "title": "O3b mPOWER system factsheet",
+      "date": "December 2024",
+      "url": "https://www.ses.com/sites/default/files/2024-12/SES_O3bmPOWER_PressFactsheet_Dec2024_EN.pdf",
+      "id": 5
+    },
+    {
+      "publisher": "Iridium Communications",
+      "title": "2023 annual report, Aireon hosting and service fees",
+      "date": "Financial year 2023",
+      "url": "https://investor.iridium.com/download/2023_Iridium_Annual_Report.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "Iridium Communications",
+      "title": "Completion of the Iridium NEXT constellation upgrade",
+      "date": "6 February 2019",
+      "url": "https://investor.iridium.com/2019-02-06-Iridium-Declares-Victory-3-Billion-Satellite-Constellation-Upgrade-Complete",
+      "id": 7
+    },
+    {
+      "publisher": "Tararua District Council",
+      "title": "Starlink for community emergency communications",
+      "date": "Cyclone Gabrielle recovery record",
+      "url": "https://www.tararuadc.govt.nz/services/emergency-management/cyclone-gabrielle/recovery/starlink",
+      "id": 8
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Utility repairs in Oklahoma",
+      "alt": "Two utility workers in hard hats handle a line among fallen branches in Oklahoma.",
+      "caption": "Caddo Electric Cooperative crews working in Oklahoma in May 2010. The photograph shows the field work a dispatcher supports.",
+      "source": "https://commons.wikimedia.org/wiki/File:FEMA_-_44314_-_Utility_Equipment_and_workers_in_Oklahoma.jpg",
+      "credit": "Win Henderson / FEMA. Resized and converted to WebP.",
+      "rights": "US federal public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:FEMA_-_44314_-_Utility_Equipment_and_workers_in_Oklahoma.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/oklahoma-utility-repair-480.webp",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "src": "/images/atlas/oklahoma-utility-repair-900.webp",
+          "width": 900,
+          "height": 598
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A Starlink user terminal",
+      "alt": "A rectangular Starlink antenna on a short post above a corrugated roof.",
+      "caption": "The user antenna is one link in the path from the dispatch desk to a colleague. The modem, router and office devices also need power.",
+      "source": "https://commons.wikimedia.org/wiki/File:Antenne_Starlink.jpg",
+      "credit": "AdamLynnMcGill007. Resized and converted to WebP.",
+      "rights": "CC0 1.0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "files": [
+        {
+          "src": "/images/atlas/starlink-user-antenna-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/starlink-user-antenna-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    }
+  }
+}
