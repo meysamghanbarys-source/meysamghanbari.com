@@ -1,0 +1,293 @@
+{
+  "id": "atlas-013",
+  "title": "Prioritizing vegetation inspections along power lines",
+  "slug": "prioritizing-vegetation-inspections-along-power-lines",
+  "type": "Maintenance screening",
+  "industry": "energy-infrastructure",
+  "family": "Networks and utilities",
+  "tags": [
+    "power distribution",
+    "vegetation"
+  ],
+  "scope": "civilian",
+  "published": "2026-11-30",
+  "reviewed": "2026-11-30",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging",
+    "Stereo photogrammetry"
+  ],
+  "dek": "Which stretch of overhead line should a vegetation crew inspect first? A pair of satellite images can reveal where tree crowns have grown toward a line. A field measurement resolves the distance that matters before a utility orders work.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "The vegetation manager at an electricity distribution utility. UK Power Networks tested satellite screening against field measurements in its Satelline project. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Assign the next available inspection crew to spans where crown growth or measurement uncertainty could change the maintenance decision."
+    },
+    {
+      "label": "Deliverable",
+      "value": "A ranked list of spans with image dates, an estimated crown envelope, uncertainty and a reason for each referral."
+    },
+    {
+      "label": "First purchase",
+      "value": "Request an archive stereo sample over a previously surveyed route, with permission to share derived work orders with contractors. Ask for the price of both views and of unsuccessful or cloudy collections. [2] [3]"
+    }
+  ],
+  "problem": [
+    "Two spans can look equally green from above. On one, shrubs stay well below the wires. On the other, a tall crown leans toward the outside conductor. A vegetation manager with one crew available needs to know which site deserves a visit and where the evidence is too weak to defer one.",
+    "UK Power Networks and Boston Consulting Group tested a satellite-based approach to planning trimming. The utility reports comparing estimated clearance with laser measurements in the field. Its project page describes a trial and consideration of wider deployment. A buyer can reproduce that comparison on its own terrain before changing inspection intervals. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Start with the span and its history",
+      "text": "Work in the utility’s own asset system. Join each span to its last ground survey, pruning date and conductor model. Retain coordinate reference systems and survey dates. A recorded centerline alone omits the outer wires, their height and the sag between supports."
+    },
+    {
+      "title": "Identify the crown in two views",
+      "text": "A passive optical imager measures sunlight reflected from leaves and surrounding ground. Red and near-infrared reflectance help separate leafy cover from other surfaces. Obtain two views from different angles. Match crown features between them and intersect the viewing rays to estimate surface elevation. Airbus documents this stereo method with Pléiades Neo. [2]"
+    },
+    {
+      "title": "Put crown and conductor in the same frame",
+      "text": "Register the crown surface and utility survey to stable features. Use a common vertical datum. Subtract a validated bare-earth model when tree height above ground is needed. For clearance screening, compare the crown surface directly against the utility’s three-dimensional conductor envelope. Keep image alignment, canopy reconstruction and conductor-model errors visible."
+    },
+    {
+      "title": "Rank visits and close the loop",
+      "text": "Suppose the modeled gap is 2.5 m and plausible combined uncertainty is ±1 m. The implied range is 1.5–3.5 m. If the utility’s own inspection trigger lies inside that interval, send the span for review. The numbers illustrate a decision rule. The authorized inspector records the measured gap, cause of disagreement and work disposition. [1]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify a stereo acquisition",
+      "text": "Request overlapping high-resolution panchromatic views, multispectral bands for crown classification, acquisition times and camera geometry. Ask how oblique viewing changes apparent crown position, shadows and usable overlap along the corridor. Airbus supplies a real Pléiades Neo tri-stereo sample for testing reconstruction software. [2] [4]"
+    },
+    {
+      "title": "Design a hosted payload around paired views",
+      "text": "An optical telescope, detector, stable pointing, accurate timing and orbit knowledge must support the desired stereo geometry. The host needs sufficient maneuvering time, power, thermal stability, storage and downlink. Negotiate priority for the second view and the replacement policy if cloud hides a critical section. [2]"
+    },
+    {
+      "title": "Keep the ground pipeline auditable",
+      "text": "Deliver the two source dates, terrain and surface models, alignment residuals and per-span quality flags with the ranked work list. Preserve missing observations as missing. A practical alternative for difficult spans is a qualified field survey or a utility-approved airborne lidar survey. [1]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Commercial high-resolution stereo",
+      "geometry": "A low-orbit imaging satellite can observe a corridor from different angles. Airbus offers an acquired Pléiades Neo tri-stereo example. [4]",
+      "performance": "Parallax supports a canopy surface where both images resolve the same crowns. Clouds, slope and shadow can prevent a match.",
+      "decision": "Buy a representative sample and compare its ranked spans with independent field measurements."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Unverified for individual crowns here",
+      "geometry": "At a fixed angular resolution the ground sample grows with range. Stereo also needs two well-separated, accurately known viewing geometries.",
+      "performance": "A payload sized for a low orbit would lose crown detail at a greater distance. A proposed provider must demonstrate the required resolution and vertical accuracy.",
+      "decision": "Require acquired stereo samples at the contracted geometry before considering a hosted instrument."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional weather context",
+      "geometry": "From geostationary orbit a weather sensor repeatedly sees a broad region from much the same angle.",
+      "performance": "Frequent views can help schedule a cloud-free survey. A single fixed viewpoint gives little stereo baseline, and weather imagery lacks branch-level detail.",
+      "decision": "Use regional cloud context for collection planning and low-orbit stereo or local surveys for inspection ranking."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy imagery or a managed inspection list",
+      "headline": "Archive imagery starts at US$15 for 1 km²",
+      "unit": "SkyFi published entry prices checked 30 November 2026",
+      "detail": "New imagery starts at $200 for a 25 km² minimum. The platform enlarges undersized orders to the applicable minimum. These are starting prices for imagery. A long narrow route may require multiple order areas. Obtain a quote for matched stereo, cloud terms, elevation processing, contractor rights and field verification. A managed per-span price was unavailable. [3]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$127.7 million in reported GEDI project costs",
+      "unit": "NASA project benchmark as of May 2023",
+      "detail": "GEDI flew a laser altimeter on the International Space Station. NASA’s inspector general reported the whole project cost, without a standalone hosting tariff. Its scientific footprint sampling differs from a continuous stereo survey. A commercial host must separately price integration, launch allocation, repeat viewing rights, data return and operations. No public minimum term or comparable utility quote was verified. [5] [6]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$839 million historical planned Landsat 9 life-cycle cost",
+      "unit": "NASA program estimate reported in 2021",
+      "detail": "Landsat 9 is a medium-resolution observatory. This figure illustrates the scope of a mission budget and provides no price for a submeter stereo spacecraft. NASA separately announced approximately $153.8 million in launch-service and related costs. Adding that figure to the life-cycle estimate would double-count launch scope. Request a priced telescope, bus, integration, launch, ground service, operations and disposal plan. [7] [8]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 52.2,
+      "longitude": 0.12,
+      "reason": "UK Power Networks’ Satelline trial provides a named buyer and a field-validation precedent for British distribution networks. A second operator would need to test its own tree species, survey geometry and maintenance criteria. [1]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -33.87,
+      "longitude": 151.21,
+      "reason": "Essential Energy describes managing vegetation near lines in areas of bushfire risk through its Clear to Sky program. That establishes a maintenance decision in New South Wales. Satellite inspection ranking is a proposed pilot for this setting. [9]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "UK Power Networks · Satelline",
+      "status": "Utility field trial",
+      "text": "The utility used independent laser measurements to check its estimates. Request error distributions by slope and canopy type before applying a trial result to another network. [1]"
+    },
+    {
+      "name": "Airbus · Pléiades Neo",
+      "status": "Acquired commercial stereo imagery",
+      "text": "Airbus publishes a tri-stereo dataset over Marseille. It demonstrates that multiple views are available. A forested corridor needs its own validation because smooth or shaded crowns can be hard to match. [2] [4]"
+    },
+    {
+      "name": "NASA and University of Maryland · GEDI",
+      "status": "Flown space-station lidar",
+      "text": "GEDI sends laser pulses and times the reflected energy from different levels of vegetation and ground. A footprint samples a patch of forest. Gaps between tracks leave spans unobserved, so the measurements provide ecological context alongside continuous imagery. [5] [6]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Canopy height and clearance answer different questions",
+      "text": "A short tree uphill can be closer to a wire than a taller tree downhill. Crown height relative to soil alone misses lateral separation, leaning stems, conductor sag and movement. Use three-dimensional geometry and leave the final clearance decision to the utility’s qualified inspection process. [1] [2]"
+    },
+    {
+      "title": "A missing crown is an inspection outcome",
+      "text": "Cloud, deep shadow, seasonal leaf loss and fine branches can hide the nearest vegetation. Mark a segment for another view or a field visit when the nearest surface is unresolved. Keep these cases in the evaluation denominator."
+    },
+    {
+      "title": "A newer map can contain older evidence",
+      "text": "Record the observation date for each span. A recent report assembled from old imagery can miss later storm damage or pruning. Use the applicable utility response procedure for fresh reports and require the vendor to show how quickly its work list incorporates them."
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Select a route with a recent survey",
+      "text": "For an illustrative pilot, select 60 authorized spans across level ground, steep terrain and recently pruned sections. Freeze the reference survey and the utility’s inspection criteria. Have the image analyst rank all spans without access to field judgments. Include apparently low-risk spans in the independent check."
+    },
+    {
+      "title": "Measure the value of each crew visit",
+      "text": "For a fixed allowance of 15 priority visits, compare the number of field-confirmed referrals with a list based only on time since pruning. Check the entire validation set for missed cases. Report misses, unnecessary referrals and unobservable spans separately. Record signed distance error where both methods actually measured the same crown."
+    },
+    {
+      "title": "Separate pilot labor from imagery",
+      "text": "A November 2026 planning allowance of 24 analyst hours at $80 and two crew-days at $750 per day totals $3,420 before imagery, travel, taxes and any additional field days. These are assumptions. Request the stereo and repeat-collection quote against the actual route. Expand only if the utility meets its agreed missed-case limit and gains enough confirmed referrals per crew-day. [3]"
+    }
+  ],
+  "conclusion": [
+    "A useful bid delivers a dated inspection list with enough evidence for a crew supervisor to challenge it. Ask the vendor to show one correctly prioritized span, one missed crown and one case it could not measure. The handling of those last two cases determines how much responsibility the utility can give the screening service."
+  ],
+  "sources": [
+    {
+      "publisher": "UK Power Networks",
+      "title": "Satelline project and field validation",
+      "date": "Project record",
+      "url": "https://innovation.ukpowernetworks.co.uk/projects/satelline",
+      "id": 1
+    },
+    {
+      "publisher": "Airbus",
+      "title": "How Pléiades Neo stereo imagery reconstructs surfaces",
+      "date": "Technical reference",
+      "url": "https://space-solutions.airbus.com/expert-answers/from-orbit-to-3d/",
+      "id": 2
+    },
+    {
+      "publisher": "SkyFi",
+      "title": "How imagery pricing and minimum areas work",
+      "date": "Reviewed 30 November 2026",
+      "url": "https://skyfisupport.zendesk.com/hc/en-us/articles/53816475914388-How-does-your-pricing-work",
+      "id": 3
+    },
+    {
+      "publisher": "Airbus",
+      "title": "Pléiades Neo tri-stereo sample over Marseille",
+      "date": "Acquired sample dataset",
+      "url": "https://space-solutions.airbus.com/imagery/sample-imagery/pleiades-neo-tri-stereo-marseille-france/",
+      "id": 4
+    },
+    {
+      "publisher": "NASA",
+      "title": "Global Ecosystem Dynamics Investigation",
+      "date": "Mission record",
+      "url": "https://science.nasa.gov/mission/gedi/",
+      "id": 5
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, GEDI project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Landsat 9 planned life-cycle cost",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 launch services contract",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 8
+    },
+    {
+      "publisher": "Essential Energy",
+      "title": "Bushfire mitigation and the Clear to Sky program",
+      "date": "Program description",
+      "url": "https://engage.essentialenergy.com.au/bushfire-mitigation-projects",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Forest clearing in the Western Ghats",
+      "alt": "A long clearing crosses a forested hillside in India’s Western Ghats.",
+      "caption": "The edge of a power-line clearing in the Western Ghats. A crew can inspect a short stretch of this boundary even when imagery covers an entire hillside.",
+      "source": "https://commons.wikimedia.org/wiki/File:Powerline_and_clearing_underneath_bisecting_the_forest_JEG1043_a.jpg",
+      "credit": "PJeganathan. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/western-ghats-forest-corridor-480.webp",
+          "width": 480,
+          "height": 720
+        },
+        {
+          "src": "/images/atlas/western-ghats-forest-corridor-900.webp",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Assembling the GEDI laser instrument",
+      "alt": "Technicians integrate GEDI’s optical bench and instrument housing in a cleanroom.",
+      "caption": "GEDI measures forest structure from the International Space Station. Its sampled laser footprints illustrate why a canopy-height measurement can miss an individual span.",
+      "source": "https://commons.wikimedia.org/wiki/File:GEDI_(GSFC_20180424_GEDI_06211).jpg",
+      "credit": "Barbara Lambert / NASA Goddard Space Flight Center. Resized and converted to WebP.",
+      "rights": "NASA public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:GEDI_(GSFC_20180424_GEDI_06211).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/gedi-forest-instrument-480.webp",
+          "width": 480,
+          "height": 719
+        },
+        {
+          "src": "/images/atlas/gedi-forest-instrument-900.webp",
+          "width": 900,
+          "height": 1349
+        }
+      ]
+    }
+  }
+}
