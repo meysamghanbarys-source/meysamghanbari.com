@@ -1,0 +1,314 @@
+{
+  "id": "atlas-014",
+  "title": "Guiding farm machinery along repeatable rows",
+  "slug": "guiding-farm-machinery-along-repeatable-rows",
+  "type": "Guidance",
+  "industry": "navigation-geospatial",
+  "family": "Equipment guidance",
+  "tags": [
+    "machine guidance",
+    "precision agriculture"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-01",
+  "reviewed": "2026-12-01",
+  "orbits": [
+    "MEO",
+    "GEO"
+  ],
+  "technologies": [
+    "GNSS",
+    "Real-time kinematic positioning"
+  ],
+  "dek": "A planter leaves straight rows in spring. Weeks later, a cultivator must follow them closely enough to clear the plants. For a grower buying satellite guidance, the decisive measurement is the sideways error of the tool on its return pass.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A grower, cooperative machinery manager or contractor using more than one tractor on the same rows. Western Australian grower Gary Lang’s experience at Wickepin documents the value of returning to established traffic lanes. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Choose corrections and steering equipment that keep the implement inside the available row margin after a restart, a change of tractor and a return on another day."
+    },
+    {
+      "label": "Measure",
+      "value": "Cross-track error at the working tool, time until a usable solution returns, and minutes of field work lost while waiting for corrections."
+    },
+    {
+      "label": "First purchase",
+      "value": "If the tractor already has a compatible receiver and steering system, price the correction activation on its own. A US seller lists a one-year StarFire 7000/7500 SF-RTK activation at $1,499. [2]"
+    }
+  ],
+  "problem": [
+    "A tractor can follow the cab display exactly while a trailing implement slides downhill. A contractor can also plant straight rows with one machine and miss them with another if the machines interpret a saved line differently. Either error can matter more than the receiver specification.",
+    "In the Wickepin case study, established tramlines influenced the grower’s willingness to change machinery widths. A buyer making that decision needs evidence about the whole fleet: which implements share a working width, which machines can import the same line, and whether the actual wheel or tool returns to that line months later. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Record the planting line",
+      "text": "Save the reference line, its coordinate frame, the correction source and the measured lateral offsets of the antenna, hitch and implement. Mark independent check locations near both ends of a representative pass. Keep the marks and original line available for the return visit."
+    },
+    {
+      "title": "Measure position at the antenna",
+      "text": "Navigation satellites transmit precisely timed codes, carrier waves and orbit information. Code travel time gives an apparent distance that includes clock and propagation errors. Multi-frequency measurements help remove ionospheric delay. Carrier phase measures fractional cycles very precisely, but the receiver must also resolve the unknown whole cycles. [3] [4]"
+    },
+    {
+      "title": "Deliver corrections",
+      "text": "For local real-time kinematic positioning (RTK), a reference receiver at known coordinates supplies observations to the moving receiver by radio or a network connection. The rover uses common satellite observations to estimate a relative position. A commercial satellite-delivered correction service uses a different delivery path and compatible receiver activation. Record solution status, correction age and interruptions for the specific product tested. [2] [3]"
+    },
+    {
+      "title": "Steer and check the tool",
+      "text": "The controller combines position and heading with vehicle geometry, compares the estimated path with the saved line and commands steering. Measure the tool mark perpendicular to the original row. Compare uphill and downhill runs and reverse direction to expose an offset that changes sign. Keep the operator responsible for supervision."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "On the tractor",
+      "text": "The purchase may include a multi-frequency receiver, roof antenna, in-cab display, steering actuator and vehicle-specific brackets or interfaces. Check the exact tractor model, implement geometry, line-transfer format and correction entitlement. A second tractor can require a second activation. Ask which licences move with the receiver. [2] [5]"
+    },
+    {
+      "title": "In orbit",
+      "text": "Galileo’s navigation payload uses stable atomic clocks, signal generation and an Earth-facing transmit antenna. A dedicated navigation service also needs accurate orbit determination and synchronized time. A hosted correction transmitter can relay ground-generated updates on a compatible frequency. It still needs a host with coverage, power and uplink access. [4] [6]"
+    },
+    {
+      "title": "On the ground",
+      "text": "A reference station needs stable coordinates, an antenna with a clear view and data delivery to the field. For a regional service, ask who monitors the network and reports interruptions. Log firmware, correction source and base coordinates when replacing equipment. Moving a local base without preserving its reference can shift every saved row. [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "MEO",
+      "status": "Operational navigation constellations",
+      "geometry": "GPS satellites orbit at about 20,200 km. Multiple satellites in different directions supply the timing geometry used by a moving receiver. [7]",
+      "performance": "A precise antenna solution also requires suitable signals, correction availability and a consistent frame. Steering response and implement drift add their own errors.",
+      "decision": "Use existing compatible constellations as the baseline. Check return-pass performance under local conditions."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Operational augmentation architecture",
+      "geometry": "A geostationary transmitter remains in roughly one direction in the local sky. The FAA’s WAAS uses ground monitoring, uplinks and geostationary broadcasts. [8]",
+      "performance": "A GEO relay can distribute corrections over a region. The field still needs a clear view in that direction and enough navigation signals. WAAS aviation service and a farm RTK subscription have different specifications.",
+      "decision": "Ask the farm supplier which correction coverage and recovery behavior apply at each field."
+    },
+    {
+      "orbit": "LEO",
+      "status": "Navigation demonstration",
+      "geometry": "ESA launched the first two Celeste low-orbit navigation demonstrators in 2026. Their movement changes viewing geometry quickly. [9]",
+      "performance": "A short individual pass and changing satellites require coverage, handover and compatible receivers for continuous field work. A demonstration alone supplies no farm service commitment.",
+      "decision": "Keep LEO outside the planting-season purchase unless a supplier demonstrates support and repeatability on the farm’s own receivers."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy correction data",
+      "headline": "US$1,499 for a one-year SF-RTK activation",
+      "unit": "US independent seller · one compatible receiver · checked 1 December 2026",
+      "detail": "Ag Innovation lists one year on a StarFire 7000 or 7500 receiver. Confirm the serial number, service region, activation dates and renewal price. The listing covers the activation. Budget separately for the receiver, steering hardware, implement guidance, installation and taxes. [2]"
+    },
+    {
+      "model": "Retrofit a tractor",
+      "headline": "US$6,799 listed for one FJD AT2 kit",
+      "unit": "US dealer hardware listing · checked 1 December 2026",
+      "detail": "Auburn Ag Products lists the AT2 RTK/SBAS auto-steer kit at this price, with shipping calculated separately. Confirm availability, vehicle-specific parts, correction source and commissioning. This is a separate equipment option. The Deere activation above applies to a different receiver family. [5]"
+    },
+    {
+      "model": "Host a correction transmitter",
+      "headline": "Custom quotation required",
+      "unit": "One regional payload and its operating term · December 2026",
+      "detail": "SES documented a civil augmentation contract covering payload construction, carriage on SES-15 and 11 years of operations. Ground uplink work was separately contracted. The report gives no standalone hosting price or transferable minimum order for an agricultural service. A cooperative would still need correction generation, receiver support and enough subscribing machines to cover those fixed costs. [6]"
+    },
+    {
+      "model": "Commission dedicated spacecraft",
+      "headline": "€1.47 billion for a 12-satellite Galileo design and production award",
+      "unit": "2021 design and production contract · illustrative USD conversion",
+      "detail": "ESA’s award illustrates production at constellation scale. At an assumed budget exchange rate of US$1.10 per euro, that contract would represent about US$1.62 billion across 12 spacecraft. This is a planning conversion of a production contract. Launch procurement, ground control and replenishment require separate budgets. A comparable turnkey farm mission or launch price was unavailable. A single spacecraft cannot continuously provide the independent ranges required for standalone navigation. Request full costs for clocks, ground control, deployment, operations and replacement before considering ownership. [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -32.78,
+      "longitude": 117.5,
+      "reason": "At Wickepin, Western Australia, GRDC’s case study describes Gary Lang’s use of controlled traffic and established tramlines. That makes line retention across machinery changes a concrete purchasing question. [1]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 41.59,
+      "longitude": -93.62,
+      "reason": "USDA reported that auto-steer or guidance was used on 58.4% of US corn acres in its 2016 survey and 54.5% of soybean acres in 2018. These historical national estimates establish a market for upgrades. They do not measure RTK adoption alone. The marker represents the Corn Belt. [11]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "GPS and Galileo",
+      "status": "Operational ranging infrastructure",
+      "text": "The constellations supply navigation signals. The farm chooses a correction and steering solution compatible with its receiver, vehicles and field operations. [4] [7]"
+    },
+    {
+      "name": "StarFire SF-RTK",
+      "status": "Commercial correction activation",
+      "text": "The one-year product is offered for specified StarFire receivers. Trial the cold start, a return to the same line after an interruption and transfer to the second machine before committing a fleet. [2]"
+    },
+    {
+      "name": "ESA Celeste",
+      "status": "In-orbit demonstration",
+      "text": "The first launches mark a navigation technology demonstration. A buyer should request an operational service specification and test receiver before assigning it responsibility for planting. [9]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Use the remaining crop margin",
+      "text": "In an illustrative 76 cm row spacing, a centered 60 cm working width leaves 8 cm to the center of the adjacent crop row on each side of the inter-row tool. Crop spread, tool movement and a safety margin consume that allowance. Establish the permitted error with the grower before testing."
+    },
+    {
+      "title": "Separate short-term precision from seasonal return",
+      "text": "Adjacent passes made minutes apart can agree while a stored line has moved relative to the crop after a base change, receiver update or recalibration. Include a later date and a second startup. Check independent ground marks instead of scoring the system against its own screen. [1] [3]"
+    },
+    {
+      "title": "Measure the difficult parts of the field",
+      "text": "Trees can block signals or cause reflected signals to reach the antenna. A side slope can shift the implement sideways while the tractor remains on line. Report the worst return pass and loss-of-correction intervals alongside typical performance. Keep an operator-approved fallback when the solution degrades. [3]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Make an independent reference",
+      "text": "Use one supervised tractor and implement on a marked trial strip before working a planted crop. Set a tolerance from crop width and tool geometry. Record independent transverse measurements at ten marked positions on level ground and a side slope. Preserve the same reference marks for every run."
+    },
+    {
+      "title": "Return after conditions change",
+      "text": "Repeat in both directions, after restarting the receiver, on another day and with the second contractor machine if relevant. Compare the median, the 95th percentile and the largest absolute tool displacement. Record how many passes exceeded the agreed tolerance and how long work paused while corrections recovered."
+    },
+    {
+      "title": "Calculate the break-even acreage",
+      "text": "For a December 2026 planning example, assume 12 staff hours at $60 per hour and $180 for field setup. With a $1,499 annual activation on existing compatible equipment, first-year trial and licence cost totals $2,399 before tax, fuel and hardware. At an assumed verified benefit of $4 per acre, the break-even area is about 600 acres. Substitute measured overlap, downtime and operating costs before expanding. [2]"
+    }
+  ],
+  "conclusion": [
+    "Ask the supplier to return a second machine to a row laid down by the first. A measured tool track, the lost working time and the full per-machine annual cost give the grower a basis for choosing between correction services or retaining the existing setup."
+  ],
+  "sources": [
+    {
+      "publisher": "Grains Research and Development Corporation",
+      "title": "Controlled traffic farming case studies of growers in Western Australia",
+      "date": "Grower field case studies",
+      "url": "https://grdc.com.au/__data/assets/pdf_file/0022/244039/GRDC-Controlled-Traffic-Farming-Case-Studies-of-Growers-in-Western-Australia.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "Ag Innovation",
+      "title": "StarFire 7000/7500 SF-RTK one-year activation",
+      "date": "US listing checked 1 December 2026",
+      "url": "https://aginnovationsales.com/collections/greenstar-starfire-activations/products/starfire-7000-7500-sf-rtk-1-year-activation",
+      "id": 2
+    },
+    {
+      "publisher": "NOAA National Geodetic Survey",
+      "title": "User guidelines for classical real-time GNSS positioning",
+      "date": "Version 2.0",
+      "url": "https://www.ngs.noaa.gov/PUBS_LIB/NGSRealTimeUserGuidelines.v2.0.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "European Space Agency, Navipedia",
+      "title": "Galileo system and navigation payload",
+      "date": "n.d.",
+      "url": "https://gssc.esa.int/navipedia/index.php?title=GALILEO_General_Introduction",
+      "id": 4
+    },
+    {
+      "publisher": "Auburn Ag Products",
+      "title": "FJD AT2 RTK/SBAS auto-steer kit",
+      "date": "US listing checked 1 December 2026",
+      "url": "https://auburnag.com/products/fjd-at2-rtk-sbas-auto-steer-kit",
+      "id": 5
+    },
+    {
+      "publisher": "SES",
+      "title": "2015 full-year results and civil hosted payload contract scope",
+      "date": "2016",
+      "url": "https://www.ses.com/sites/ses_v2/files/2016-11/SES_2015_Full_Year_Results.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "GPS.gov",
+      "title": "GPS space segment and orbits",
+      "date": "n.d.",
+      "url": "https://www.gps.gov/space-segment",
+      "id": 7
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "How the Wide Area Augmentation System works",
+      "date": "n.d.",
+      "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/waas/howitworks",
+      "id": 8
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Launch of the first two Celeste navigation demonstrators",
+      "date": "2026-03-28",
+      "url": "https://www.esa.int/media/about-us/directorates/resilience-navigation-and-connectivity/navigation/celeste/launch-of-esa-s-celeste-mission-1",
+      "id": 9
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Design and production contract for 12 Galileo satellites",
+      "date": "2021",
+      "url": "https://www.esa.int/Applications/Satellite_navigation/ESA_signs_contract_for_new_generation_of_Galileo",
+      "id": 10
+    },
+    {
+      "publisher": "USDA Economic Research Service",
+      "title": "Auto-steer and guidance use on US row crop acreage",
+      "date": "2023 publication",
+      "url": "https://ers.usda.gov/data-products/charts-of-note/106187",
+      "id": 11
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "At work in the tractor cab",
+      "alt": "A farmer operating a tractor in a field.",
+      "caption": "A field pass from the operator’s perspective. The farm measures repeatability at the implement when it returns to the same row.",
+      "source": "https://commons.wikimedia.org/wiki/File:Farmer_Driving_Tractor_in_Field_(48750760342).jpg",
+      "credit": "Michael Kunde / United Soybean Board. Resized and converted to WebP.",
+      "rights": "CC BY 2.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "files": [
+        {
+          "src": "/images/atlas/tractor-field-pass-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/tractor-field-pass-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Roof-mounted StarFire receiver",
+      "alt": "John Deere tractor with a StarFire receiver at the front of the cab roof.",
+      "caption": "A StarFire receiver mounted above the cab at a German field demonstration in 2010. The receiver measures the antenna position. Calibration relates that point to the implement.",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Deere_8295_R_with_StarFire_receiver.jpg",
+      "credit": "© bdk / Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "files": [
+        {
+          "src": "/images/atlas/tractor-roof-receiver-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/tractor-roof-receiver-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    }
+  }
+}
