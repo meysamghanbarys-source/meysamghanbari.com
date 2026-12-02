@@ -1,0 +1,300 @@
+{
+  "id": "atlas-015",
+  "title": "Finding wildfire hotspots between ground reports",
+  "slug": "finding-wildfire-hotspots-between-ground-reports",
+  "type": "Event detection",
+  "industry": "weather-hazards",
+  "family": "Fire and storms",
+  "tags": [
+    "wildfire",
+    "thermal hotspots"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-02",
+  "reviewed": "2026-12-02",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Thermal infrared sensing"
+  ],
+  "dek": "A fire duty officer sees a new heat detection before a caller reports smoke. Is it an unreported fire, a known burn or a hot industrial site? Satellite observations can shorten the time to that first check when the desk knows where the sensor looked and when the measurement reached it.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A civilian fire agency or a utility emergency desk buying an alert feed for a defined service area. NASA and the USDA Forest Service jointly provide FIRMS US/Canada for fire management. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Which new observation warrants a call to a local duty officer, camera check or comparison with an existing incident?"
+    },
+    {
+      "label": "What arrives",
+      "value": "A time-stamped thermal anomaly with a sensor identifier, pixel location and quality information. The point marks the center of the observed pixel. [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Replay a fire season with public observations. Pay for an additional feed only if it changes enough verification decisions before existing reports arrive. [1] [3]"
+    }
+  ],
+  "problem": [
+    "A camera may see smoke drifting away from a ridge while a thermal satellite measures radiation from a much smaller area on the ground. The two observations can corroborate the same event even when their map locations differ. Conversely, yesterday’s incident and a hot industrial facility can both produce detections on a new pass. The duty desk needs a short list of genuinely new observations to check. [2] [4]",
+    "Geoscience Australia operates DEA Hotspots to identify potential fire locations, while NASA and the USDA Forest Service provide a regional fire-monitoring service for the United States and Canada. Those services give a prospective buyer a practical baseline. The commercial question is how many additional incidents a supplier finds early enough to justify the extra verification work. [1] [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure emitted radiation",
+      "text": "A passive infrared detector measures radiance across a footprint. At about 4 micrometers a small hot source can contribute strongly even when cooler terrain occupies most of the pixel. NOAA’s ABI fire algorithm compares observations around 3.9 and 11.2 micrometers and uses surrounding pixels and cloud tests. Daylight reflection and opaque clouds complicate interpretation. [5]"
+    },
+    {
+      "title": "Turn pixels into observations",
+      "text": "Calibration converts detector readings to radiance. Orbit and pointing information locate each footprint. A contextual test flags unusual thermal contrast. VIIRS records acquisition time, confidence and nominal 375 m pixel centers. Actual scan and track dimensions vary. Store those fields with the observation so a map symbol never silently becomes a precise ignition coordinate. [2]"
+    },
+    {
+      "title": "Join observations to local reports",
+      "text": "Compare each candidate with recent detections, known incidents, prescribed burns and persistent heat sources. Keep successive satellite views linked to one event without discarding their original times. If a candidate remains unexplained, present the footprint and latest clear observation to the duty officer for independent verification. [2] [4]"
+    },
+    {
+      "title": "Preserve the event timeline",
+      "text": "Record the acquisition time, product availability, desk receipt, analyst review and first independent report. Suppose a sensor observed heat at 12:10, the desk received it at 12:27 and a caller reported smoke at 12:32. The feed arrived five minutes before the caller despite a 17-minute delivery delay. If the analyst opened it at 12:35, the desk gained no operational lead."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Select a payload suited to small hot sources",
+      "text": "VIIRS aboard NOAA polar satellites supplies 375 m active-fire detections. The imaging bands provide local detail while contextual tests and quality flags govern whether a detection is credible. A proposed fire instrument needs enough signal sensitivity for a small hot fraction and enough dynamic range for intense events. Ask for performance under specified background temperature, viewing angle and cloud conditions. [2] [5]"
+    },
+    {
+      "title": "Specify the spacecraft and downlink",
+      "text": "Size the optics and detector together for the required ground footprint and swath. Require stable pointing, time tagging, onboard calibration, storage and a downlink schedule. A spacecraft that sees an event but waits for a ground contact can deliver later than a coarser regional sensor. Ask for measured acquisition-to-delivery distributions by service region. [2] [6]"
+    },
+    {
+      "title": "Deliver a message the desk can verify",
+      "text": "The receiving system must retain sensor identity, footprint, quality flags, observation age and delivery status. Mark intervals with cloud, absent coverage or feed interruption. Keep a duplicate-detection rule and an audit link to the source image. A desk can then distinguish a quiet shift from one in which it received no usable observations. [1] [2]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational polar-orbit fire products",
+      "geometry": "VIIRS sees the region on discrete overpasses. Its fire pixels are nominally 375 m near nadir. [2]",
+      "performance": "Finer sampling can reveal a small hot fraction. A fire that starts just after a pass can go unseen until a later usable observation. NASA’s global three-hour near-real-time window starts at observation. [2]",
+      "decision": "Use polar data to refine or independently check regional alerts. Count gaps between usable passes over the buyer’s area."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom thermal mission only in this comparison",
+      "geometry": "Greater range enlarges the footprint for a fixed angular sample. A buyer would need a different aperture or sampling design to preserve the same ground detail.",
+      "performance": "A broader view does not ensure sensitivity to subpixel fires. No buyer-ready MEO fire-alert product with validated local performance was identified.",
+      "decision": "Require representative acquired images and a delivery record before pricing a host."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Operational GOES-18 regional fire product",
+      "geometry": "A geostationary imager repeatedly views the same region. In Mode 6, NOAA’s ABI scans the full disk every ten minutes and its continental sector every five minutes. [6]",
+      "performance": "ABI infrared samples are nominally 2 km at nadir and cover more ground toward the edge of view. Frequent observations help track persistence, but clouds and dilution by cool terrain can hide an event. [5] [6]",
+      "decision": "Check the actual sector footprint and product cadence for the district. Use repeat observations to guide review alongside ground reports."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use public data or buy an alert service",
+      "headline": "US$0 public MODIS active-fire data fee",
+      "unit": "Per public download · checked 2 December 2026",
+      "detail": "NASA documents free MODIS active-fire products with no commercial scene minimum. FIRMS also distributes VIIRS observations. Integration, hosting, analyst cover and independent verification still cost money. For a managed service request a written price per district or monitored area, minimum term, delivery guarantee and access to historical alerts. A comparable commercial tariff was unavailable. [1] [2] [3]"
+    },
+    {
+      "model": "Host a thermal imager",
+      "headline": "US$66.1 million reported ECOSTRESS project cost",
+      "unit": "ISS-hosted thermal instrument · costs as of May 2023",
+      "detail": "NASA’s inspector general gives this figure for the ECOSTRESS project, an instrument built to measure plant temperatures. It demonstrates thermal sensing on a shared platform. The figure includes more than carriage and provides no price for fire monitoring. Request separate instrument, integration, downlink and operations costs with the host’s observation rights. No comparable hosting tariff or minimum order was verified. [7]"
+    },
+    {
+      "model": "Commission dedicated fire satellites",
+      "headline": "US$13 million in announced philanthropic support",
+      "unit": "Google.org contribution toward initial FireSat satellites · 2025",
+      "detail": "Google identifies the contribution as partial funding. It excludes any inference about the price per spacecraft, a launch-only price or total constellation cost. Muon later reported three additional spacecraft launched in July 2026. A buyer seeking ownership needs separate quotes for payloads, buses, launch, commissioning, ground delivery and replenishment, plus a coverage model for the whole fleet. No turnkey mission quote was available. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 38.58,
+      "longitude": -121.49,
+      "reason": "The USDA Forest Service and NASA jointly provide FIRMS US/Canada. A California duty desk could replay local incident records against that baseline before purchasing another source. California’s 2018 Camp Fire image below illustrates the separate value of smoke context. [1]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -35.28,
+      "longitude": 149.13,
+      "reason": "Geoscience Australia operates a national hotspot system to identify possible threats to communities and property. A state or territory fire agency can test whether a proposed service adds earlier confirmations in its own operating area. The national product establishes local demand without implying a contract with a private vendor. [4]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA FIRMS and the USDA Forest Service",
+      "status": "Operational public distribution",
+      "text": "FIRMS publishes low-latency satellite fire data. Compare the precise source, footprint and acquisition time of bundled products before paying two suppliers for the same observation. [1] [2]"
+    },
+    {
+      "name": "NOAA GOES-18 ABI",
+      "status": "Operational geostationary imager",
+      "text": "NOAA documents the imager’s scan schedule and the algorithm used to flag fires. Use its quality indicators and the correct sector when evaluating repeat regional observations. [5] [6]"
+    },
+    {
+      "name": "Earth Fire Alliance and Muon Space",
+      "status": "Dedicated spacecraft launched, access phased",
+      "text": "Muon reported contact with three new FireSat satellites and the start of commissioning on 7 July 2026. Earth Fire Alliance describes broader noncommercial data access from 2027. A prospective buyer should verify eligibility, current availability and the service commitment for its region. [9] [10]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A point is a footprint",
+      "text": "A hot fraction within a pixel can trigger a detection. The center could fall on a road or across a jurisdictional boundary while the source lies elsewhere in the footprint. Treat alerts near a boundary as candidates for joint verification. A pixel’s area cannot be substituted for burned area. [2] [5]"
+    },
+    {
+      "title": "A blank map has several explanations",
+      "text": "There may have been no usable pass, an opaque cloud, a cool or obscured fire, or a fire that started after the latest image. Preserve cloud and coverage history. An absent hotspot alone is insufficient evidence to close a credible ground report. [2] [5]"
+    },
+    {
+      "title": "Count repeated and unrelated heat sources",
+      "text": "Compare candidate alerts with the incident log and known sources of persistent heat. One continuing fire may generate many detections. Report confirmed new incidents, false referrals and unresolved cases separately so a feed with more observations does not automatically appear more useful. [2] [4]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay before connecting the live desk",
+      "text": "Pick one district, one completed fire season and an independent incident log. Freeze the alert rules in advance. Include cloudy periods, known prescribed burns and confirmed incidents missed by the satellite. Use data available at the original decision time. [1] [2]"
+    },
+    {
+      "title": "Measure incremental warning",
+      "text": "For each confirmed incident, compare first desk receipt and review against the first local report. Score minutes gained, fraction of incidents observed early, false referrals per staffed shift and staff minutes per verification. Keep missed events and intervals with no usable view in the scorecard."
+    },
+    {
+      "title": "Price the additional confirmations",
+      "text": "As a December 2026 planning example, 32 analyst hours at $75 plus eight supervisor hours at $100 give a $3,200 replay budget before software or commercial fees. If an additional feed yields four independently confirmed earlier referrals, that is $800 of pilot labor per added confirmation. Add the quoted subscription and operational staffing before deciding whether to renew."
+    }
+  ],
+  "conclusion": [
+    "Ask for three examples from the same district: a satellite alert that reached the desk first, a known fire the feed missed and a hot pixel later traced to another source. Those records show what the buyer gains from the next dollar spent on observation, delivery or staffing."
+  ],
+  "sources": [
+    {
+      "publisher": "NASA and USDA Forest Service",
+      "title": "FIRMS US/Canada fire monitoring service",
+      "date": "Service description",
+      "url": "https://firms.modaps.eosdis.nasa.gov/usfs/",
+      "id": 1
+    },
+    {
+      "publisher": "NASA FIRMS",
+      "title": "VIIRS active-fire product, attributes and latency",
+      "date": "Product reference",
+      "url": "https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_VIIRS_Firehotspots.html",
+      "id": 2
+    },
+    {
+      "publisher": "NASA MODIS fire science team",
+      "title": "Collection 6 and 6.1 active fire product user guide",
+      "date": "Collection 6/6.1",
+      "url": "https://www.earthdata.nasa.gov/s3fs-public/2023-09/MODIS_C6_C6.1_Fire_User_Guide_1.0.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "Geoscience Australia",
+      "title": "Digital Earth Australia Hotspots",
+      "date": "National service description",
+      "url": "https://www.ga.gov.au/scientific-topics/dea/dea-data-and-products/dea-hotspots",
+      "id": 4
+    },
+    {
+      "publisher": "NOAA",
+      "title": "Enterprise fire and hot spot characterization algorithm",
+      "date": "October 2020",
+      "url": "https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Enterprise/ATBD_Enterprise_Fire_Hot_Spot_v2.7_2020-10-31.pdf",
+      "id": 5
+    },
+    {
+      "publisher": "NOAA",
+      "title": "Advanced Baseline Imager scan modes",
+      "date": "NOAA training reference",
+      "url": "https://www.star.nesdis.noaa.gov/atmospheric-composition-training/satellite_data_abi_scan_modes.php",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, ECOSTRESS project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "Google",
+      "title": "First FireSat launch and initial funding",
+      "date": "2025",
+      "url": "https://blog.google/feed/firesat-first-satellite-launch/",
+      "id": 8
+    },
+    {
+      "publisher": "Muon Space",
+      "title": "First three operational FireSat spacecraft deployed for Earth Fire Alliance",
+      "date": "7 July 2026",
+      "url": "https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/",
+      "id": 9
+    },
+    {
+      "publisher": "Earth Fire Alliance",
+      "title": "FireSat data access and licensing",
+      "date": "Checked 2 December 2026",
+      "url": "https://earthfirealliance.org/data-access/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Smoke at Hidden Lake lookout",
+      "alt": "The historic Hidden Lake lookout above smoky mountain ridges in Washington.",
+      "caption": "Smoke near the historic Hidden Lake lookout in Washington, August 2018. A smoke report and a satellite heat observation describe different features of a fire.",
+      "source": "https://commons.wikimedia.org/wiki/File:Hidden_Peak_Fire_Lookout,_seen_with_smoke_from_nearby_fires_at_sunset.jpg",
+      "credit": "Nick Archibald / Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/hidden-lake-smoke-lookout-480.webp",
+          "width": 480,
+          "height": 261
+        },
+        {
+          "src": "/images/atlas/hidden-lake-smoke-lookout-900.webp",
+          "width": 900,
+          "height": 489
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Smoke from California’s Camp Fire",
+      "alt": "A smoke plume extends southwest across northern California in a true-color satellite image.",
+      "caption": "NASA Worldview observed smoke from the Camp Fire on 8 November 2018. This daylight reflectance image supplies context. The thermal product records where a sensor observed excess infrared radiation.",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_California_Camp_Fire_on_Nov_8_via_EOSDIS.jpg",
+      "credit": "NASA / EOSDIS Worldview. Resized and converted to WebP.",
+      "rights": "NASA public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:2018_California_Camp_Fire_on_Nov_8_via_EOSDIS.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/camp-fire-worldview-480.webp",
+          "width": 480,
+          "height": 449
+        },
+        {
+          "src": "/images/atlas/camp-fire-worldview-900.webp",
+          "width": 900,
+          "height": 843
+        }
+      ]
+    }
+  }
+}
