@@ -1,0 +1,307 @@
+{
+  "id": "atlas-016",
+  "title": "Locating urban surface-heat hotspots",
+  "slug": "locating-urban-surface-heat-hotspots",
+  "type": "Heat mapping",
+  "industry": "cities-construction",
+  "family": "Urban environment",
+  "tags": [
+    "heat resilience",
+    "urban design"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-03",
+  "reviewed": "2026-12-03",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Thermal infrared sensing"
+  ],
+  "dek": "A city can afford shade audits at only a few bus stops this summer. Repeated satellite measurements can narrow the search to persistently hot neighborhoods. A visit at the hour passengers actually wait shows whether a tree, shelter or different intervention belongs on the shortlist.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A city planning department, parks team or transit authority allocating a limited field-survey budget. New York City Council used Landsat 8 to map differences in surface heat across the city. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Choose neighborhoods for field audits, then choose individual sites using shade, pedestrian use, land ownership and maintenance constraints."
+    },
+    {
+      "label": "What the sensor measures",
+      "value": "Thermal infrared radiance from the visible surfaces within a footprint. A roof, tree canopy and pavement can all contribute to one measurement. [2] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Process the free Landsat archive over the candidate districts. Ask a supplier to show what additional decisions its finer or later observations would change. [4]"
+    }
+  ],
+  "problem": [
+    "The warmest patch on a city map might be a warehouse roof. The nearby bus queue may be in shade when the satellite passes and exposed to sun when school lets out. Assigning capital directly to the hottest pixel could miss the people the project is meant to serve.",
+    "New York City Council’s heat analysis combines a Landsat view of surface conditions with information on access to cooling. Melbourne’s HeatSens project brings land surface temperature and tree canopy into work by staff supporting heat events. These are two distinct municipal decisions. A shade-planning contract should specify which places staff can change and when people use them. [1] [5]"
+  ],
+  "workflow": [
+    {
+      "title": "Select comparable summer observations",
+      "text": "Fix the district boundary, decision season and comparison area. Choose multiple clear observations, retaining local acquisition time and weather context. Keep afternoon and morning series separate. Flag cloud, shadow and missing measurements before ranking any neighborhood. [3] [6]"
+    },
+    {
+      "title": "Retrieve surface temperature",
+      "text": "Warm materials emit longwave infrared radiation. The signal reaching the sensor also depends on surface emissivity and atmospheric absorption and emission. Use the processed Landsat surface-temperature band with its quality layers. For Landsat 9 Collection 2 Level 2 ST_B10, multiply valid stored values by 0.00341802 and add 149 to obtain kelvin. Subtract 273.15 for Celsius. Applying the scale twice corrupts an already converted map. [2] [3]"
+    },
+    {
+      "title": "Rank persistence, with a denominator",
+      "text": "For each scene, compare a neighborhood’s median valid surface temperature with the same-day city reference. For example, a district 4°C above the reference on four of five usable dates deserves closer inspection. A district observed on only one date has much weaker evidence. Publish the dates, valid area and count alongside the rank. Mask open water or use a consistent land-only reference."
+    },
+    {
+      "title": "Take the decision back to the street",
+      "text": "Overlay persistently warm districts with candidate bus stops, public paths, canopy and pedestrian counts. Visit at the busiest hour. Note where shadows fall, who uses the waiting area and whether planting or a shelter is feasible. Measure air in a ventilated radiation shield and surfaces with a suitable infrared instrument. Keep those measurements in separate columns. [1] [5] [6]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Choose the thermal footprint",
+      "text": "Landsat 8 TIRS and Landsat 9 TIRS-2 measure two thermal channels. Band 10 spans roughly 10.6–11.2 micrometers. The native thermal sample is 100 m and the delivered grid is resampled to 30 m. Several displayed cells can share information from the same thermal footprint. A contract for the location of one bench needs local evidence. [2] [3]"
+    },
+    {
+      "title": "Specify a hosted or dedicated radiometer",
+      "text": "Require a thermal detector and optics suitable for city-temperature surfaces, blackbody and space-view calibration, stable detector temperature and known pointing. Specify ground footprint, swath, usable local hours and calibration uncertainty together. A sharp optical basemap underneath a coarse heat layer does not improve its thermal resolution. [2] [6]"
+    },
+    {
+      "title": "Keep the processing reproducible",
+      "text": "The spacecraft needs timing, geolocation, storage, power and a downlink. The ground processor needs calibration, atmospheric inputs, emissivity estimates, cloud screening and a common grid. Deliver the quality layer and source scene IDs with the district table. A planner should be able to reconstruct which clear observations triggered a visit. [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Observed urban thermal products",
+      "geometry": "Landsat provides repeated daytime thermal measurements. ECOSTRESS on the International Space Station samples locations at varying local times. NASA published a Las Vegas scene acquired at 5:23 p.m. [2] [6]",
+      "performance": "Neighborhood patterns are visible, but repeat opportunities may be cloudy or miss the desired hour. A daytime archive cannot establish that a district remains hot overnight.",
+      "decision": "Count usable acquisitions in each time window before ordering a new survey."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom instrument assessment",
+      "geometry": "At fixed angular sampling, a greater distance gives a larger ground footprint. Restoring the ground detail requires a different optical, detector and pointing design.",
+      "performance": "An offer of more coverage alone does not establish sensitivity to temperature differences across adjoining districts. No validated municipal MEO product was identified for this comparison.",
+      "decision": "Ask for calibrated scenes over mixed urban land cover before considering a payload contract."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional temperature context",
+      "geometry": "A geostationary instrument can observe the same region repeatedly. NOAA’s ABI land-surface-temperature algorithm uses thermal channels 14 and 15 for clear land pixels. [7]",
+      "performance": "A roughly 2 km sample can blend many streets and parks. The regional evolution of a hot day is useful for selecting survey times.",
+      "decision": "Use GEO for regional timing and LEO for a neighborhood shortlist. Use on-site observations for individual stops."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy data and a municipal analysis",
+      "headline": "US$0 Landsat data fee",
+      "unit": "Public archive · checked 3 December 2026",
+      "detail": "NASA makes Landsat data and science products available free of charge. There is no minimum scene purchase. Budget separately for processing, field measurements, staff time and licensing any third-party layers. No verified commercial price or minimum order was available for a clear afternoon thermal acquisition over this particular district. Ask who pays for cloud-obscured attempts. [4]"
+    },
+    {
+      "model": "Host a thermal instrument",
+      "headline": "US$66.1 million historical ECOSTRESS project cost",
+      "unit": "NASA project costs as of May 2023",
+      "detail": "ECOSTRESS flew on the ISS and produced city temperature observations. The inspector general’s figure covers the project as a whole. A standalone hosting fee, minimum term and city-specific service price were unavailable. Request costs for the imager, host integration, launch allocation, calibration, data rights and operating term. [6] [8]"
+    },
+    {
+      "model": "Commission a dedicated spacecraft",
+      "headline": "US$839 million planned Landsat 9 life-cycle cost",
+      "unit": "NASA inspector general estimate published in 2021",
+      "detail": "This government observatory includes optical and thermal instruments and serves many users. The figure supplies a reference for mission scope. NASA separately announced about $153.8 million for launch and associated costs in 2017. Adding that award to the life-cycle figure would double-count launch scope. A dedicated city mission needs its own spacecraft, launch, ground, staffing and replenishment estimates. No turnkey price was verified. [9] [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 40.71,
+      "longitude": -74.01,
+      "reason": "New York City Council used Landsat 8 in its analysis of heat and cooling equity. A planning team can repeat that neighborhood screening, then visit high-use public locations before selecting a shade investment. [1]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -37.81,
+      "longitude": 144.96,
+      "reason": "Melbourne’s HeatSens project includes land surface temperature and urban canopy information. The city separately publishes anticipated street tree planting schedules. A pilot can test whether the heat shortlist adds overlooked sites to the existing schedule. [5] [11]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and USGS · Landsat",
+      "status": "Operational archive",
+      "text": "Use the thermal quality flags, dates and native sample size to establish the free baseline. Compare a supplier’s result with the same scenes and neighborhood boundaries. [2] [3] [4]"
+    },
+    {
+      "name": "NASA/JPL · ECOSTRESS",
+      "status": "Documented late-afternoon acquisition",
+      "text": "NASA’s Las Vegas example shows how surface materials differ within a hot city. It demonstrates an acquired observation at a useful hour. Ask for the available clear dates over the proposed city before promising comparable coverage. [6]"
+    },
+    {
+      "name": "NOAA · GOES ABI",
+      "status": "Documented regional retrieval",
+      "text": "The ABI algorithm estimates land surface temperature for clear pixels. The regional product gives context for how a heat episode develops across the day. [7]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A warm roof can dominate the view",
+      "text": "Satellites see the top of a building or canopy. A shaded sidewalk below can have a different surface temperature and a different air temperature. A surface rank alone cannot determine personal heat exposure. Record shade at pedestrian height, occupancy and air measurements for the actual waiting area. [1] [6]"
+    },
+    {
+      "title": "Cloud-free days form a selective sample",
+      "text": "Cloud masks exclude some conditions, and errors can occur near clouds. Gaps can also result from missing emissivity inputs. Report how many warm-season dates and how much valid land area contributed. Revisit locations where the rank changes after one scene is removed. [3]"
+    },
+    {
+      "title": "Compare interventions under like conditions",
+      "text": "A cooler image after tree planting may reflect a different overpass time, rainfall or season. Compare similar dates and conditions with nearby untreated sites. Trees need time to grow. An immediate field check can measure the shade a shelter already casts, while a young tree requires a longer follow-up."
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Shortlist twelve stops",
+      "text": "Choose two neighborhoods with contrasting canopy and one summer of usable scenes. Rank stops using the current planning method and again using the added surface-temperature evidence. Reserve some visits for low-ranked sites to learn what the screen misses."
+    },
+    {
+      "title": "Score decisions at the hour of use",
+      "text": "At each stop, log shaded waiting capacity, passenger counts, air temperature and nearby pavement temperature during the intended use window. Repeat on a different day. Have a planner assess feasibility without seeing the satellite rank. Compare confirmed, feasible shade opportunities per visit and count overlooked sites."
+    },
+    {
+      "title": "Set a spending threshold",
+      "text": "For a December 2026 pilot budget, assume 24 analyst hours at $75 per hour and two crew-days at $600 per day. That gives $3,000, or $250 per stop across twelve stops, before instruments, travel and tax. Landsat adds no archive fee. A commercial feed earns its price only if it changes enough verified site choices or reduces repeat visits. [4]"
+    }
+  ],
+  "conclusion": [
+    "Request a ranked district list with acquisition times, native thermal resolution and the number of usable dates. Then ask which street visit the list changed. A bus stop that needs shade during the afternoon queue is a more useful procurement result than another map of the city’s hottest roof."
+  ],
+  "sources": [
+    {
+      "publisher": "New York City Council",
+      "title": "Heat and cooling equity",
+      "date": "Municipal analysis",
+      "url": "https://council.nyc.gov/data/heat/",
+      "id": 1
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat spectral bands and applications",
+      "date": "Instrument specifications",
+      "url": "https://science.nasa.gov/mission/landsat/spectral-bands-and-applications/",
+      "id": 2
+    },
+    {
+      "publisher": "Google Earth Engine / USGS",
+      "title": "Landsat 9 Level 2, Collection 2, Tier 1",
+      "date": "Product documentation",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "id": 3
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat data overview and access",
+      "date": "Access terms checked 3 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat/data-overview/",
+      "id": 4
+    },
+    {
+      "publisher": "City of Melbourne",
+      "title": "HeatSens emerging technology testbed",
+      "date": "Municipal project",
+      "url": "https://participate.melbourne.vic.gov.au/emerging-tech-testbed/heatsens",
+      "id": 5
+    },
+    {
+      "publisher": "NASA/JPL-Caltech",
+      "title": "ECOSTRESS sees Las Vegas streets turn up the heat",
+      "date": "15 June 2022",
+      "url": "https://science.nasa.gov/photojournal/nasas-ecostress-sees-las-vegas-streets-turn-up-the-heat/",
+      "id": 6
+    },
+    {
+      "publisher": "NOAA",
+      "title": "Enterprise land surface temperature algorithm",
+      "date": "June 2020",
+      "url": "https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Enterprise/ATBD_Enterprise_Land_Surface_Temperature_v4_2020-06-04.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, ECOSTRESS project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Landsat 9 planned life-cycle cost",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 launch services contract",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 10
+    },
+    {
+      "publisher": "City of Melbourne",
+      "title": "Urban forest tree planting zone schedules",
+      "date": "Municipal open data",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/tree-planting-zone-schedules-with-years-urban-forest/",
+      "id": 11
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Central Avenue bus stop in Phoenix",
+      "alt": "Bus stop on Central Avenue in Phoenix, Arizona.",
+      "caption": "A Central Avenue bus stop in Phoenix. A city can shortlist a warm district from orbit, then visit the stop to see where passengers wait and when shade reaches them.",
+      "source": "https://commons.wikimedia.org/wiki/File:Zen_bus_stop.jpg",
+      "credit": "Kevin Dooley / Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC BY 2.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "files": [
+        {
+          "src": "/images/atlas/phoenix-central-avenue-stop-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "src": "/images/atlas/phoenix-central-avenue-stop-900.webp",
+          "width": 900,
+          "height": 900
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Paris surface temperatures from orbit",
+      "alt": "Satellite map of land surface temperatures in and around Paris on 6 August 2024.",
+      "caption": "The VIIRS observation of Paris on 6 August 2024 shows cooler forested areas and warmer built surfaces. The colors represent retrieved surface temperature at the overpass time.",
+      "source": "https://commons.wikimedia.org/wiki/File:Running_Through_Paris_Heat_(153178_-_vir_20240806_lrg).jpg",
+      "credit": "NASA Earth Observatory / Wanmei Liang and Michala Garrison, using VIIRS land surface temperature data and marathon route data. Resized and converted to WebP.",
+      "rights": "NASA public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Running_Through_Paris_Heat_(153178_-_vir_20240806_lrg).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/paris-viirs-surface-temperature-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/paris-viirs-surface-temperature-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    }
+  }
+}
