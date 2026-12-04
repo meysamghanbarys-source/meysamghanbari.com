@@ -1,0 +1,306 @@
+{
+  "id": "atlas-017",
+  "title": "Tracking civil flights over remote ocean routes",
+  "slug": "tracking-civil-flights-over-remote-ocean-routes",
+  "type": "Cooperative tracking",
+  "industry": "transportation-logistics",
+  "family": "Aviation operations",
+  "tags": [
+    "air traffic services",
+    "ADS-B"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-04",
+  "reviewed": "2026-12-04",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Space-based ADS-B"
+  ],
+  "dek": "A controller considering a climb request over the Atlantic needs to know where the surrounding aircraft are and how old their last reports are. A satellite can hear an equipped aircraft beyond coastal receiver range. The buying decision turns on how reliably those reports reach the control centre.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Air navigation service providers. NATS and NAV CANADA introduced space-based surveillance over the North Atlantic with Aireon in 2019. [1]"
+    },
+    {
+      "label": "Signal",
+      "value": "An aircraft broadcasts its own position on 1090 MHz. A receiver in low Earth orbit listens, decodes the message and forwards it to the ground. [2] [3]"
+    },
+    {
+      "label": "Decision",
+      "value": "Can the proposed feed support a specified procedure in the buyer’s oceanic control area, including during an outage or at a sector handoff?"
+    },
+    {
+      "label": "First purchase",
+      "value": "A licensed historical sample for one corridor, with timestamps and service-status records. Obtain separate terms for evaluation and operational use. [4] [5]"
+    }
+  ],
+  "problem": [
+    "A crew requests a more economical flight level halfway across the ocean. Beyond coastal reception, a controller may have only the last position sent through a reporting contract and the flight’s expected path. More frequent observations can help the controller assess a request. The benefit depends on the reports from other aircraft as well as the one asking to climb. [4]",
+    "An air navigation service provider can compare a satellite feed with more frequent position reports under contract (ADS-C). The FAA evaluated both. The choice involves aircraft equipage, communications, controller software and the approval of a particular procedure. A consumer flight map cannot establish that a feed meets those conditions. [4] [5]"
+  ],
+  "workflow": [
+    {
+      "title": "Broadcast a position",
+      "text": "The aircraft derives a position from its navigation system, normally using satellite navigation. Its ADS-B Out transponder encodes reports in short 1090 MHz Extended Squitter transmissions. The navigation satellites supply positioning signals to the aircraft. A different satellite receives the aircraft’s broadcast. [2] [3]"
+    },
+    {
+      "title": "Receive the radio message",
+      "text": "A spaceborne antenna must have line of sight to the aircraft and sufficient signal to distinguish its transmissions from overlapping messages. An antenna installation that radiates upwards matters. NAV CANADA describes both top-and-bottom antenna diversity and a single antenna capable of transmitting in both directions. [3] [6]"
+    },
+    {
+      "title": "Deliver a time-stamped report",
+      "text": "On Iridium NEXT, the Aireon Hosted Payload receives the broadcast. The host network can relay it across satellite links to a ground gateway. The ground segment manages receiver health, processes the reports and delivers surveillance and service-status data to the customer’s agreed endpoint. [2]"
+    },
+    {
+      "title": "Measure freshness at the controller",
+      "text": "Preserve observation and arrival times. The gap between successive observations measures update interval. The delay from reception to the buyer’s endpoint measures delivery latency. A feed can deliver every report quickly and still go quiet for a long interval. Measure both before feeding tracks to controller software. [2] [4]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Aircraft and receiver",
+      "text": "An ADS-B Out transponder needs a valid position input and a suitable antenna pattern. In orbit, the payload needs an Earth-facing antenna, a 1090 MHz radio front end and a decoder. DLR’s PROBA-V experiment documented how antenna mounting and the host’s preferred attitude constrained reception. [3] [6]"
+    },
+    {
+      "title": "Spacecraft and relay",
+      "text": "Specify the receiver’s field of view over the corridor, time reference, pointing envelope, power, thermal limits and data interface with the host. A short LEO pass can establish reception. Keeping controllers supplied between passes requires overlapping coverage and a prompt path to a gateway. Aireon describes 66 operational host satellites in its architecture. [2] [3]"
+    },
+    {
+      "title": "Ground and control centre",
+      "text": "The buyer needs a monitored delivery point, a way to associate reports with flight plans, and a procedure for stale or missing tracks. The test environment should retain original timestamps and status messages so a controller can reconstruct what was visible at the time of a decision. [2] [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "In service",
+      "geometry": "A moving footprint passes over oceanic airspace. Several orbital planes can cover successive portions of a crossing. [2]",
+      "performance": "Shorter radio paths help reception from existing aircraft transponders. Measure continuity through changes of receiving satellite. [2] [3]",
+      "decision": "Buy evidence for the corridor and the hours of operation. One demonstrator establishes reception during its passes."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Engineering alternative",
+      "geometry": "At a greater altitude, a receiver sees a larger footprint for longer, with more aircraft potentially sharing the channel.",
+      "performance": "Free-space received power falls with the square of range for fixed antenna gains. A tenfold increase in slant range adds 20 dB of loss before other effects. [3]",
+      "decision": "Require measured reception from representative civil aircraft before treating a proposed MEO receiver as a service option."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Engineering alternative",
+      "geometry": "An equatorial geostationary satellite can keep a fixed region in view. It appears low on the horizon at high latitudes.",
+      "performance": "The longer radio path and aircraft antenna pattern constrain reception. A visible satellite does not establish that it can decode short aircraft broadcasts. [3]",
+      "decision": "Evaluate GEO separately as a communications relay. The documented North Atlantic ADS-B receiver network uses LEO. [1] [2]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy surveillance data",
+      "headline": "Provider quotation",
+      "unit": "One defined control area and service term",
+      "detail": "No public operational subscription price or minimum order was found in the cited sources as of December 2026. Ask for coverage, delivery points, retention rights, outage support and annual minimum. As a planning example, 80 analyst hours at an assumed US$100/hour gives US$8,000 for a historical evaluation before data fees, integration or approvals. NAV CANADA says its customer charges already reflect space-based surveillance. An airline’s navigation charge is a different purchase. [5] [6]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$200 million hosting agreement",
+      "unit": "Historical contract for receivers across the Iridium constellation",
+      "detail": "Iridium’s 2020 Form 10-K reports a US$200 million hosting agreement with Aireon plus approximately US$23.5 million a year in aggregate power and data services. Those amounts cover a constellation arrangement. They exclude the buyer’s own control-centre integration and do not establish a per-receiver price or a minimum order for a new host. [7]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "From US$350,000 for launch alone",
+      "unit": "Published rideshare benchmark for roughly 50 kg",
+      "detail": "NASA’s 2026 small-spacecraft review reports this starting price for a Transporter rideshare. One flight unit could test reception during passes. The buyer must separately price the bus, receiver, qualification, integration, ground network, licensing, operations and replacement. Continuous coverage would require a constellation study. No comparable turnkey operational mission price or order minimum was verified. [3] [8]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Canada",
+      "iso": "CA",
+      "latitude": 48.95,
+      "longitude": -54.61,
+      "reason": "Gander is the Canadian side of the North Atlantic example. Its oceanic control area used space-based surveillance in the trials. NAV CANADA also identifies aircraft antenna performance as an explicit condition of its domestic mandate. [1] [6] [9]"
+    },
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 55.51,
+      "longitude": -4.59,
+      "reason": "NATS provides the Shanwick oceanic control service from Prestwick. The neighbouring control areas give a buyer a concrete place to test whether report age and track identity stay consistent across a handoff. [1] [9] [10]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 18.44,
+      "longitude": -66.0,
+      "reason": "The FAA reported a completed one-year evaluation between Florida and Puerto Rico. That evaluation documents interest and testing in Caribbean traffic conditions. It supplies no blanket approval for other routes. [4]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "DLR and ESA’s PROBA-V",
+      "status": "In-orbit demonstration",
+      "text": "A receiver flown on the vegetation satellite in 2013 demonstrated reception of civil aircraft broadcasts from space. Its intermittent passes and host constraints make it a useful reference for a first instrument. [3]"
+    },
+    {
+      "name": "Aireon on Iridium NEXT",
+      "status": "Operational deployment",
+      "text": "Aireon supplies the receiver and surveillance service. Iridium supplies the host constellation and communications path. NATS documents the introduction of the service with NAV CANADA over the North Atlantic in 2019. [1] [2] [7]"
+    },
+    {
+      "name": "Federal Aviation Administration",
+      "status": "Documented evaluation",
+      "text": "The FAA compared space-based observations and more frequent ADS-C reporting as options for oceanic surveillance. Its 2023 account distinguishes the completed Caribbean evaluation from work on safety cases and controller systems. [4]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A report inherits the aircraft’s position",
+      "text": "Reception confirms a broadcast was heard. Invalid navigation input, a silent transponder or a poor antenna view can leave the position wrong or unavailable. Check quality indicators and use an independent comparison where available. [3] [6]"
+    },
+    {
+      "title": "An average hides the longest gaps",
+      "text": "Peak traffic and the edge of the service area deserve separate results. Calculate percentiles and the longest gap for each route segment, and count expected flights with no usable reports. Otherwise the weakest flights disappear from the result. [3] [4]"
+    },
+    {
+      "title": "Operational approval has a defined scope",
+      "text": "The North Atlantic trials specified the participating control areas and equipment conditions. Any proposal to change separation elsewhere requires its own safety case, qualified procedures and competent authority review. [4] [9]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Agree on the decision",
+      "text": "For a proposed four-week historical replay, the buyer selects one civil oceanic corridor and fixes its acceptable gap, report age, completeness and outage-notification limits with its safety team before examining the sample."
+    },
+    {
+      "title": "Replay ordinary and difficult periods",
+      "text": "Compare licensed, time-stamped reports against authorised flight records and the existing ADS-C baseline. Include peak and quiet hours, handoffs and flights missing from the feed. At a coastal overlap, compare independent radar positions if available. Report denominators and sample sizes by equipment class. [4] [6]"
+    },
+    {
+      "title": "Price the next step",
+      "text": "Review the longest gap with controllers and replay loss of the feed. Request an operational quotation only if the evidence meets the agreed limits and the proposed use justifies integration and approval costs. A successful replay supports a procurement decision while live procedures continue under existing approvals. [4] [5]"
+    }
+  ],
+  "conclusion": [
+    "For an oceanic control centre, the practical first purchase is access to reports it can replay against its own traffic. If the provider can demonstrate dependable updates, timely outage notices and a viable approval path at the offered price, the case for an operational contract becomes measurable. A hosted receiver or dedicated spacecraft answers a different question about owning the observation capability."
+  ],
+  "sources": [
+    {
+      "publisher": "NATS",
+      "title": "Oceanic transformation scoops industry team award",
+      "date": "6 December 2022",
+      "url": "https://www.nats.aero/news/oceanic-transformation-scoops-industry-team-award/",
+      "id": 1
+    },
+    {
+      "publisher": "Aireon",
+      "title": "Enhancing extended arrival management with space-based ADS-B, system architecture",
+      "date": "November 2024",
+      "url": "https://aireon.com/wp-content/uploads/2024/11/Aireon-Whitepaper_Enhancing-E-AMAN_Nov2024.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "DLR Institute of Space Systems and co-authors",
+      "title": "ADS-B over Satellite: The world’s first ADS-B receiver in Space",
+      "date": "2014",
+      "url": "https://elib.dlr.de/91306/1/2_1520_Toni%20Delovski.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "ADS-B Advanced Surveillance Enhanced Procedural Separation",
+      "date": "7 February 2023",
+      "url": "https://www.faa.gov/air_traffic/technology/adsb/atc/aseps",
+      "id": 4
+    },
+    {
+      "publisher": "U.S. Government Accountability Office",
+      "title": "Air Traffic Control: FAA’s Analysis of Costs and Benefits Drove Its Plans to Improve Surveillance in U.S. Oceanic Airspace",
+      "date": "July 2019",
+      "url": "https://www.gao.gov/assets/gao-19-532.pdf",
+      "id": 5
+    },
+    {
+      "publisher": "NAV CANADA",
+      "title": "ADS-B performance requirements and customer charges",
+      "date": "Accessed 4 December 2026",
+      "url": "https://www.navcanada.ca/en/air-traffic/space-based-ads-b/ads-b-performance-requirements.aspx",
+      "id": 6
+    },
+    {
+      "publisher": "Iridium Communications",
+      "title": "2020 Form 10-K, Note 14, agreements with Aireon",
+      "date": "Year ended 31 December 2020",
+      "url": "https://www.sec.gov/Archives/edgar/data/1418819/000141881921000016/irdm-20201231.htm",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Small Spacecraft Systems Virtual Institute",
+      "title": "Integration, Launch, and Deployment, section 10.3.2",
+      "date": "2026",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/integration-launch-and-deployment/",
+      "id": 8
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "Notices to Airmen, North Atlantic trial implementation of ASEPS",
+      "date": "21 May 2020",
+      "url": "https://www.faa.gov/air_traffic/publications/notices/media/5_21_20_ntap.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NATS",
+      "title": "2014/15 Delivery Report, oceanic flight data processing at Prestwick",
+      "date": "2015",
+      "url": "https://www.nats.aero/wp-content/uploads/2016/04/NATS5259-Customer-Report-2015.pdf",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A civil airliner at cruise",
+      "alt": "A passenger aircraft seen from below trails white condensation across the sky.",
+      "caption": "An airliner over Las Vegas in 2017. Its radio broadcasts carry flight information regardless of whether a contrail is visible.",
+      "source": "https://commons.wikimedia.org/wiki/File:Airliner_Contrail.jpg",
+      "credit": "Noah Wulf. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/airliner-cruise-contrail-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/airliner-cruise-contrail-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "The first Iridium NEXT launch",
+      "alt": "A Falcon 9 lifts off on the first Iridium NEXT mission.",
+      "caption": "Iridium-1 launched the first ten NEXT satellites in January 2017. Receivers aboard the constellation went on to serve North Atlantic air traffic controllers.",
+      "source": "https://commons.wikimedia.org/wiki/File:Iridium-1_Launch_(32312416415).jpg",
+      "credit": "SpaceX. Resized and converted to WebP.",
+      "rights": "CC0 1.0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "files": [
+        {
+          "src": "/images/atlas/iridium-next-first-launch-480.webp",
+          "width": 480,
+          "height": 720
+        },
+        {
+          "src": "/images/atlas/iridium-next-first-launch-900.webp",
+          "width": 900,
+          "height": 1350
+        }
+      ]
+    }
+  }
+}
