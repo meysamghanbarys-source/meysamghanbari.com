@@ -1,0 +1,303 @@
+{
+  "id": "atlas-018",
+  "slug": "checking-commodity-supply-chains-for-forest-clearing",
+  "title": "Checking commodity supply chains for forest clearing",
+  "industry": "environment-climate",
+  "family": "Forests and land use",
+  "tags": [
+    "supply chains",
+    "deforestation"
+  ],
+  "type": "Land-change due diligence",
+  "scope": "civilian",
+  "published": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging",
+    "Synthetic aperture radar"
+  ],
+  "dek": "A forest-change alert lands near a mill that supplies a palm oil buyer. Should the buyer send an auditor? Three pieces of evidence guide that decision: a dated change in the canopy, the boundary of the affected plot and a delivery record linking that plot to the mill.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Commodity procurement teams and certification auditors. Bunge reports monitoring soy purchases in priority regions of Brazil’s Cerrado. Nestlé describes monitoring the surroundings of palm oil mills. [1] [2]"
+    },
+    {
+      "label": "Decision",
+      "value": "Request records, commission a field visit or close a case with a documented explanation."
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with open Sentinel images. Price finer archive imagery for cases where an unclear boundary or a missing date would change the decision. [3] [4]"
+    },
+    {
+      "label": "Evidence to retain",
+      "value": "Supplier plot version, delivery record, dated before-and-after scenes, alert confidence and the reviewer’s finding."
+    }
+  ],
+  "problem": [
+    "A disturbance is a change on the ground. A sourcing decision also depends on what previously grew there, when the change occurred and who delivered the commodity. A clearing near a mill might fall on a farm that has never supplied it. Conversely, a supplier may deliver from a second plot absent from the buyer’s map.",
+    "In 2024, Bunge reported extending satellite-supported monitoring from direct soy purchases to indirect purchases in priority regions of Brazil’s Cerrado. Nestlé reports collecting plantation traceability declarations and using mill coordinates in its Starling monitoring system. A plot boundary can locate an event within a farm. A mill coordinate can help decide whom to ask for those boundaries. [1] [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Establish the baseline",
+      "text": "Record the buyer’s forest definition and contractual cutoff date. Match delivery lots to the supplier’s declared production plots. Save the boundary version, time period and an image showing the prior land cover. Keep unmapped supply visible in the results. [1] [2]"
+    },
+    {
+      "title": "Find a dated change",
+      "text": "Sentinel-2 measures reflected sunlight. Compare cloud- and shadow-masked red, near-infrared and shortwave-infrared reflectance across comparable seasons. Clearing can expose soil and alter the canopy signal. Report the interval between the last intact and first changed observation. [5]"
+    },
+    {
+      "title": "Check through cloud",
+      "text": "Sentinel-1 transmits C-band microwave pulses and measures the backscatter. Canopy structure, moisture and viewing geometry affect the return. Compare a time series acquired with consistent geometry. Wageningen’s RADD system uses successive observations to confirm or reject an initial disturbance alert in primary humid tropical forest. [6]"
+    },
+    {
+      "title": "Resolve the overlap",
+      "text": "Overlay the changed patch on the supplied polygon. If it only touches an edge, inspect positional uncertainty on both layers. Cross-check suspicious patches against a second date, a different sensor and the supplier’s records. A dated harvest or replanting record can explain a canopy change on an established plantation."
+    },
+    {
+      "title": "Connect the finding to the purchase",
+      "text": "Keep separate fields for observed disturbance, verified conversion and delivery linkage. Escalate cases with evidence in all three fields against the buyer’s policy. Send incomplete cases to the party able to resolve the missing fact."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Optical payload",
+      "text": "Sentinel-2’s pushbroom MultiSpectral Instrument samples 13 bands. Red and broad near-infrared bands have 10 m sampling, while shortwave-infrared bands have 20 m sampling. Resampling them onto a common grid preserves alignment but adds no detail. [5]"
+    },
+    {
+      "title": "Radar and spacecraft",
+      "text": "Sentinel-1’s synthetic aperture radar provides the active illumination used by RADD. A proposed radar host must supply transmit power, thermal capacity, antenna accommodation and stable pointing. An optical host instead needs a clear field of view, calibration and sufficient pointing stability to avoid smear. Both require precise time, orbit knowledge, storage and downlink capacity. [5] [6]"
+    },
+    {
+      "title": "Ground delivery",
+      "text": "The processor converts acquisitions into geolocated imagery. The buyer needs co-registered time series, cloud masks for optical scenes, a plot registry and access controls for farm and delivery data. Preserve acquisition dates separately from processing and alert dates so a late delivery cannot shift the inferred clearing date. [5] [6]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational",
+      "geometry": "Sentinel-2’s sun-synchronous orbit supports repeated observations under comparable local lighting. [5]",
+      "performance": "Ten-metre optical sampling can resolve larger clearings. Cloud can delay a usable image beyond the nominal five-day equatorial revisit of the two-satellite design. [5]",
+      "decision": "Use operational LEO imagery and test actual usable coverage over supplier plots."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Design alternative",
+      "geometry": "Higher altitude increases the area visible per pass.",
+      "performance": "For fixed angular sampling, each pixel spans more ground as slant range grows. Keeping the same ground detail requires finer angular sampling and sufficient optical aperture.",
+      "decision": "Request measured plot-scale performance and delivery costs before considering a new system."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional context",
+      "geometry": "A fixed equatorial viewpoint can observe the same region frequently.",
+      "performance": "The long slant range makes small plot boundaries demanding to resolve. Repeated optical looks can still encounter persistent cloud.",
+      "decision": "Use coarse context if helpful. Base a parcel finding on imagery with demonstrable spatial detail and registration accuracy."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data",
+      "headline": "US$0 for Sentinel products",
+      "unit": "Open imagery, no minimum area purchase",
+      "detail": "As checked in December 2026, Copernicus provides free Sentinel-1 and Sentinel-2 products. Budget separately for plot mapping, storage, analysis and travel. A worked pilot allowance of 40 analyst hours at an assumed US$75/hour is US$3,000 before field costs. [3]"
+    },
+    {
+      "model": "Buy a closer look",
+      "headline": "From US$15 archive or US$200 new",
+      "unit": "One high-resolution optical image",
+      "detail": "SkyFi’s published starting prices, checked December 2026. Product, date, area and resolution govern the actual order. Confirm the minimum footprint, cloud allowance, reuse rights and suitability for the parcel before ordering. These figures exclude a second date, analyst review and field verification. [4]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$110.9 million historical comparator",
+      "unit": "One hosted imaging-spectrometer project",
+      "detail": "NASA reported this project cost for the ISS-hosted EMIT instrument as of May 2023. EMIT studies mineral dust. The figure illustrates the scope of a complete scientific payload project, including work beyond host accommodation. No comparable commercial hosting quote or minimum was verified. Seek separate terms for integration, pointing, power, downlink and operations. [7]"
+    },
+    {
+      "model": "Commission a satellite",
+      "headline": "US$839 million planned life-cycle cost",
+      "unit": "One Landsat 9 public reference mission",
+      "detail": "NASA’s 2021 audit lists this programme estimate. The 2017 launch-services award was approximately US$153.8 million including associated launch costs. The figures have different scopes and should not be added. Neither prices a new buyer-specific spacecraft. Obtain a mission quote including bus, payload, ground segment and operations, and test whether one spacecraft could meet the required clear-view interval. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Brazil",
+      "iso": "BR",
+      "latitude": -12.9,
+      "longitude": -55.5,
+      "reason": "Bunge reports monitoring direct and indirect soy purchases in priority regions of the Cerrado. A buyer in Mato Grosso can test the farm-polygon workflow on direct deliveries. For indirect supply, obtaining the originating farm is a separate procurement task. The marker is regional. [1]"
+    },
+    {
+      "country": "Malaysia",
+      "iso": "MY",
+      "latitude": 5.3,
+      "longitude": 117.5,
+      "reason": "Nestlé identifies Malaysia as a base for oil buyers tracking palm origins. Sabah provides a documented example of forest and plantation land use, illustrated in the photograph. A mill-area alert can prompt a traceability request. The image identifies no supplier. [2]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel missions",
+      "status": "Operational imagery",
+      "text": "Sentinel-2 MSI provides multispectral observations for historical comparison. Sentinel-1 radar complements the optical archive when cloud obscures a scene. The public products can be downloaded independently of a commercial screening platform. [3] [5] [6]"
+    },
+    {
+      "name": "Wageningen University & Research",
+      "status": "Published alert product",
+      "text": "RADD maps disturbances at 10 m scale within its primary humid tropical forest mask. Check whether each plot is inside that mask. A silent layer outside its coverage provides no evidence of intact forest. [6]"
+    },
+    {
+      "name": "Starling and Nestlé",
+      "status": "Documented buyer use",
+      "text": "Nestlé describes using satellite monitoring with supply-chain mapping and supplier declarations. Buyers comparing services should ask whether an offer includes investigation of flagged cases, access to underlying scenes and exportable evidence. [2]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "The first alert is a lead",
+      "text": "Cloud, shadows, radar speckle and seasonal changes complicate interpretation. Inspect repeated observations. If the last intact and first changed dates straddle the contractual cutoff, record the date as unresolved. [5] [6]"
+    },
+    {
+      "title": "Land use needs context",
+      "text": "Plantation rotation, storms and selective logging can disturb a canopy. Inspect the earlier land cover and later use, then seek corroborating field or management records before classifying conversion."
+    },
+    {
+      "title": "An empty map needs a denominator",
+      "text": "Report separately the delivered volume with mapped origin, the plots inside the alert product’s coverage and the plots with sufficient recent observations. A good result for mapped direct suppliers cannot establish the result for indirect deliveries. [1] [6]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Set the sample",
+      "text": "Proposed six-week retrospective pilot: take 100 declared plots linked to one buying facility and a recent delivery season. Freeze the plot registry and buyer policy before viewing alerts. Record any deliveries lacking an origin."
+    },
+    {
+      "title": "Blind the first review",
+      "text": "One analyst screens optical and radar evidence. A second checks a sample of flagged plots and a random sample of unflagged plots using dated supplier records and, where feasible, field evidence. Record edge overlaps, unsupported allegations and missed clearings separately."
+    },
+    {
+      "title": "Decide whether finer imagery pays",
+      "text": "Measure analyst hours per resolved case, time to supplier response, independently verified findings and the share of delivered volume still untraceable. Compare open-data results with a finer image for the same ambiguous cases. Buy further scenes only when the expected reduction in unresolved cases or unnecessary visits justifies their cost."
+    }
+  ],
+  "conclusion": [
+    "A procurement team can act when it can show where the forest changed, bracket the date and trace a delivery to that plot. When the missing evidence is a farm boundary or a delivery record, the most productive next purchase may be a traceability visit rather than a sharper image."
+  ],
+  "sources": [
+    {
+      "publisher": "Bunge",
+      "title": "Bunge reaches 100% monitoring of its indirect soy value chain in priority Cerrado regions",
+      "date": "21 November 2024",
+      "url": "https://www.bunge.com/press-releases/bunge-reaches-100-monitoring-of-its-indirect-soy-value-chain",
+      "id": 1
+    },
+    {
+      "publisher": "Nestlé",
+      "title": "CDP corporate questionnaire: palm oil traceability",
+      "date": "2024 reporting cycle",
+      "url": "https://www.nestle.com/sites/default/files/2025-05/cdp-corporate-questionnaire-2024.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "ESA",
+      "title": "Access to Open and Relevant Data",
+      "date": "Accessed 5 December 2026",
+      "url": "https://knowledge-hub-gda.esa.int/training_resource/access-to-open-and-relevant-data/",
+      "id": 3
+    },
+    {
+      "publisher": "SkyFi",
+      "title": "Single archive and tasking imagery prices",
+      "date": "Accessed 5 December 2026",
+      "url": "https://skyfi.com/",
+      "id": 4
+    },
+    {
+      "publisher": "Copernicus",
+      "title": "Sentinel-2 mission and instrument specifications",
+      "date": "Accessed 5 December 2026",
+      "url": "https://sentiwiki.copernicus.eu/web/s2-mission",
+      "id": 5
+    },
+    {
+      "publisher": "Wageningen University & Research",
+      "title": "RADD Forest Disturbance Alert",
+      "date": "Accessed 5 December 2026",
+      "url": "https://www.wur.nl/en/research/products-services/radd-forest-disturbance-alert",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, EMIT project profile",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "COVID-19 Impacts on NASA’s Major Programs and Projects, Landsat 9 profile",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/ig-21-016.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "NASA Awards Launch Services Contract for Landsat 9 Mission",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Cleared land in Sabah",
+      "alt": "Aerial view of cleared land beside forest in Sabah.",
+      "caption": "Land cleared for oil palm in Sabah, Malaysian Borneo, photographed in 2005.",
+      "source": "https://commons.wikimedia.org/wiki/File:Oil_Palm_clearing_aerial_Borneo.JPG",
+      "credit": "T. R. Shankar Raman. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/sabah-clearing-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/sabah-clearing-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Forest change in Rondônia",
+      "alt": "Landsat view of forest interspersed with cleared land in Rondônia, Brazil.",
+      "caption": "Landsat 8 observed this landscape on 25 July 2016. Parcel boundaries and the destination of harvested crops require separate records.",
+      "source": "https://commons.wikimedia.org/wiki/File:Rond%C3%B4nia_Deforestation_(25_July_2016),_Brazil_(34296310700).jpg",
+      "credit": "O.V.E.R.V.I.E.W., using USGS Landsat 8 data. Resized and converted to WebP.",
+      "rights": "CC BY 2.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "files": [
+        {
+          "src": "/images/atlas/rondonia-landsat-clearing-480.webp",
+          "width": 480,
+          "height": 495
+        },
+        {
+          "src": "/images/atlas/rondonia-landsat-clearing-900.webp",
+          "width": 900,
+          "height": 928
+        }
+      ]
+    }
+  }
+}
