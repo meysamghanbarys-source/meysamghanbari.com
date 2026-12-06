@@ -1,0 +1,321 @@
+{
+  "id": "atlas-019",
+  "slug": "screening-shellfish-farms-for-harmful-algal-blooms",
+  "title": "Screening shellfish farms for harmful algal blooms",
+  "industry": "maritime-coastal",
+  "family": "Fisheries and aquaculture",
+  "tags": [
+    "harmful blooms",
+    "shellfish"
+  ],
+  "type": "Sampling alert",
+  "scope": "civilian",
+  "published": "2026-12-06",
+  "reviewed": "2026-12-06",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Ocean-colour radiometry"
+  ],
+  "dek": "A mussel grower has a boat available for one extra sampling trip. A satellite image shows a patch of discoloured water outside the bay. Its position, age and likely drift can help the grower choose a station. The harvest decision still depends on local testing and the official status of the growing area.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Shellfish producer cooperatives and coastal monitoring authorities. Ireland’s Marine Institute monitors coastal phytoplankton and collects shellfish for laboratory biotoxin analysis. [1] [6]"
+    },
+    {
+      "label": "Decision",
+      "value": "Send an extra sampling boat, add a station on the next trip, or keep the routine route."
+    },
+    {
+      "label": "What the satellite measures",
+      "value": "Sunlight emerging from the upper water column. Pigments and suspended material change its spectrum. Ocean-colour products can flag conspicuous blooms. [2] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with open Sentinel-3 observations and local sampling records. Pay for an alert service only if it improves sampling decisions before a boat leaves. [1] [4]"
+    }
+  ],
+  "problem": [
+    "Mussels filter particles from the water. An operator needs to know whether the shellfish in a particular growing area are affected, but a routine boat route covers only a few points. A regional image can reveal a patch upstream of the lease and direct attention to a bay entrance several hours before the next planned visit. Whether the patch will arrive depends on currents and weather. NOAA combines observations, forecast models and field reports in its operational work. [5]",
+    "Ireland’s monitoring programme collects water for plankton counts and shellfish for biotoxin analysis. Those paired observations answer different questions: which organisms were present in the water and what the sampled shellfish contained. An offshore image supplies geographic context for both. Consult the current official area status for a harvest decision. [1] [6]"
+  ],
+  "workflow": [
+    {
+      "title": "Read the water signal",
+      "text": "Sunlight passes through the atmosphere, enters the water and is partly absorbed and scattered back. Chlorophyll changes the balance of blue, green and red light. Satellite radiance also includes light scattered by air and reflected by the surface. The processor corrects those contributions to estimate water reflectance. [2] [3]"
+    },
+    {
+      "title": "Flag a patch and its uncertainty",
+      "text": "Mask clouds, glint, land and suspect coastal pixels. Compare valid observations with the bay’s seasonal background. Record the patch outline, acquisition time and valid-water fraction. Sediment, coloured dissolved matter or a harmless bloom can produce an unusual spectrum. Mark a clouded bay as unobserved. [2] [3]"
+    },
+    {
+      "title": "Estimate which station is informative",
+      "text": "Compare the patch with the tide, surface-current forecast and recent local reports. Report its last observed position separately from its projected path. If the projected edge may reach a growing area before the next routine visit, give the sampling coordinator the observation age and a choice of stations. [5]"
+    },
+    {
+      "title": "Close the loop with local results",
+      "text": "Time-stamp the water sample and record the station and depth. Pair the plankton result with the applicable shellfish-tissue result and official area notice. Record whether the extra trip found anything outside the routine sampling record. Retain missed events and false alarms for the next review. [1] [6]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload",
+      "text": "Sentinel-3’s Ocean and Land Colour Instrument (OLCI) is a pushbroom spectrometer. Its 21 bands measure reflected solar radiation at roughly 300 m full-resolution sampling. One nominal square pixel spans about nine hectares. A narrow inlet may contain no reliable water-only pixel. [3]"
+    },
+    {
+      "title": "Spacecraft",
+      "text": "An ocean-colour imager needs stable pointing and geolocation to keep shoreline light out of offshore samples. Radiometric calibration and control of stray light matter because the water signal is weak. Specify onboard storage, downlink capacity and the acquisition-to-delivery time under the host’s actual operating schedule. [3]"
+    },
+    {
+      "title": "Ground and field system",
+      "text": "Download geolocated water products with their quality flags. Archive the observation time, processing version and issue time. The coordinator needs the image, current forecast, station map and laboratory reporting channel. Tie every alert to the station visit it prompted. [1] [3] [5]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational",
+      "geometry": "Polar-orbiting Sentinel-3 sweeps successive strips during daylight passes. [3]",
+      "performance": "Regional coverage is useful beyond the farm. A 300 m nearshore pixel can mix land, clear water and bloom. Successive cloudy passes leave gaps. [2] [3]",
+      "decision": "Measure usable observations over the bay entrance and their arrival time relative to boat departure."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Design alternative",
+      "geometry": "A higher moving orbit gives a larger viewing footprint for a given angular field.",
+      "performance": "For fixed angular sampling, doubling slant range doubles the projected sample dimension near nadir. Finer angular sampling and adequate photon collection would be needed to preserve coastal detail.",
+      "decision": "Require measured coastal imagery and an actual coverage schedule before considering MEO for this service."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional operational example",
+      "geometry": "Korea’s GOCI-II observes a fixed region around the Korean Peninsula repeatedly during daylight. [7]",
+      "performance": "Its local mode is documented at ten observations per day and about 250 m sampling at nadir. More daylight looks can reveal movement between cloud breaks. Persistent cloud still obscures the water. [7]",
+      "decision": "Check regional footprint and view angle. The Korean local-area cadence does not apply to an Irish lease."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing observations",
+      "headline": "US$0 imagery access",
+      "unit": "Open Sentinel-3 products, no minimum area order",
+      "detail": "Copernicus provides free access to Sentinel-3 products. For a December 2026 planning example, allow 32 analyst hours at an assumed US$75/hour, or US$2,400 for replay and review. Add local boat time, approved laboratory tests, storage and integration. A managed-alert tariff and minimum term for a specific bay were unavailable in the cited material. Request a quote per bay and season. [1] [4]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$110.9 million project comparator",
+      "unit": "One ISS-hosted imaging-spectrometer project",
+      "detail": "HICO demonstrated coastal spectroscopy on the space station. A commercial HICO-equivalent hosting price and minimum order were unavailable. For scale, NASA’s inspector general reported US$110.9 million in project costs for the separate ISS-hosted EMIT spectrometer as of May 2023. EMIT studies mineral dust. Its project cost cannot be used as a berth price. Quote payload development, integration, observation rights, delivery and operations separately. [8] [9]"
+    },
+    {
+      "model": "Own a dedicated mission",
+      "headline": "US$964 million estimated life-cycle cost",
+      "unit": "NASA PACE mission, 2022 estimate",
+      "detail": "GAO reported this historical estimate for a global science mission carrying several instruments. NASA’s 2020 launch award put launch and associated costs at approximately US$80.4 million. These figures have overlapping scopes. Neither is a turnkey quote for a small coastal spacecraft. Budget for calibration, bus, launch, ground processing and operations before comparing ownership with a service contract. [10] [11] [12]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Ireland",
+      "iso": "IE",
+      "latitude": 51.67,
+      "longitude": -9.58,
+      "reason": "Bantry Bay has mussel aquaculture on Ireland’s southwest coast. A grower cooperative could replay a season of boat logs against the Marine Institute’s sample records, then ask whether satellite coverage changed the choice of station. [1] [6]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 26.65,
+      "longitude": -82.16,
+      "reason": "Florida’s Gulf coast has an operational NOAA bloom forecast and a separate state shellfish-area status service. A producer could compare the regional forecast with conditions at the entrance to its growing area and plan extra sampling. Closure and reopening remain state decisions. [5] [13]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-3",
+      "status": "Operational data",
+      "text": "OLCI supplies multispectral water observations. NOAA describes using OLCI-derived optical indicators in its bloom products. A buyer can test the archive at its own stations before commissioning an alert. [2] [3] [4]"
+    },
+    {
+      "name": "NASA PACE",
+      "status": "Science data released in 2024",
+      "text": "PACE’s Ocean Color Instrument measures a more detailed spectrum that can distinguish characteristics of phytoplankton communities. Test its added value with local observations before adopting a classification for farm use. [12]"
+    },
+    {
+      "name": "HICO on the International Space Station",
+      "status": "Completed demonstration",
+      "text": "HICO observed coastal waters from 2009 until its mission ended in 2014. Its record demonstrates hosted hyperspectral observation. A new service would need its own host, acquisition rights and delivery arrangements. [8]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A weak bloom may be missed",
+      "text": "Some events produce too little surface biomass for a useful colour contrast. A deep layer, cloud or a mixed shoreline pixel can also hide a signal. Keep routine sampling active on both clear and cloudy days. [1] [2]"
+    },
+    {
+      "title": "Colour and toxicity answer different questions",
+      "text": "A visible patch can have a harmless cause. Water-column pigment and shellfish-tissue toxin are different measurements. Treat an image alert as a reason to investigate and use approved results and official notices for harvesting. [1] [2] [13]"
+    },
+    {
+      "title": "Forecast age matters",
+      "text": "Water can move between overpass and sampling. Store acquisition, alert, boat departure and sample times separately. If uncertainty in the projected position spans several stations, the coordinator should see that range. [5]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay one season",
+      "text": "Use one growing area, its entrance and a nearby comparison station. Reconstruct what products and weather forecasts were available before each historical departure. Freeze the alert rule before evaluating a held-out period."
+    },
+    {
+      "title": "Run alongside routine monitoring",
+      "text": "For a proposed eight-week field pilot, retain all scheduled visits. Let the coordinator select optional additional stations, record reasons for each choice and compare observations with independent plankton and tissue reports. Count station-days without usable imagery in the denominator. [1]"
+    },
+    {
+      "title": "Decide what to buy",
+      "text": "Report lead time before departure, extra boat hours, additional confirmed events, missed laboratory events and alert days with no confirmation. Compare the cost per additional informative visit with extending the routine boat route. If the trial sees too few events, report that uncertainty and defer an annual contract."
+    }
+  ],
+  "conclusion": [
+    "The service earns its price when a timely map helps a boat collect an informative sample that the routine route would have missed. For a narrow or persistently cloudy farm, spending the same money on a sampling station or faster laboratory turnaround may do more for the harvest decision."
+  ],
+  "sources": [
+    {
+      "publisher": "Marine Institute",
+      "title": "Harmful Algal Blooms Inshore Phytoplankton Monitoring",
+      "date": "Accessed 6 December 2026",
+      "url": "https://data.gov.ie/dataset/harmful-algal-blooms-habs-inshore-phytoplankton-monitoring",
+      "id": 1
+    },
+    {
+      "publisher": "NOAA NCCOS",
+      "title": "HAB monitoring products and optical indicators",
+      "date": "Accessed 6 December 2026",
+      "url": "https://coastalscience.noaa.gov/science-areas/habs/hab-monitoring-system/more-information/",
+      "id": 2
+    },
+    {
+      "publisher": "Copernicus",
+      "title": "Sentinel-3 OLCI instrument",
+      "date": "Accessed 6 December 2026",
+      "url": "https://sentiwiki.copernicus.eu/web/s3-olci-instrument",
+      "id": 3
+    },
+    {
+      "publisher": "ESA",
+      "title": "Access to Open and Relevant Data",
+      "date": "Accessed 6 December 2026",
+      "url": "https://knowledge-hub-gda.esa.int/training_resource/access-to-open-and-relevant-data/",
+      "id": 4
+    },
+    {
+      "publisher": "NOAA National Ocean Service",
+      "title": "How do we forecast harmful algal blooms?",
+      "date": "Accessed 6 December 2026",
+      "url": "https://oceanservice.noaa.gov/facts/hab-forecast.html",
+      "id": 5
+    },
+    {
+      "publisher": "Marine Institute",
+      "title": "HABs Inshore Shellfish Biotoxins Monitoring",
+      "date": "Accessed 6 December 2026",
+      "url": "https://data.gov.ie/en_GB/dataset/habs-inshore-shellfish-biotoxins-monitoring",
+      "id": 6
+    },
+    {
+      "publisher": "Choi and colleagues, NASA Technical Reports Server",
+      "title": "GOCI-II measurements and local-area imaging geometry",
+      "date": "2023",
+      "url": "https://ntrs.nasa.gov/api/citations/20240006411/downloads/Choi_accepted_manuscript_Lee_Choi_STE_2023.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "International Space Station Research Results Highlights, HICO mission history",
+      "date": "2017",
+      "url": "https://www.nasa.gov/wp-content/uploads/2022/03/iss_annual_results_highlights_2017_singlepage_11-9-17.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, EMIT project profile",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "U.S. Government Accountability Office",
+      "title": "NASA Assessments of Major Projects, PACE profile",
+      "date": "2022",
+      "url": "https://www.gao.gov/assets/730/721393.pdf",
+      "id": 10
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for PACE",
+      "date": "2020",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-earth-science-mission/",
+      "id": 11
+    },
+    {
+      "publisher": "NASA",
+      "title": "PACE data on ocean, atmosphere and climate now available",
+      "date": "11 April 2024",
+      "url": "https://www.nasa.gov/earth/nasas-pace-data-on-ocean-atmosphere-climate-now-available/",
+      "id": 12
+    },
+    {
+      "publisher": "Florida Department of Agriculture and Consumer Services",
+      "title": "Shellfish harvesting area classification",
+      "date": "Accessed 6 December 2026",
+      "url": "https://www.fdacs.gov/Agriculture-Industry/Aquaculture/Shellfish-Harvesting-Area-Classification",
+      "id": 13
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Mussel farming in Bantry Bay",
+      "alt": "A yellow buoy and a mussel farm on the water in Bantry Bay, Ireland.",
+      "caption": "Bantry Bay, Ireland, June 2025. A sample collected at a farm represents a much smaller area than a satellite pixel.",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_Buoy_and_Mussel_Farm_in_Bantry_Bay_-_geograph.org.uk_-_8080721.jpg",
+      "credit": "Yellow Buoy and Mussel Farm in Bantry Bay by David Dixon / Geograph. Resized and converted to WebP.",
+      "rights": "CC BY-SA 2.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "files": [
+        {
+          "src": "/images/atlas/bantry-mussel-farm-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/bantry-mussel-farm-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A visible bloom off Ireland",
+      "alt": "Blue and green swirls of phytoplankton west of Ireland seen by the Aqua satellite.",
+      "caption": "Aqua MODIS recorded this bloom west of Ireland on 2 June 2006. Its colour reveals surface structure. A shellfish toxin concentration cannot be read from this scene.",
+      "source": "https://commons.wikimedia.org/wiki/File:Phytoplankton_Bloom_off_Ireland.jpg",
+      "credit": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA Goddard Space Flight Center. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Phytoplankton_Bloom_off_Ireland.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/ireland-aqua-bloom-480.webp",
+          "width": 480,
+          "height": 621
+        },
+        {
+          "src": "/images/atlas/ireland-aqua-bloom-900.webp",
+          "width": 900,
+          "height": 1165
+        }
+      ]
+    }
+  }
+}
