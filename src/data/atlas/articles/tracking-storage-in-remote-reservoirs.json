@@ -1,0 +1,318 @@
+{
+  "id": "atlas-020",
+  "slug": "tracking-storage-in-remote-reservoirs",
+  "title": "Tracking storage in remote reservoirs",
+  "industry": "agriculture-water",
+  "family": "Irrigation and water supply",
+  "tags": [
+    "reservoir operations",
+    "water storage"
+  ],
+  "type": "Water accounting",
+  "scope": "civilian",
+  "published": "2026-12-07",
+  "reviewed": "2026-12-07",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar altimetry",
+    "Multispectral imaging"
+  ],
+  "dek": "An irrigation planner needs a storage estimate before the seasonal allocation meeting. The last gauge reading is weeks old. A satellite pass can update the water level and shoreline. How many cubic metres those observations represent depends on the shape of the reservoir beneath them.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Water authorities and irrigation operators. The US Bureau of Reclamation surveys Lake Mead to update the relationship between its elevation and storage. [4]"
+    },
+    {
+      "label": "Decision",
+      "value": "Update the seasonal water account, retain its previous estimate with a wider uncertainty range, or send a crew to check the gauge."
+    },
+    {
+      "label": "Measurements",
+      "value": "Radar gives surface elevation and extent. An optical image offers an independent shoreline. A surveyed elevation–capacity table relates water level to stored volume. [2] [3] [4]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Test free SWOT lake observations against a working gauge before paying for a monitoring subscription or a new survey. [2] [5]"
+    }
+  ],
+  "problem": [
+    "Two reservoirs can fall by the same half metre and lose very different amounts of water. A broad, shallow basin exposes a large area during drawdown. A steep-sided reservoir can lose considerable depth with little movement of its shoreline. To turn a level into a volume, the planner needs the basin’s surveyed capacity at that level. [4]",
+    "In 2022 NASA reported that Lake Mead held about 30% of its capacity. A release planner also needs the applicable operating limits and commitments. An improved observation updates one input to that decision. It does not establish what volume the operator may release. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure the surface height",
+      "text": "SWOT’s Ka-band Radar Interferometer (KaRIn) transmits microwave pulses and receives echoes at antennas separated by a 10 m baseline. Round-trip delay provides slant range. The phase difference between the antennas constrains the arrival angle. With the spacecraft position and attitude, the processor locates the reflecting water surface in three dimensions. [6] [7]"
+    },
+    {
+      "title": "Match the correct water body",
+      "text": "Select the reservoir polygon for the pass and read its elevation, area, uncertainty and quality information. Check partial coverage, adjoining rivers, islands and disconnected arms. Where a clear optical image is available near the pass time, compare the radar boundary with the water visible in the image. Water absorbs strongly in the infrared. Cloud, shadow and snow can make a shoreline ambiguous. [2] [3]"
+    },
+    {
+      "title": "Convert height to volume",
+      "text": "Align the satellite heights and the survey table to the same vertical datum and units. Interpolate between the two surveyed capacities bracketing the observed level. If the datum offset is unknown or the water lies outside the surveyed range, flag absolute storage as unresolved. Reclamation maintains survey records because sediment accumulation can change the relation over time. [4]"
+    },
+    {
+      "title": "Estimate change when the curve is missing",
+      "text": "Between two nearby levels, multiply the change in height by the mean of the two observed surface areas. For a hypothetical rise of 0.5 m from 18 to 20 km², that gives about 9.5 million m³ added, assuming area varies linearly with height across the interval. This calculation gives the increment. A starting volume is still needed to report total storage."
+    },
+    {
+      "title": "Carry uncertainty to the meeting",
+      "text": "For small errors, volume uncertainty due to height alone is approximately surface area times height uncertainty. At 20 km², an illustrative 0.10 m uncertainty contributes about 2 million m³ before survey, shoreline and timing errors. Show the observation date and plausible storage range next to the decision threshold. If the range crosses it, request a gauge check."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload and spacecraft",
+      "text": "KaRIn’s two receive paths need a known baseline and calibrated relative phase. SWOT also carries a nadir altimeter, microwave radiometer and precise orbit determination equipment. A proposed hosted radar must fit the available antenna field of view, power and thermal envelope while maintaining baseline stability and timing. [6] [7]"
+    },
+    {
+      "title": "Optical cross-check",
+      "text": "A multispectral imager such as Landsat 8’s Operational Land Imager records reflected sunlight. The ground processor masks unusable pixels, classifies water and sums pixel areas within the basin boundary. Image date matters during rapid filling. Use the actual fraction of shoreline observed when comparing a scene with a radar pass. [3]"
+    },
+    {
+      "title": "Ground service",
+      "text": "The operator needs georeferenced pass records, a versioned capacity table, gauge metadata and a record of local vertical datums. Log the pass time, product arrival time and quality exclusions. Preserve the original observation when a later survey changes the calculated storage. [2] [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated",
+      "geometry": "SWOT’s science orbit repeats its ground pattern over 21 days. Reservoir location within the swaths determines the dates it can observe. [6]",
+      "performance": "Radar can observe through cloud and without sunlight. A partial pass or contaminated shoreline can still prevent a usable estimate. [2] [7]",
+      "decision": "Inspect the actual history for each reservoir and compare gaps with the planning deadline."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Design alternative",
+      "geometry": "A higher orbit can see more territory at once, but usable radar coverage also depends on swath and viewing geometry.",
+      "performance": "For fixed angular resolution, a longer slant range spreads a measurement over more ground. A proposed instrument must demonstrate adequate echo strength and height precision over the buyer’s basins.",
+      "decision": "Request a site-specific error and coverage budget before considering a new payload."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional context",
+      "geometry": "A geostationary observer can watch a region repeatedly from a fixed direction.",
+      "performance": "The long path makes narrow reservoir arms difficult to resolve. Frequent cloud images can contextualise a wet period without measuring the reservoir’s elevation or submerged capacity.",
+      "decision": "For this purchase, use demonstrated LEO measurements and ground gauges as the reference."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data",
+      "headline": "US$0 for SWOT data access",
+      "unit": "One reservoir or a portfolio, no minimum scene order",
+      "detail": "NASA Earthdata provides free access. As an illustrative December 2026 pilot budget, 40 analyst hours at US$75/hour gives US$3,000 before field travel, survey, cloud computing or integration. Seek a per-reservoir quote for a managed service specifying valid-pass delivery time, quality review and retrospective corrections. A public managed-service minimum was unavailable. [2] [5]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$127.7 million project comparator",
+      "unit": "One historical ISS-hosted laser-altimetry project",
+      "detail": "NASA’s inspector general reported GEDI project costs of US$127.7 million as of May 2023. GEDI measures forest structure. The figure illustrates the scope of a hosted altimeter project and includes more than accommodation. No comparable reservoir-radar hosting price or minimum order was verified. Obtain separate prices for payload, integration, calibration, host operations and downlink. [8]"
+    },
+    {
+      "model": "Own a spacecraft",
+      "headline": "US$822.4 million NASA life-cycle estimate",
+      "unit": "Historical SWOT project replan",
+      "detail": "GAO reported this NASA estimate following the June 2021 replan. NASA’s 2016 launch award separately identified about US$112 million including launch service, integration and related support. The launch figure overlaps the mission budget. These are historical references for an international research mission. A dedicated commercial system requires its own quote for the bus, payload, launch, ground processing and operations. [9] [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 36.1,
+      "longitude": -114.7,
+      "reason": "Lake Mead offers both documented observations of reservoir drawdown and a Reclamation sedimentation survey. An authority could use this well-documented basin to test the method before applying it to reservoirs with intermittent gauges. [1] [4]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -36.55,
+      "longitude": 147.5,
+      "reason": "Goulburn-Murray Water documents Lake Dartmouth’s role in supplying downstream irrigation, domestic and stock water. Its published storage series provides a reference for testing whether a satellite update would improve a seasonal account during a simulated gauge outage. [11] [12]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and CNES SWOT",
+      "status": "Flight mission with published lake products",
+      "text": "The Lake Single-Pass product reports observations for individual lake features. Compare passes of the same reservoir before combining observations across dates. Coverage and quality vary by site. [2] [6]"
+    },
+    {
+      "name": "US Geological Survey Landsat",
+      "status": "Operational optical archive",
+      "text": "NASA’s Lake Mead series uses Landsat images from 1985 to 2025. This archive gives a buyer historical shorelines across a range of water levels, useful for checking basin maps and identifying dates that need closer review. [3]"
+    },
+    {
+      "name": "Bureau of Reclamation",
+      "status": "Survey and operator reference",
+      "text": "Its Lake Mead survey catalogue documents how bathymetric surveys support the storage–elevation relationship. A current survey and an independent gauge series allow the two main sources of error to be tested separately. [1] [4]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Total water and usable water differ",
+      "text": "The survey defines capacity at each level. The operator must then account for inactive storage and local operating constraints. A correct total can still overstate the water available for allocation. [1] [4]"
+    },
+    {
+      "title": "A stable offset can look like water",
+      "text": "A datum mismatch can shift every volume estimate in the same direction. Compare simultaneous gauge and satellite heights across several elevations. Inspect residuals after conversion rather than fitting a correction to a single date. [2] [4]"
+    },
+    {
+      "title": "Sparse observations miss fast changes",
+      "text": "A pass before a storm and another after a release can miss both the peak and the intervening drawdown. Leave the interval unresolved unless independent observations support interpolation. Keep continuous local instrumentation for operational decisions that cannot wait for a pass. [6]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Select the test reservoirs",
+      "text": "Use one basin with a maintained gauge and surveyed table plus one remote candidate. Check pass availability first. Replay a full filling and drawdown period, withholding a contiguous block of gauge data to mimic the actual outage."
+    },
+    {
+      "title": "Compare three estimates",
+      "text": "At each simulated planning meeting, reconstruct the last gauge reading, the satellite-updated estimate and the value later verified from the gauge. Compare bias, absolute volume error, age of the last usable observation and the number of decisions for which the uncertainty interval spans the allocation threshold."
+    },
+    {
+      "title": "Price the missing evidence",
+      "text": "If a constant height offset dominates, survey the gauge reference. If error grows with elevation, review the basin curve. If pass gaps dominate, compare a managed data service with repairing telemetry. Agree on an acceptable storage error and delivery deadline before pricing an annual service."
+    }
+  ],
+  "conclusion": [
+    "The useful output is a dated volume with an uncertainty range the planner can compare with the proposed allocation. Where the basin curve is reliable, free satellite passes may bridge a gauge outage. Where the curve has changed, measuring the basin again may improve the decision more than buying another image."
+  ],
+  "sources": [
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Lake Mead in 2022",
+      "date": "2022",
+      "url": "https://www.jpl.nasa.gov/images/pia25279-lake-mead-2022/",
+      "id": 1
+    },
+    {
+      "publisher": "NASA PO.DAAC",
+      "title": "SWOT Level 2 Lake Single-Pass Vector Data Product, Version D",
+      "date": "Accessed 7 December 2026",
+      "url": "https://data.nasa.gov/dataset/swot-level-2-lake-single-pass-vector-data-product-version-d",
+      "id": 2
+    },
+    {
+      "publisher": "NASA Scientific Visualization Studio",
+      "title": "Lake Mead Recedes: Landsat observations from 1985 to 2025",
+      "date": "2026",
+      "url": "https://svs.gsfc.nasa.gov/15010",
+      "id": 3
+    },
+    {
+      "publisher": "US Bureau of Reclamation",
+      "title": "Lake Mead 2001 sedimentation survey report and area–capacity methodology",
+      "date": "Accessed 7 December 2026",
+      "url": "https://catalog.data.gov/dataset/lake-mead-nevada-arizona-sedimentation-survey-report-2001",
+      "id": 4
+    },
+    {
+      "publisher": "NASA Earthdata",
+      "title": "Earthdata Login and free science data access",
+      "date": "Accessed 7 December 2026",
+      "url": "https://urs.earthdata.nasa.gov/documentation/for_users/welcome",
+      "id": 5
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "SWOT quick facts, spacecraft, payload and coverage",
+      "date": "2022",
+      "url": "https://www.jpl.nasa.gov/press-kits/swot/quick-facts/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "SWOT measurement geometry and the KaRIn instrument",
+      "date": "2022",
+      "url": "https://www.jpl.nasa.gov/images/pia24530-swot-in-orbit-with-view-of-karin-instrument-illustration/",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, GEDI project profile",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "US Government Accountability Office",
+      "title": "NASA Assessments of Major Projects, SWOT profile",
+      "date": "2022",
+      "url": "https://www.gao.gov/assets/730/721393.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services for the global surface water survey mission",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 10
+    },
+    {
+      "publisher": "Goulburn-Murray Water",
+      "title": "Dartmouth Dam and its water supply role",
+      "date": "Accessed 7 December 2026",
+      "url": "https://www.g-mwater.com.au/water-operations/storages/murray/dartmouthdam",
+      "id": 11
+    },
+    {
+      "publisher": "Goulburn-Murray Water",
+      "title": "Storage levels",
+      "date": "Accessed 7 December 2026",
+      "url": "https://www.g-mwater.com.au/water-operations/storage-levels",
+      "id": 12
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "An exposed shoreline at Lake Mead",
+      "alt": "A pale band of exposed rock lines a narrow arm of Lake Mead above Hoover Dam.",
+      "caption": "Lake Mead in April 2026. The light band records an earlier shoreline. Converting a change in level to a volume requires the shape of the basin.",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Mead_and_its_bathtub_ring_upstream_of_Hoover_Dam,_Black_Canyon,_Arizona%E2%80%93Nevada.jpg",
+      "credit": "Christian David. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/lake-mead-black-canyon-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/lake-mead-black-canyon-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Lake Mead seen from Landsat",
+      "alt": "Branching blue waters of Lake Mead surrounded by desert in a Landsat image.",
+      "caption": "Landsat 8 observed the reservoir on 19 July 2022. A mapped shoreline supplies surface area for that date. It leaves the submerged basin floor unseen.",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Mead_in_July_2022_by_Landsat.jpg",
+      "credit": "NASA and USGS, Landsat 8 OLI. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Lake_Mead_in_July_2022_by_Landsat.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/lake-mead-landsat-extent-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "src": "/images/atlas/lake-mead-landsat-extent-900.webp",
+          "width": 900,
+          "height": 900
+        }
+      ]
+    }
+  }
+}
