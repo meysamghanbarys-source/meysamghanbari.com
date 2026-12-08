@@ -1,0 +1,299 @@
+{
+  "id": "atlas-021",
+  "title": "Delivering weather files to many sites at once",
+  "slug": "delivering-weather-files-to-many-sites-at-once",
+  "type": "File distribution",
+  "industry": "telecommunications",
+  "family": "Broadcast and distribution",
+  "tags": [
+    "multicast",
+    "meteorology"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-08",
+  "reviewed": "2026-12-08",
+  "orbits": [
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite multicast"
+  ],
+  "dek": "A weather service can send one copy of a forecast file to every office under a satellite beam. The buying decision turns on which files arrive in time for the briefing, how a site recovers a missed file and how long the feed will remain available.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "The distribution manager at a national weather service, or a supplier delivering weather products to regional forecast desks."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose between an internet feed, a satellite receive station, or both. Compare the cost per complete file delivered to a site before its deadline."
+    },
+    {
+      "label": "When broadcast fits",
+      "value": "Many fixed offices need the same files on the same schedule, particularly where local internet outages disrupt deliveries. [1] [2]"
+    },
+    {
+      "label": "Before ordering",
+      "value": "The U.S. National Weather Service announced plans to retire NOAAPort as early as 31 August 2027. Confirm the transition timetable and a replacement data path before committing to feed-specific hardware. [3]"
+    }
+  ],
+  "problem": [
+    "A forecaster preparing a morning briefing needs the current forecast run. A fast download of yesterday’s run still leaves the desk waiting. If twenty offices need the same update, a satellite broadcaster can transmit it once. Every office still needs a working receiver, access to the product and a way to detect a missed delivery. [1] [2]",
+    "The U.S. National Weather Service distributes satellite imagery alongside radar, model output and other products through its AWIPS Satellite Broadcast Network. In Kenya, the first PUMA-2025 receiving station was installed in Nairobi for access to next-generation Meteosat data. Both are examples of an agency procuring access to weather information produced elsewhere. [1] [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure and prepare the product",
+      "text": "On a GOES-R series satellite, the Advanced Baseline Imager measures radiance in 16 spectral bands. Its visible channels record reflected sunlight. Its thermal infrared channels sense emitted radiation from clouds, the surface and the atmosphere, including at night. A ground processor turns calibrated samples and their locations into image products. Radar and forecast model files can join the same delivery stream from different sources. [1] [5]"
+    },
+    {
+      "title": "Send one copy across the footprint",
+      "text": "The distribution centre selects files and sends a multicast stream to an uplink station. In EUMETCast, the station encodes the stream for digital video broadcasting. A geostationary communications transponder receives the uplink, amplifies it and retransmits it toward its coverage area on a downlink frequency. This relay carries files produced by other instruments. [2] [6]"
+    },
+    {
+      "title": "Rebuild the file at each desk",
+      "text": "A fixed dish collects the downlink. A low-noise block converter feeds a receiver, which recovers packets for the local software. The client assembles and stores subscribed files. Check product ID, issue time, expected size and integrity against the publisher’s inventory before moving the file into the forecast workstation. [2] [7]"
+    },
+    {
+      "title": "Detect and repair gaps",
+      "text": "A one-way feed gives the sender no acknowledgement from an individual office. Keep a local list of expected files and flag an overdue issue even when the last image still opens. For a missed file, use an authorised archive or alternate network where available. Record whether the repair beat the briefing deadline. [1] [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify delivery capacity",
+      "text": "Ask for usable file throughput after error protection, the busiest ten-minute file queue and the footprint at each office. At an assumed 4 Mbit/s of usable throughput, a 60 MB file takes 120 seconds on an empty channel. All covered sites can receive the same transmission at once. Queueing at the uplink and local processing add time. [2]"
+    },
+    {
+      "title": "Check the roof and the workstation",
+      "text": "Survey the view toward the orbital position, local interference and mounting access. Match dish size, polarisation, receiver standard and software to the specific service. Size the disk for peak input and retention. Include power backup, a local time source and a named person who can restore the receiver after a power cut. [2] [7]"
+    },
+    {
+      "title": "Specify the space segment only if needed",
+      "text": "For a hosted relay, specify transponder bandwidth, uplink and downlink coverage, radiated power at the beam edge, frequency coordination and access to a teleport. The host supplies pointing, electrical power and heat rejection. A dedicated operator also needs spacecraft control, station keeping, gateway redundancy and a plan to replace the spacecraft. [6] [8]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Possible with a different distribution network",
+      "geometry": "Low satellites cross a fixed office’s sky. Continuous reception requires multiple spacecraft and handovers. [6]",
+      "performance": "The shorter path reduces propagation delay. A service still has to deliver the same file to each intended site and manage interrupted sessions.",
+      "decision": "Ask the provider to demonstrate delivery through handover and disclose any per-site traffic charges."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Possible with tracking terminals",
+      "geometry": "A moving medium-orbit satellite has a larger footprint than a lower satellite at the same minimum elevation. Coverage still changes with time. [6]",
+      "performance": "A managed connection can carry file traffic. Multicast support and uninterrupted tracking depend on the actual service and terminal.",
+      "decision": "Require a named offer, a compatible receiver and a measured peak-hour file test before budgeting for it."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Operational weather distribution",
+      "geometry": "Above the equator, a geostationary relay holds its apparent position. Fixed dishes within the beam can share a transmission. [1] [2] [6]",
+      "performance": "The propagation path is long, but adding another listening site consumes no extra on-air copy. Roof obstructions, low elevation and downlink margin affect individual offices.",
+      "decision": "Use the operator’s coverage map and test the weakest site during adverse weather."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy files or receive an existing feed",
+      "headline": "US$5,000–10,000 per installed receive station",
+      "unit": "USD per GEONETCast-Americas site · NOAA reference checked 8 December 2026",
+      "detail": "NOAA publishes this range for components purchased and installed, and US$30,000–40,000 for a turnkey station. For three sites the first range gives US$15,000–30,000 before local contingencies. NOAA gives no price year or order minimum. These are planning benchmarks for that service. Obtain separate terms for product rights, support, backup internet, taxes and any roof works. Ask for an internet-only data price for the same file list. [7]"
+    },
+    {
+      "model": "Host a broadcast payload",
+      "headline": "Obtain a scoped quote for one GEO host",
+      "unit": "USD · December 2026 review · commercial minimum and price unpublished in the cited material",
+      "detail": "The FAA’s 2012 US$249.7 million WAAS contract procured two GEO service leases for a navigation broadcast. It illustrates the scope of a contracted space service. The award gives no standalone price for a weather relay. Compare leasing existing capacity with integrating a new payload. Request separate prices for integration, capacity, years of operation, uplink and replacement coverage. [9]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$180 million historical commissioning estimate",
+      "unit": "2006 USD · one AsiaSat 5 communications spacecraft",
+      "detail": "AsiaSat’s filing included construction, launch, launch insurance, tracking and control facilities, related expenses and capitalised interest. The figure covered commissioning. A weather distributor would still budget recurring operations, content and office receivers. For comparison, NASA’s 2021 GOES-U award put launch and associated mission-related costs alone at US$152.5 million for a different spacecraft. Neither figure is a current offer. [8] [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Kenya",
+      "iso": "KE",
+      "latitude": -1.29,
+      "longitude": 36.82,
+      "reason": "Nairobi received the first PUMA-2025 station in August 2024 under an African Union Commission deployment supported by EUMETSAT. The Kenya Meteorological Department is a concrete user for a pilot measuring when Meteosat products become usable at the desk. Confirm the local product list before sizing storage. [4]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 38.98,
+      "longitude": -77.49,
+      "reason": "The National Weather Service operates the AWIPS distribution network. Its planned NOAAPort retirement makes this a migration market. A forecast office can compare a successor feed with the current file inventory and issue times while both paths are available. The marker identifies Sterling, Virginia, pictured above. [1] [3]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "National Weather Service and Galaxy 31",
+      "status": "Operational service with a planned transition",
+      "text": "NWS identifies Galaxy 31 as the commercial relay for its one-way C-band AWIPS stream. The agency’s September 2026 notice gives an earliest retirement date. A purchaser should verify the current implementation schedule and test the successor feed. [1] [3]"
+    },
+    {
+      "name": "EUMETSAT and African Union Commission",
+      "status": "Operational distribution and documented deployment",
+      "text": "EUMETCast distributes product files by satellite. The Nairobi installation demonstrates a real receiving site for the Meteosat transition. Installation alone supplies no measured uptime for other offices. [2] [4]"
+    },
+    {
+      "name": "NOAA GOES-16",
+      "status": "Flight-proven observing instrument",
+      "text": "The full-disk image below was acquired by GOES-16 in March 2023. The ABI instrument supplies observations to product processing. A distribution operator can carry those products alongside files from other missions. [1] [5]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A healthy radio can still deliver stale data",
+      "text": "An upstream processor may stop issuing files while the carrier remains locked. Alarm separately on receiver state, last complete issue and time elapsed since observation."
+    },
+    {
+      "title": "Reception rights differ from onward distribution",
+      "text": "Check access rules for every selected channel, local archiving and sharing with other offices. Include entitlement renewal and software support in the operating budget. [2]"
+    },
+    {
+      "title": "A common uplink creates a common failure",
+      "text": "Two dishes at one site cannot recover a file omitted by the sender. Compare delivery with an independently sourced inventory. Test local power loss separately from a missing upstream product. [1] [2]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose three sites and one briefing",
+      "text": "Run a four-week comparison at headquarters, an office with reliable internet and an office with recurring outages. Agree the product IDs, briefing cutoff and independent reference inventory. Start with compatible equipment already held or offered for evaluation."
+    },
+    {
+      "title": "Measure the delivered file",
+      "text": "Log the issue time, first complete receipt, integrity result, fallback path and time opened by the workstation. Compare broadcast, internet and the combined path on the same issues. Report the on-time fraction and 95th-percentile delivery delay by site. Count missing files explicitly."
+    },
+    {
+      "title": "Make the purchase decision",
+      "text": "During a replay, interrupt one receiver and time recovery of the missing file. Divide the estimated annual cost of each option by timely site-file deliveries. Agree an acceptable deadline-miss rate with the forecasters before the trial. Extend the pilot if no severe-weather or outage period was observed."
+    }
+  ],
+  "conclusion": [
+    "Buy the delivery path that puts a complete, current file on each forecast desk before the deadline. A four-week comparison can show whether a shared satellite broadcast adds continuity worth paying for, and which offices still need a separate recovery path."
+  ],
+  "sources": [
+    {
+      "publisher": "U.S. National Weather Service",
+      "title": "NOAAPort and the AWIPS Satellite Broadcast Network",
+      "date": "Checked 8 December 2026",
+      "url": "https://www.weather.gov/noaaport/NOAAPort",
+      "id": 1
+    },
+    {
+      "publisher": "EUMETSAT",
+      "title": "EUMETCast Europe service and user guide",
+      "date": "Checked 8 December 2026",
+      "url": "https://user.eumetsat.int/data-access/eumetcast-europe",
+      "id": 2
+    },
+    {
+      "publisher": "U.S. National Weather Service",
+      "title": "Updated Public Information Statement 26-63 on planned satellite feed retirement",
+      "date": "18 September 2026",
+      "url": "https://www.weather.gov/media/notification/pdf_2026/pns26-63_Updated_NOAAPort_retire_feedback_aaa.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "EUMETSAT",
+      "title": "First PUMA-2025 receiving station installed in Nairobi",
+      "date": "August 2024",
+      "url": "https://www.eumetsat.int/critical-satellite-infrastructure-starts-deployment-africa",
+      "id": 4
+    },
+    {
+      "publisher": "NOAA and NASA GOES-R Program",
+      "title": "The Advanced Baseline Imager and its spectral channels",
+      "date": "Instrument reference",
+      "url": "https://www.goes-r.gov/multimedia/instr-Abi.html",
+      "id": 5
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Orbits for satellite telecommunications",
+      "date": "Engineering reference",
+      "url": "https://www.esa.int/Applications/Telecommunications_Integrated_Applications/Orbits",
+      "id": 6
+    },
+    {
+      "publisher": "NOAA GEONETCast-Americas",
+      "title": "Receive station components and installed cost ranges",
+      "date": "Undated pricing checked 8 December 2026",
+      "url": "https://www.geonetcastamericas.noaa.gov/what-we-do.html",
+      "id": 7
+    },
+    {
+      "publisher": "Asia Satellite Telecommunications Holdings",
+      "title": "Form 6-K on AsiaSat 5 commissioning and cost basis",
+      "date": "April 2006",
+      "url": "https://www.sec.gov/Archives/edgar/data/1015276/000095014206000920/form6k_042806.txt",
+      "id": 8
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS GEO satellite service lease award, SatNav News",
+      "date": "Fall 2012, p. 4",
+      "url": "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/ato/SatNavNews_Fall_2012_final_web.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for GOES-U",
+      "date": "September 2021",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-goes-u-mission/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Inside the Sterling forecast office",
+      "alt": "Forecasters’ desks and banks of monitors at the Baltimore–Washington weather forecast office in Sterling, Virginia.",
+      "caption": "The operations room in Sterling, Virginia, in 2018. A receiving system earns its place when the forecaster can open the latest file before a briefing.",
+      "source": "https://commons.wikimedia.org/wiki/File:2018-02-24_19_18_40_The_Operations_room_within_the_National_Weather_Service%27s_Baltimore-Washington_Weather_Forecast_Office_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+      "credit": "Famartin. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/sterling-forecast-office-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/sterling-forecast-office-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A full-disk weather observation from GOES-16",
+      "alt": "Full Earth disk with clouds over the Americas and the surrounding oceans, observed by GOES-16.",
+      "caption": "GOES-16’s Advanced Baseline Imager observed this disk on 11 March 2023 at 17:00 UTC. An image like this can be distributed to many offices after processing on the ground.",
+      "source": "https://commons.wikimedia.org/wiki/File:Earth_viewed_by_GOES-16_2023-03-11_1700Z.jpg",
+      "credit": "NOAA / GOES-16. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Earth_viewed_by_GOES-16_2023-03-11_1700Z.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/goes16-weather-file-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "src": "/images/atlas/goes16-weather-file-900.webp",
+          "width": 900,
+          "height": 900
+        }
+      ]
+    }
+  }
+}
