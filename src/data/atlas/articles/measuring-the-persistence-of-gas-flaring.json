@@ -1,0 +1,315 @@
+{
+  "id": "atlas-022",
+  "title": "Measuring the persistence of gas flaring",
+  "slug": "measuring-the-persistence-of-gas-flaring",
+  "type": "Emissions activity monitoring",
+  "industry": "energy-infrastructure",
+  "family": "Industrial operations",
+  "tags": [
+    "gas flares",
+    "energy reporting"
+  ],
+  "published": "2026-12-09",
+  "reviewed": "2026-12-09",
+  "scope": "civilian",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Nighttime infrared radiometry"
+  ],
+  "dek": "A flare visible on nine clear nights out of ten deserves a different follow-up from one seen once in a month of cloud. Operators can use that difference to decide which operating logs and meters to check first.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "An oilfield operations manager reconciling reported flaring, or an independent assurance team selecting facilities for review."
+    },
+    {
+      "label": "Decision",
+      "value": "Prioritise sites where repeated thermal detections disagree with the operating record. Keep nearby stacks grouped when a satellite cannot separate them."
+    },
+    {
+      "label": "Measurement",
+      "value": "Count usable nights with a hot source at the site and report the number of usable nights alongside it. A passing satellite samples moments within the night. [1]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with the World Bank’s annual site estimates. For dated Nightfire detections, the Colorado School of Mines offers commercial users a paid one-year subscription. Ask for a sample covering the facilities and seasons under review. [2] [3]"
+    }
+  ],
+  "problem": [
+    "An operator planning a gas recovery project needs to know whether burning recurs at the same facility. A short maintenance event and a regularly operating flare can both produce a bright observation. Compare repeated observations with meter readings, maintenance windows and the dates when the gas gathering line was available. [1]",
+    "The World Bank publishes annual estimates by individual flare location. Its 2026 tracker revised the detection methodology and reconstructed earlier estimates. Use the same release across years so a change in processing does not look like a change in operations. The annual figures identify candidates for review. Dated observations are needed to reconcile a particular shift or outage. [2] [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Identify a hot source at night",
+      "text": "A flame can occupy a small fraction of a satellite pixel yet emit strongly near 1.6 micrometres. At night, reflected sunlight no longer dominates that shortwave infrared band. VIIRS Nightfire combines radiances from several bands to estimate the hot source’s temperature and emitting area against a cooler background. One band alone cannot resolve both unknowns. [1] [5]"
+    },
+    {
+      "title": "Associate detections with a facility",
+      "text": "Group repeat detections around the operator’s flare inventory. Retain the acquisition time, satellite, cloud and quality flags, viewing geometry and any saturation. Screen out wildfires and other industrial hot sources using land use and operating records. Multiple stacks inside one footprint may require a single facility-level result. [1] [5]"
+    },
+    {
+      "title": "Count nights with usable coverage",
+      "text": "For each facility, build a calendar of all overpasses, including clear passes with no detection. Group observations by local night using one consistent pass-selection rule. In a worked example, 12 detected nights out of 16 usable nights gives 75%. Fourteen additional cloudy or missing nights in a 30-night month remain unknown. Report all three counts and apply the same rule to every month. [1]"
+    },
+    {
+      "title": "Compare with gas volumes",
+      "text": "Radiant heat depends on the fitted emitting area and approximately the fourth power of absolute temperature. Converting it to gas volume requires empirical calibration. Match the observation month and facility boundary to the operator’s metered volume. Investigate outliers against maintenance records and meter quality before assigning a cause. [1] [4]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify the bands and usable range",
+      "text": "VIIRS on a polar-orbiting spacecraft supplies nighttime shortwave and thermal measurements. For a proposed payload, require simultaneous calibrated bands, including one near the flare emission peak, thermal background measurements and enough dynamic range for bright sources. Ask for detection and saturation results on small and large flares at representative scan angles. [1] [5]"
+    },
+    {
+      "title": "Plan the night passes",
+      "text": "Specify local overpass time, swath, pointing knowledge and pixel geolocation at the edge of the scan. The spacecraft must power and thermally stabilise the detector, timestamp the samples, buffer the swath and downlink it with calibration and attitude records. A tighter footprint is valuable only if the revisit schedule still yields enough clear nights. [1]"
+    },
+    {
+      "title": "Acquire the denominator",
+      "text": "Request the coverage and cloud mask alongside the point detections. Store sensor identity, processing version and local-night convention with each facility summary. A point feed alone cannot tell whether a missing point means a clear non-detection or a missing observation. [1] [5]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated by VIIRS Nightfire",
+      "geometry": "A polar-orbiting imager samples a site on successive passes at particular local times. [1] [5]",
+      "performance": "A subpixel flame may register strongly. Clouds, scan angle and several stacks sharing a footprint limit interpretation.",
+      "decision": "Buy a trial with clear-pass counts and confidence flags for each site."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom infrared payload would need demonstration",
+      "geometry": "At a greater slant range, the same instantaneous angular field of view covers more ground.",
+      "performance": "More background enters a pixel containing a small flame. Resolving the same ground area demands finer angular sampling and an appropriate aperture.",
+      "decision": "Require a detection trial at the intended range, including small flares and mixed industrial sites, before soliciting a host."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Frequent regional observations, coarse footprints",
+      "geometry": "A geostationary imager views one region repeatedly. ABI offers a 3.9 micrometre band with 2 km nominal sampling at the satellite subpoint. [6]",
+      "performance": "Rapid imaging can sample a large hot event repeatedly. Coarse off-nadir footprints and cloud can hide weak sources or merge adjacent stacks.",
+      "decision": "Test whether the named instrument detects the site reliably and whether its band set supports the intended retrieval."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy observations and reconcile records",
+      "headline": "US$3,600 illustrative analyst budget, plus data licence",
+      "unit": "December 2026 USD · one 12-site pilot",
+      "detail": "Assume 48 analyst hours at US$75/hour. The amount excludes the data subscription, travel, meter work and tax. The World Bank offers public annual site estimates. Mines specifies a paid one-year commercial Nightfire subscription. A public dollar tariff or smaller order was not verified. Request a quote covering archive access, repeat updates and sharing findings with an auditor. [2] [3]"
+    },
+    {
+      "model": "Host an infrared instrument",
+      "headline": "US$66.1 million historical project cost",
+      "unit": "NASA project expenditure as of May 2023 · one ISS-hosted thermal instrument",
+      "detail": "NASA’s inspector general reports this amount for ECOSTRESS, an instrument launched in 2018 to study plant water stress. It demonstrates thermal payload hosting. Its spectral design serves a different task. The project cost does not isolate a hosting fee. Obtain a quote for one suitable multiband instrument, including integration, calibration, night access and data rights. [7]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$839 million planned mission life-cycle benchmark",
+      "unit": "2021 NASA assessment · one Landsat 9 mission",
+      "detail": "Landsat 9 provides a government Earth-observation benchmark. NASA separately announced approximately US$153.8 million in 2017 for launch service and related costs. The launch figure is a separate accounting scope and should not be added to the life-cycle estimate. A commercial flare mission needs its own quotes for instrument, bus, integration, launch, ground processing and operations. No comparable turnkey price was verified. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 48.15,
+      "longitude": -103.62,
+      "reason": "The North Dakota Department of Mineral Resources reports monthly gas capture and flaring in the Bakken. Its June 2026 report put statewide April capture at 95.5%. A Williston Basin operator can compare satellite activity and its own records at the facility level while using the state series for context. The marker represents the region. [10]"
+    },
+    {
+      "country": "Nigeria",
+      "iso": "NG",
+      "latitude": 4.82,
+      "longitude": 7.05,
+      "reason": "Nigeria’s National Oil Spill Detection and Response Agency publishes a Gas Flare Tracker based on Nightfire. Its processing applies a temperature filter. An assurance team in the Niger Delta can compare site matches and eligibility rules before interpreting discrepancies with field reports. The marker identifies the Port Harcourt area. [11]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Earth Observation Group, Colorado School of Mines",
+      "status": "Established observation product",
+      "text": "Nightfire provides geolocated thermal detections and retrievals. Confirm which satellites, product versions and quality layers the supplier delivers for the contract period. NOAA announced the end of Suomi NPP science data delivery on 2 November 2026 and identifies NOAA-20 and NOAA-21 as complementary platforms. Require a recent sample before assuming historical coverage continues. [3] [5] [12]"
+    },
+    {
+      "name": "World Bank Global Flaring and Methane Reduction Partnership",
+      "status": "Published annual estimates",
+      "text": "The 2026 tracker and its site-level series provide a baseline for comparing sustained flaring across facilities. They aggregate activity over a year. The volume estimate alone cannot distinguish continuous burning from larger intermittent events. [2] [4]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A dark pass has several explanations",
+      "text": "Small flames, cloud and oblique viewing can suppress a detection. An unlit stack can vent gas without producing a flame signature. The thermal record alone cannot quantify unburned methane or prove that a site stopped releasing gas. [1] [5]"
+    },
+    {
+      "title": "Persistence is conditional on sampling",
+      "text": "A regularly timed night pass can miss daytime-only operation. Two detections on one night should not double its weight. Check the fraction of usable nights and rerun comparisons on matched overpass times when changing spacecraft. [1] [12]"
+    },
+    {
+      "title": "Ordinary lights appear in night photographs",
+      "text": "The accompanying VIIRS Day-Night Band image shows the regional pattern of artificial lighting. Infrared radiances and temperature estimates provide the evidence for classifying a hot source. [1] [13]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Select twelve facilities",
+      "text": "Choose isolated and clustered stacks with operator permission. Include sites with continuous, intermittent and recorded zero flaring. Obtain a year of daily operating logs and metered totals. Reserve several sites for evaluation after the matching rules are set."
+    },
+    {
+      "title": "Replay one year in four weeks",
+      "text": "Compute monthly detected and usable nights. Independently label matches to operating records and report unresolved clusters. Review disagreement at the overpass time with the local engineer. Report false alerts, known events missed and the fraction of facility-months with inadequate coverage."
+    },
+    {
+      "title": "Decide what to buy",
+      "text": "Compare the cost per discrepancy resolved with the existing audit process. Expand coverage only if the observations identify enough additional, actionable discrepancies within the team’s review capacity. Where cloud or stack spacing makes a decision impossible, report that site explicitly."
+    }
+  ],
+  "conclusion": [
+    "A buying trial should deliver a dated list of facilities to review, the clear-night count behind each ranking and the operating evidence that resolves each discrepancy. Those three outputs let a manager judge whether repeat observations improve the next audit."
+  ],
+  "sources": [
+    {
+      "publisher": "Zhizhin et al.",
+      "title": "Measuring gas flaring with multispectral VIIRS Nightfire",
+      "date": "2021",
+      "url": "https://doi.org/10.3390/rs13163078",
+      "id": 1
+    },
+    {
+      "publisher": "World Bank",
+      "title": "Global gas flaring data and individual flare location estimates",
+      "date": "2026",
+      "url": "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data",
+      "id": 2
+    },
+    {
+      "publisher": "Colorado School of Mines, Payne Institute",
+      "title": "VIIRS Nightfire licensing",
+      "date": "Checked 9 December 2026",
+      "url": "https://payneinstitute.mines.edu/viirs-nightfire-licensing/",
+      "id": 3
+    },
+    {
+      "publisher": "World Bank",
+      "title": "Global Gas Flaring Tracker and revised methodology",
+      "date": "June 2026",
+      "url": "https://thedocs.worldbank.org/en/doc/b34e0c054bb3fe3695e70154c28eef3f-0400072026/original/Global-Gas-FlaringTracker-June-23-2026.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "Colorado School of Mines, Earth Observation Group",
+      "title": "VIIRS Nightfire product and retrievals",
+      "date": "Product documentation",
+      "url": "https://eogdata.mines.edu/products/vnf/",
+      "id": 5
+    },
+    {
+      "publisher": "NOAA",
+      "title": "ABI scan mode and channel summary",
+      "date": "Instrument reference",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/abi-scan-mode-information-and-channel-summary",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, ECOSTRESS project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Planned Landsat 9 life-cycle cost",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 launch services contract",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 9
+    },
+    {
+      "publisher": "North Dakota Department of Mineral Resources",
+      "title": "Director’s Cut, gas capture statistics",
+      "date": "18 June 2026",
+      "url": "https://www.dmr.nd.gov/dmr/sites/default/files/documents/Directors_Cut/2026/Directors_Cut_2026-06-18.pdf",
+      "id": 10
+    },
+    {
+      "publisher": "Nigerian Gas Flare Tracker",
+      "title": "Data sources and processing",
+      "date": "Checked December 2026",
+      "url": "https://www.nosdra.gasflaretracker.ng/data.html",
+      "id": 11
+    },
+    {
+      "publisher": "NOAA",
+      "title": "Updated notice of Suomi NPP data cessation",
+      "date": "October 2026",
+      "url": "https://oceanwatch.noaa.gov/cwn/news/2026-10-01/cessation-suomi-national-polar-orbiting-partnership-s-npp-data-update-1.html",
+      "id": 12
+    },
+    {
+      "publisher": "NASA Earth Observatory",
+      "title": "Gas drilling, North Dakota",
+      "date": "2012",
+      "url": "https://science.nasa.gov/earth/earth-observatory/gas-drilling-north-dakota-79810/",
+      "id": 13
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Gas flaring in North Dakota",
+      "alt": "Flame burning at a Bakken oilfield site in North Dakota.",
+      "caption": "A Bakken flare photographed in January 2012. A single observation records activity at one moment.",
+      "credit": "Joshua Doubek. Resized and converted to WebP.",
+      "source": "https://commons.wikimedia.org/wiki/File:North_Dakota_Flaring_of_Gas.JPG",
+      "rights": "CC BY-SA 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "files": [
+        {
+          "src": "/images/atlas/bakken-flare-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/bakken-flare-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Bakken at night from Suomi NPP",
+      "alt": "Nighttime satellite view of the northern Great Plains, with lights scattered across the Bakken oilfields.",
+      "caption": "The VIIRS Day-Night Band saw lights across the Bakken on 12 November 2012. Equipment lighting and cities also appear. The infrared analysis described here separates hot combustion sources from ordinary lighting.",
+      "credit": "NASA Earth Observatory / Jesse Allen and Robert Simmon, using Suomi NPP VIIRS data. Resized and converted to WebP.",
+      "source": "https://science.nasa.gov/earth/earth-observatory/gas-drilling-north-dakota-79810/",
+      "rights": "NASA Earth Observatory image use",
+      "rightsUrl": "https://science.nasa.gov/earth/faq/",
+      "files": [
+        {
+          "src": "/images/atlas/bakken-night-lights-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "src": "/images/atlas/bakken-night-lights-900.webp",
+          "width": 900,
+          "height": 900
+        }
+      ]
+    }
+  }
+}
