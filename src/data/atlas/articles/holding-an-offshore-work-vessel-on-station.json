@@ -1,0 +1,329 @@
+{
+  "id": "atlas-023",
+  "title": "Holding an offshore work vessel on station",
+  "slug": "holding-an-offshore-work-vessel-on-station",
+  "type": "Position reference",
+  "industry": "navigation-geospatial",
+  "family": "Equipment guidance",
+  "tags": [
+    "offshore construction",
+    "dynamic positioning"
+  ],
+  "published": "2026-12-10",
+  "reviewed": "2026-12-10",
+  "scope": "civilian",
+  "orbits": [
+    "MEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite navigation",
+    "Precise point positioning"
+  ],
+  "dek": "A crane vessel needs to know where its working point is while wind and current push the hull. Corrected satellite navigation supplies one position reference. The buying question is what evidence the bridge will still have if several receivers lose corrections together.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "The marine superintendent responsible for a construction vessel’s dynamic-positioning equipment, working with the bridge team and vessel integrator."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose a receiver, correction service and independent reference that fit the vessel’s approved configuration and operating area. Check the entire path from antenna to control desk. [1] [2]"
+    },
+    {
+      "label": "What the satellite supplies",
+      "value": "A time and orbit message that lets the ship measure ranges. The vessel estimates its position and the onboard controller commands thrusters. [3] [4]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Request a shadow trial of the proposed service against an independently measured position. Put correction age, reacquisition time and loss-of-service reporting in the acceptance criteria. [1] [5]"
+    }
+  ],
+  "problem": [
+    "A vessel can report a steady position at its antenna while its stern moves as the ship turns. During an offshore lift, the working point and the allowable movement depend on the job. The superintendent needs to know which point the display represents and when a trustworthy estimate stops being available. Saipem used its heavy-lift vessel to install foundations for 114 turbines at Seagreen off Scotland. [2] [6]",
+    "An IMCA incident report describes several differential GNSS units losing correction signals during the same operation. Buying a second receiver can protect against a failed box while leaving both units exposed to a common obstruction or correction outage. Evaluate what remains available under each failure before assigning value to redundancy. [1] [7]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure ranges to moving satellites",
+      "text": "The receiver aligns each satellite’s coded signal with a local replica. Code travel time multiplied by the speed of light gives a pseudorange, which includes receiver clock error, atmospheric delay and other biases. A conventional three-dimensional fix estimates three position coordinates and a clock offset from at least four suitably placed satellites. Carrier phase adds a finer measurement but includes an initially unknown whole number of cycles. [3] [5]"
+    },
+    {
+      "title": "Correct the measurements",
+      "text": "Ground stations track signals and estimate errors in satellite clocks and orbits. Galileo’s High Accuracy Service (HAS) distributes precise corrections through E6-B and the internet. A compatible receiver combines corrections with its own observations using precise point positioning. The solution needs time to converge, particularly after interrupted tracking. Record the actual correction age and solution state on the vessel. [3] [5]"
+    },
+    {
+      "title": "Move the fix to the working point",
+      "text": "Survey the antenna offset from the vessel reference point. Use the vessel attitude at the same measurement time to rotate that offset into the navigation frame. For illustration, a 1° heading error on a 30 m horizontal offset produces about 0.52 m of transverse error, even if the antenna coordinates are exact. Kongsberg’s DPS i3 is one example of a marine position sensor with lever-arm compensation. [2]"
+    },
+    {
+      "title": "Compare references before applying thrust",
+      "text": "The dynamic-positioning system combines selected position references with vessel heading, motion and environmental measurements. The controller estimates the vessel’s displacement from its set point and requests thrust. A seabed acoustic reference or a suitable relative reference to a fixed structure can provide a measurement with different failure modes. Check agreement at the same point, time and datum. [1] [2] [7]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify the navigation payload",
+      "text": "Galileo spacecraft carry atomic clocks and transmit time-tagged ranging signals and navigation data. The ground segment tracks the constellation, estimates clock and orbit parameters and uplinks updates. Any new ranging payload needs stable time, a calibrated antenna, orbit determination, power, thermal control and monitoring of the signal actually delivered to users. [3] [8]"
+    },
+    {
+      "title": "Trace every shipboard input",
+      "text": "Specify a multi-frequency antenna and receiver, the correction decoder, surveyed offsets, heading and motion inputs, time synchronisation and the interface to the vessel controller. Check antenna visibility over the intended headings with the crane in its working positions. Record which units share power, antennas, correction providers and delivery links. [1] [2] [7]"
+    },
+    {
+      "title": "Define what happens to stale data",
+      "text": "Require position, epoch, quality state and correction age in the trial record. Verify that the installed interface flags degraded data and that the bridge can distinguish a held last position from a fresh estimate. A second correction delivery path can bridge a link outage while still sharing the original correction source. [1] [9]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Navigation demonstration",
+      "geometry": "The first two spacecraft of ESA’s Celeste low-orbit navigation demonstration launched in March 2026. Their apparent direction changes rapidly from a vessel. [10]",
+      "performance": "Lower range can improve received power for a given transmitter. Continuity depends on constellation size, handovers, signals and receiver compatibility.",
+      "decision": "Treat a demonstration as a trial input. Require coverage and availability evidence for the work area before assigning it an operational role."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Operational navigation constellation",
+      "geometry": "Galileo satellites orbit at about 23,222 km in three planes. The vessel receives simultaneous ranges from different directions. [8]",
+      "performance": "Geometry helps separate horizontal, vertical and timing errors. A crane or nearby structure can obstruct several lines of sight together. [1]",
+      "decision": "Use recorded geometry, quality flags and independent residuals across the actual work headings."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Correction relay",
+      "geometry": "A geostationary broadcast appears in a fixed direction, allowing an augmentation provider to cover a broad region from one orbital slot. FAA’s WAAS service leases illustrate this architecture. [11]",
+      "performance": "Loss of sight to the correction relay can affect multiple receivers while the MEO ranging signals are still visible. One relay alone lacks the geometry for a standalone three-dimensional fix. [7]",
+      "decision": "Test satellite and internet delivery separately and document the correction network they share. [9]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use an existing correction service",
+      "headline": "US$0 Galileo HAS access fee",
+      "unit": "December 2026 · service access per compatible receiver",
+      "detail": "EUSPA provides HAS free of charge. The access fee excludes receiver hardware, installation, integration, support, an independent reference and vessel acceptance. Fugro advertises satellite delivery with internet backup. Its cited page publishes no offshore tariff or minimum term. Request a written quote for one vessel, its receiver count, operating area and mobilisation window. As a planning example, 24 integration hours at an assumed US$125/hour add US$3,000 before vessel time. [5] [9]"
+    },
+    {
+      "model": "Host a correction broadcast payload",
+      "headline": "US$249.7 million for two historical GEO service leases",
+      "unit": "September 2012 USD · FAA contract value",
+      "detail": "The WAAS award covers two geostationary service leases for civil aviation augmentation. It gives no standalone hosted-payload price. For an offshore correction broadcast, obtain a quote for one host, including integration, coverage, uplink, monitoring, service years and replacement arrangements. The operator still needs the ground network that generates corrections. [11]"
+    },
+    {
+      "model": "Commission navigation spacecraft",
+      "headline": "US$196.691 million for two launch services alone",
+      "unit": "2024 award · Galileo L12 and L13 launch services, excluding VAT",
+      "detail": "Separately, ESA awarded €1.47 billion in 2021 to design and build a batch of 12 next-generation Galileo satellites. These contracts cover different spacecraft generations and scopes. Neither covers the complete lifetime cost of a new service. A single dedicated spacecraft cannot supply a standalone continuous three-dimensional fix. Budget the constellation, clocks, monitoring stations, operations and replacements before comparing ownership with a subscription. No transferable full-mission quote was identified. [12] [13]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 56.61,
+      "longitude": -1.88,
+      "reason": "At Seagreen off the Angus coast, Saipem installed turbine foundations and the offshore substation using Saipem 7000. A superintendent commissioning a similar vessel can evaluate position consistency during a lift and across changes in crane orientation. The marker indicates the project area. [6]"
+    },
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "latitude": 51.7,
+      "longitude": 3.0,
+      "reason": "Van Oord and Ørsted completed installation of 94 array cables at Borssele I and II. Cable construction contractors are potential buyers for vessel positioning during offshore work. Agreement on the vessel reference point and time stamps also matters when comparing bridge and survey records. The marker represents the wind farm area. [14]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Galileo High Accuracy Service",
+      "status": "Available to compatible receivers",
+      "text": "EUSPA publishes a free precise correction service. Availability of that signal does not establish the fitness of a particular integrated vessel system for a lift. Test the receiver, correction delivery and bridge interface together. [5]"
+    },
+    {
+      "name": "Fugro Marinestar and Kongsberg DPS",
+      "status": "Commercial service and marine receiver examples",
+      "text": "Fugro documents L-band correction delivery with internet backup. Kongsberg documents multi-frequency positioning and lever-arm compensation in the DPS i3. Confirm the exact supported service, firmware, interface and contract separately with each supplier. [2] [9]"
+    },
+    {
+      "name": "ESA Celeste",
+      "status": "In-orbit demonstration",
+      "text": "The first launch establishes flight hardware for low-orbit navigation experiments. It supplies a comparison for future procurement and carries no availability commitment for this vessel in the cited announcement. [10]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Agreement can conceal a common error",
+      "text": "Two receivers using the same corrections can agree while both are wrong. Compare with an independent measurement principle and trace shared infrastructure. Check the vessel’s approved redundancy analysis and operating guidance with its qualified DP team. [1] [7]"
+    },
+    {
+      "title": "Accuracy and station keeping measure different things",
+      "text": "A small GNSS position error does not establish how much wind or current the vessel can resist. Thruster capability, power availability and vessel dynamics are separate acceptance questions. Keep reference-system tests distinct from vessel capability trials. [1] [7]"
+    },
+    {
+      "title": "Absolute and relative position answer different questions",
+      "text": "An acoustic reference tied to the seabed and a relative sensor looking at a moving object use different frames. State what is fixed for this job, which point the reference follows and how changes are presented to the bridge. [1] [2]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Define the comparison ashore",
+      "text": "Choose one vessel, the work point, its datum and the operating headings. Have the superintendent, survey lead and DP team agree the project-specific position, continuity and alerting criteria. Price vessel time separately. Use a simulator or recorded inputs to rehearse loss and recovery."
+    },
+    {
+      "title": "Collect shadow data",
+      "text": "Record a port baseline followed by a representative offshore transit or approved trial with the new receiver in observation-only mode. Log independent reference positions, time, heading, motion, fix status and correction age. Include obstructed and open-sky periods. Exclude intervals where the independent comparison itself is invalid and report how much data that removes."
+    },
+    {
+      "title": "Price the usable performance",
+      "text": "Report horizontal error at the agreed point, 95th-percentile error, longest unavailable interval, unflagged jumps and recovery time. Replay correction loss and compare supplier claims with the bridge output. Count windows meeting all agreed criteria and divide the quoted annual cost by expected usable vessel-days. Submit results to the vessel’s normal approval process."
+    }
+  ],
+  "conclusion": [
+    "Purchase the position reference that stays interpretable at the vessel’s working point. A trial should tell the bridge team how far the estimate can move, which failures are visible and what independent evidence remains when corrections disappear."
+  ],
+  "sources": [
+    {
+      "publisher": "International Marine Contractors Association",
+      "title": "New equipment, unexpected consequences",
+      "date": "2026 incident report",
+      "url": "https://www.imca-int.com/resources/dp/dp-incidents/new-equipment-unexpected-consequences/",
+      "id": 1
+    },
+    {
+      "publisher": "Kongsberg",
+      "title": "DPS i3 differential positioning sensor",
+      "date": "Product data sheet",
+      "url": "https://www.kongsberg.com/globalassets/kongsberg/1.-what-we-do/2.-ocean-space/6.-navigation--positioning/dps/documents/110-0048136_ds_a---dpsi3.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Galileo on the ground",
+      "date": "System description",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/galileo/galileo-on-the-ground",
+      "id": 3
+    },
+    {
+      "publisher": "Saipem",
+      "title": "Saipem 7000 heavy-lift vessel and dynamic positioning",
+      "date": "Fleet specification",
+      "url": "https://www.saipem.com/en/solutions-energy-transition/fleet-and-yards/saipem-7000",
+      "id": 4
+    },
+    {
+      "publisher": "EU Agency for the Space Programme",
+      "title": "Galileo High Accuracy Service",
+      "date": "Checked 10 December 2026",
+      "url": "https://www.euspa.europa.eu/galileo-has",
+      "id": 5
+    },
+    {
+      "publisher": "Saipem",
+      "title": "Seagreen offshore wind farm installation scope",
+      "date": "Project record",
+      "url": "https://www.saipem.com/en/saipem-worldwide-projects/seagreen-offshore-wind-farm",
+      "id": 6
+    },
+    {
+      "publisher": "International Marine Contractors Association",
+      "title": "Lack of operational planning leads to DP incident",
+      "date": "2020",
+      "url": "https://www.imca-int.com/resources/dp/dp-incidents/lack-of-operational-planning-leads-to-dp-incident/",
+      "id": 7
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "What is Galileo?",
+      "date": "Mission reference",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/galileo/what-is-galileo",
+      "id": 8
+    },
+    {
+      "publisher": "Fugro",
+      "title": "Marinestar satellite positioning",
+      "date": "Product reference",
+      "url": "https://www.fugro.com/expertise/satellite-positioning/marinestar",
+      "id": 9
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "First Celeste satellites launched",
+      "date": "28 March 2026",
+      "url": "https://www.esa.int/Applications/Satellite_navigation/Celeste/Celeste_s_first_satellites_launched_to_explore_LEO-based_satellite_navigation",
+      "id": 10
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS GEO satellite service lease award, SatNav News",
+      "date": "Fall 2012, page 4",
+      "url": "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/ato/SatNavNews_Fall_2012_final_web.pdf",
+      "id": 11
+    },
+    {
+      "publisher": "European Union, Tenders Electronic Daily",
+      "title": "Notice 507009-2024, two Galileo launch services",
+      "date": "2024",
+      "url": "https://ted.europa.eu/en/notice/507009-2024/pdfs",
+      "id": 12
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Design and build contracts for new generation of Galileo",
+      "date": "2021",
+      "url": "https://www.esa.int/Applications/Satellite_navigation/ESA_signs_contract_for_new_generation_of_Galileo",
+      "id": 13
+    },
+    {
+      "publisher": "Van Oord",
+      "title": "Array cables installed at Borssele I and II",
+      "date": "13 July 2020",
+      "url": "https://www.vanoord.com/en/updates/orsted-and-van-oord-have-successfully-installed-all-array-cables-borssele-i-ii-offshore/",
+      "id": 14
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Saipem 7000",
+      "alt": "Saipem 7000 with two cranes and an offshore jacket on deck.",
+      "caption": "Saipem 7000 holding station with a jacket bound for offshore Canada, as documented by the photographer.",
+      "source": "https://commons.wikimedia.org/wiki/File:Saipem_7000.jpg",
+      "credit": "TeeGeeNo at English Wikipedia. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "files": [
+        {
+          "src": "/images/atlas/saipem-station-480.webp",
+          "width": 480,
+          "height": 422
+        },
+        {
+          "src": "/images/atlas/saipem-station-900.webp",
+          "width": 900,
+          "height": 791
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Galileo spacecraft after thermal vacuum testing",
+      "alt": "Galileo navigation spacecraft being removed from a thermal vacuum test chamber.",
+      "caption": "A Galileo spacecraft after thermal vacuum testing. Its navigation payload supplies timing signals that a receiver on the vessel can use to estimate position.",
+      "source": "https://commons.wikimedia.org/wiki/File:Galileo_vacuum_test_ESA383192.jpg",
+      "credit": "ESA–G. Porter. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/galileo-vacuum-test-480.webp",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "src": "/images/atlas/galileo-vacuum-test-900.webp",
+          "width": 900,
+          "height": 599
+        }
+      ]
+    }
+  }
+}
