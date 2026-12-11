@@ -1,0 +1,329 @@
+{
+  "id": "atlas-024",
+  "title": "Planning port shutdowns ahead of tropical cyclones",
+  "slug": "planning-port-shutdowns-ahead-of-tropical-cyclones",
+  "type": "Forecast support",
+  "industry": "weather-hazards",
+  "family": "Fire and storms",
+  "tags": [
+    "cyclones",
+    "port operations"
+  ],
+  "published": "2026-12-11",
+  "reviewed": "2026-12-11",
+  "scope": "civilian",
+  "orbits": [
+    "GEO",
+    "LEO"
+  ],
+  "technologies": [
+    "Infrared imaging",
+    "Passive microwave radiometry"
+  ],
+  "dek": "A terminal needs time to finish cargo moves, secure equipment and get people home before hazardous winds arrive. Satellite observations help forecasters track a cyclone. The port’s decision depends on the official warning, local conditions and how long each job takes.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A terminal continuity manager or harbour master coordinating pilots, vessel agents, crane teams and landside operators."
+    },
+    {
+      "label": "Decision",
+      "value": "When should the terminal stop accepting new work, call in crews and communicate the next decision time? Local authorities and the port’s approved plan govern closures and reopening. [1] [2]"
+    },
+    {
+      "label": "Forecast to request",
+      "value": "An issue time, a location-specific wind-arrival window, the likelihood of reaching the threshold, and separate surge and flooding guidance. The track cone describes the centre’s path. Hazards can extend outside it. [3] [4]"
+    },
+    {
+      "label": "First trial",
+      "value": "Replay one disruptive storm and one near miss using only the advisories available before each decision. Compare the resulting crew callouts and berth hours with the port’s records. [5]"
+    }
+  ],
+  "problem": [
+    "A ship can complete loading before landfall and still miss the last workable pilot or tug window. A forecast has commercial value when it changes a decision early enough to finish the work. Build the timetable around the first limiting operation: it may be exposed crane work, channel transit, road access or staff travel. Use the thresholds and buffers in the local plan. [1] [3]",
+    "Port Houston reported that its terminals closed on 8 and 9 July 2024 during Hurricane Beryl. On 9 July, the Houston–Galveston Captain of the Port set a recovery condition after waterway assessments. A recovery notice and a terminal ready to receive trucks are separate milestones. The operator needs evidence for both. [2] [6]"
+  ],
+  "workflow": [
+    {
+      "title": "Watch the storm between advisory updates",
+      "text": "The Advanced Baseline Imager on a GOES geostationary satellite measures radiance in 16 bands. Thermal infrared emission can be converted to brightness temperature. Optically thick, high clouds often appear cold, and successive images show how the cloud shield is evolving, including at night. Cloud-top temperature alone cannot determine the gust at a particular berth. [7]"
+    },
+    {
+      "title": "Look beneath the upper cloud shield",
+      "text": "The GPM Microwave Imager measures naturally emitted microwave radiation in 13 channels. Over the ocean, liquid precipitation changes emission and high-frequency channels respond to scattering by ice aloft. Contrasts reveal rainbands and parts of an eyewall obscured in infrared views. Keep the pass time with the image: the structure may have changed before the next pass. [8] [9]"
+    },
+    {
+      "title": "Use the forecast valid for the port",
+      "text": "Ground processing calibrates and geolocates measurements. Forecasters interpret them alongside other observations and numerical guidance. The U.S. National Hurricane Center publishes wind probabilities and earliest reasonable and most likely arrival times. Read the timing together with the probability of tropical-storm-force winds at the location. Use the responsible national service’s own products and definitions in other basins. [3] [5] [10]"
+    },
+    {
+      "title": "Work backward from a decision window",
+      "text": "For a tabletop exercise, assume the approved plan calls for a job to finish by 18:00 local time. If the job takes four hours and the plan reserves two hours for contingencies, its latest planned start is 12:00. Recalculate at every advisory and record who authorised a change. This example illustrates scheduling arithmetic; actual deadlines come from local plans and instructions. [1] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify the measurement and its age",
+      "text": "GOES ABI can scan the full disk every ten minutes and selected smaller areas more frequently. GMI provides microwave structure along a moving swath. Require a delivery record showing observation time, processing time and receipt time. A freshly refreshed dashboard can still display an old microwave pass. [7] [8]"
+    },
+    {
+      "title": "Specify a payload only for a demonstrated gap",
+      "text": "A proposed microwave radiometer needs channels sensitive to the chosen atmospheric features, calibration references, sufficient antenna aperture and a scan geometry covering the basin. The host must provide a clear field of view, pointing and timing data, stable power, thermal control, storage and downlink. Include the time to the next ground contact in the latency estimate. NASA’s ISS instruments demonstrate the hosted architecture. [8] [11]"
+    },
+    {
+      "title": "Build the terminal-side feed",
+      "text": "Retain each official advisory as issued, including its identifier, issue time, valid period and time zone. Link it to the berth, weather station and local water-level observations. Name the person who checks a stale feed, confirms instructions with the authority and releases the next operational update. [1] [2] [5]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "GEO",
+      "status": "Operational basin watch",
+      "geometry": "A geostationary imager keeps a broad region in view continuously. GOES ABI repeatedly scans the Americas and adjacent ocean. [7]",
+      "performance": "Frequent scans show development between polar passes. Infrared imagery primarily samples the emitting cloud top in deep cloud. Resolution worsens toward the limb.",
+      "decision": "Use the regional meteorological service’s geostationary coverage and test the latency of the delivered product."
+    },
+    {
+      "orbit": "LEO",
+      "status": "Operational and research observations",
+      "geometry": "Low-orbit sensors cross the storm on individual passes. GMI collects a wide microwave swath. TROPICS used multiple low-inclination spacecraft to revisit tropical latitudes. [8] [9]",
+      "performance": "Microwave channels can reveal precipitation structure. A pass may miss a small core and a single spacecraft leaves gaps over the port.",
+      "decision": "Ask for historical pass times over the basin and measure the longest useful-data gap during actual storms."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom mission concept",
+      "geometry": "At the same angular beamwidth a more distant microwave sensor sees a larger ground footprint. A single moving spacecraft also loses view of a particular basin.",
+      "performance": "Matching a low-orbit footprint at greater range requires a narrower beam and, at the same wavelength, a larger aperture. Broader coverage alone does not resolve the eyewall.",
+      "decision": "Require measured radiometric sensitivity, resolution and usable revisit before including any proposed MEO service in a business case."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use official forecasts and buy support if needed",
+      "headline": "US$0 download charge for the public NHC products used here",
+      "unit": "December 2026 USD · public advisory archive and GIS downloads",
+      "detail": "There is no order minimum for these public downloads. For a one-terminal replay, an illustrative 32 analyst hours at an assumed US$100/hour gives US$3,200 before integration, on-call meteorology, communications, staff exercises or vessel delays. Request a separate quote for guaranteed delivery, local thresholds and telephone support. A public price for that support was not verified. [3] [5]"
+    },
+    {
+      "model": "Host a microwave instrument",
+      "headline": "US$24 million historical instrument budget",
+      "unit": "COWVR design and construction · figure published by NASA in 2023",
+      "detail": "NASA reported this design and construction budget for COWVR, installed on the International Space Station in 2021. It is an instrument precedent. A current price or minimum order for hosting was not published in the cited source. Request separate prices for integration, host access, launch allocation, ground delivery, calibration and operations. Specify geographic coverage and latency before comparing offers. [11]"
+    },
+    {
+      "model": "Commission a dedicated mission",
+      "headline": "US$51 million in TROPICS project costs as of May 2023",
+      "unit": "NASA Inspector General · project expenditure snapshot",
+      "detail": "NASA’s inspector general reported this figure for TROPICS. A separate 2021 award valued the original Astra launch-service contract at US$7.95 million. That historical launch award is neither the final cost of deploying the constellation nor an amount to add to the project snapshot. Obtain a lifecycle budget for spacecraft, replenishment, ground processing and continuing operations; no current turnkey price was verified. [12] [13]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 29.68,
+      "longitude": -94.99,
+      "reason": "Port Houston’s Beryl closure gives a terminal manager a documented event to replay. At Barbours Cut, compare the advisory available at each crew and truck-booking deadline with the recorded terminal closure and subsequent waterway recovery notices. [2] [6]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -20.31,
+      "longitude": 118.58,
+      "reason": "Pilbara Ports reported closing Port Hedland from 12 to 15 February 2025 around Severe Tropical Cyclone Zelia. Its own cyclone procedure and Australia’s Bureau of Meteorology warnings give an operator a local basis for staging resources. Use the Australian advice as issued for the event. [1] [10] [14]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NOAA GOES and the National Hurricane Center",
+      "status": "Operational observations and official U.S. guidance",
+      "text": "GOES provides frequent observations. NHC publishes forecast products that represent both storm evolution and uncertainty. An operator can compare a vendor’s proposed extra lead time with the official product available at the same moment. [3] [5] [7]"
+    },
+    {
+      "name": "NASA/JAXA GPM and NASA TROPICS",
+      "status": "Flight observations of precipitation structure",
+      "text": "GMI measures microwave radiances over a swath. NASA documented TROPICS-6 observing Beryl’s rainbands and eye at 204.8 GHz on 30 June 2024. This establishes flight evidence for the measurement; each buyer still needs actual coverage and delivery statistics for its region. [8] [9]"
+    },
+    {
+      "name": "NASA COWVR and TEMPEST",
+      "status": "Hosted instruments demonstrated on the ISS",
+      "text": "The pair returned tropical cyclone observations after installation in 2021. The host demonstration shows that smaller instruments can contribute useful measurements. Its flight record does not establish an operational port warning service. [11]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "The cone cannot be used as a closure boundary",
+      "text": "NHC’s cone describes uncertainty in the centre track. Wind, surge, rainfall and loss of road access can affect a terminal outside it. Use hazard-specific forecasts and local observations. [3] [4]"
+    },
+    {
+      "title": "Earliest reasonable is still uncertain",
+      "text": "NHC’s earliest reasonable time allows for about a one-in-ten chance of earlier onset under its arrival-time definition. The most likely time divides earlier and later onset equally. Neither time guarantees a safe working period or a closure order. [3]"
+    },
+    {
+      "title": "Reopening needs local evidence",
+      "text": "An improving satellite image cannot verify berth condition, power, channel clearance or safe landside access. Follow the authority’s restrictions and the terminal’s inspection and staff-readiness process. The phased Houston recovery after Beryl illustrates why these checks matter. [2] [6]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Select a terminal and reconstruct its deadlines",
+      "text": "Use one season’s disruptive storm and a near miss. Gather dated forecasts, authority notices, wind and tide observations, crew callouts, gate closures and berth records. Agree the tasks, owners and required completion times before scoring the replay. [5]"
+    },
+    {
+      "title": "Replay each advisory without hindsight",
+      "text": "Show only information available at the historical decision time. First run the existing procedure, then repeat with the proposed feed or vendor support. Record when each plan first gave enough time to finish, when missing data forced a call and how often a decision reversed."
+    },
+    {
+      "title": "Judge the service in operational units",
+      "text": "Compare late or missed preparations, unnecessary closure hours and additional crew or tug shifts. Price hours using the terminal’s own rates. Require the vendor to reproduce its alert history, including delays and corrections. Review reopening separately against actual inspection and authority notices before adopting the change."
+    }
+  ],
+  "conclusion": [
+    "A port earns value from a forecast when it can trace an advisory to a timely decision and a completed task. Use archived storms to test that chain before paying for a faster feed or a new instrument."
+  ],
+  "sources": [
+    {
+      "publisher": "Pilbara Ports",
+      "title": "Port Cyclone Procedure, Port of Port Hedland",
+      "date": "Port procedure, checked December 2026",
+      "url": "https://www.pilbaraports.com.au/about-pilbara-ports/publications/forms-and-publications/forms-and-publications/policy-procedure/2025/november/port-cyclone-procedure",
+      "id": 1
+    },
+    {
+      "publisher": "U.S. Coast Guard",
+      "title": "Reopening ports and waterways following Hurricane Beryl",
+      "date": "9 July 2024",
+      "url": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/3a7a7b2",
+      "id": 2
+    },
+    {
+      "publisher": "National Weather Service",
+      "title": "Tropical products guide, wind arrival and probability graphics",
+      "date": "2023",
+      "url": "https://www.weather.gov/media/box/empage/NWSTropicalProducts2023.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "National Weather Service",
+      "title": "Hurricane preparedness and hazards outside the forecast cone",
+      "date": "Reference guide",
+      "url": "https://www.weather.gov/mhx/hurricaneprep",
+      "id": 4
+    },
+    {
+      "publisher": "National Hurricane Center",
+      "title": "Tropical cyclone advisory, graphics and GIS archives",
+      "date": "Checked 11 December 2026",
+      "url": "https://prod-east-nhc.woc.noaa.gov/data/",
+      "id": 5
+    },
+    {
+      "publisher": "Port Houston",
+      "title": "Terminal status report following Hurricane Beryl",
+      "date": "15 July 2024",
+      "url": "https://porthouston.com/wp-content/uploads/2024/07/Terminal-Status-Report-07.15.24.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "NOAA NESDIS",
+      "title": "Advanced Baseline Imager",
+      "date": "Instrument reference",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi",
+      "id": 7
+    },
+    {
+      "publisher": "NASA GPM",
+      "title": "The 13 channels of the GPM Microwave Imager",
+      "date": "Instrument reference",
+      "url": "https://gpm.nasa.gov/resources/images/13-channels-gpm-microwave-imager-gmi",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "TROPICS observations of tropical cyclones, including Beryl",
+      "date": "Mission results",
+      "url": "https://science.nasa.gov/science-research/earth-science/nasas-tropics-mission-offering-detailed-images-and-analysis-of-tropical-cyclones/",
+      "id": 9
+    },
+    {
+      "publisher": "Australian Bureau of Meteorology",
+      "title": "Tropical cyclone warning services",
+      "date": "Service reference",
+      "url": "https://www.bom.gov.au/resources/learn-and-explore/tropical-cyclone-knowledge-centre/tropical-cyclone-warning-services",
+      "id": 10
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Hosted weather sensors tracking tropical cyclones",
+      "date": "2023",
+      "url": "https://www.nasa.gov/centers-and-facilities/jpl/dynamic-nasa-built-weather-sensors-enlisted-to-track-tropical-cyclones/",
+      "id": 11
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, TROPICS project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 12
+    },
+    {
+      "publisher": "NASA",
+      "title": "Original TROPICS launch services contract",
+      "date": "2021",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-service-contract-for-tropics-mission-to-study-storm-processes/",
+      "id": 13
+    },
+    {
+      "publisher": "Pilbara Ports",
+      "title": "Annual report, cyclone closures and recovery",
+      "date": "2025",
+      "url": "https://www.pilbaraports.com.au/about-pilbara-ports/publications/forms-and-publications/forms-and-publications/other/2025/september/2025-annual-report",
+      "id": 14
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Barbours Cut on the Houston Ship Channel",
+      "alt": "Aerial view of container berths, yards and approach waters at Barbours Cut on the Houston Ship Channel.",
+      "caption": "Historical view of Barbours Cut, Texas. The berths, yard and waterway each have a different readiness check after a storm.",
+      "source": "https://commons.wikimedia.org/wiki/File:Houston_Ship_Channel_Barbours_Cut.jpg",
+      "credit": "U.S. Army Corps of Engineers Digital Visual Library. Resized and converted to WebP.",
+      "rights": "U.S. public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Houston_Ship_Channel_Barbours_Cut.jpg",
+      "files": [
+        {
+          "src": "/images/atlas/barbours-cut-channel-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/barbours-cut-channel-900.webp",
+          "width": 900,
+          "height": 601
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Hurricane Beryl over the Caribbean",
+      "alt": "Satellite image of Hurricane Beryl with curved cloud bands surrounding its central eye.",
+      "caption": "NOAA-20 observed Beryl on 1 July 2024 at 17:15 UTC, a week before the Texas terminal closures. This VIIRS image shows cloud structure at acquisition time.",
+      "source": "https://commons.wikimedia.org/wiki/File:Beryl_2024-07-01_1715Z.jpg",
+      "credit": "NOAA-20 / VIIRS. Resized and converted to WebP.",
+      "rights": "U.S. public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Beryl_2024-07-01_1715Z.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/beryl-noaa20-july-480.webp",
+          "width": 480,
+          "height": 579
+        },
+        {
+          "src": "/images/atlas/beryl-noaa20-july-900.webp",
+          "width": 900,
+          "height": 1086
+        }
+      ]
+    }
+  }
+}
