@@ -1,0 +1,299 @@
+{
+  "id": "atlas-025",
+  "title": "Screening for settlement above urban tunneling works",
+  "slug": "screening-for-settlement-above-urban-tunneling-works",
+  "type": "Deformation screening",
+  "industry": "cities-construction",
+  "family": "Construction oversight",
+  "tags": [
+    "tunneling",
+    "settlement"
+  ],
+  "published": "2026-12-12",
+  "reviewed": "2026-12-12",
+  "scope": "civilian",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar interferometry"
+  ],
+  "dek": "A metro project can use repeated radar observations to find blocks where surface movement deserves a survey. The most useful map shows where the satellite measured change, where it had no reliable view, and how those observations compare with the tunnel crew’s records.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "The metro authority’s geotechnical monitoring lead or the tunneling contractor responsible for settlement surveys."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose which blocks need extra leveling or instrument checks as the tunnel advances. The project engineer retains responsibility for construction decisions and its approved monitoring plan. [1]"
+    },
+    {
+      "label": "Evidence",
+      "value": "A dated series of radar measurements in the satellite’s viewing direction, linked to surveyed benchmarks, tunnel alignment and excavation dates. [1] [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Inspect the free European Ground Motion Service archive first. Its yearly update can establish historical context. Active construction requires a separately specified acquisition and delivery schedule. [3] [4]"
+    }
+  ],
+  "problem": [
+    "A monitoring team may have precise leveling marks on the route and little information about the next street. A repeat radar survey extends the search to roofs, paved areas and other persistent reflectors. The team can use the result to decide where to send a survey crew. A gap on that map means the block still needs another source of evidence. [1] [2]",
+    "The London Crossrail study compared ground measurements with 38 descending COSMO-SkyMed acquisitions from April 2011 to August 2013. For the Grand Paris Express, the project’s satellite monitoring supplier describes a one-kilometre-wide corridor centred on the network route. These examples support two different buying questions: does radar agree with local instruments, and how much additional ground does it cover? [1] [5]"
+  ],
+  "workflow": [
+    {
+      "title": "Set the baseline before the tunnel arrives",
+      "text": "Divide the alignment into blocks using chainage, the distance along the planned tunnel from a defined origin. Record the date the machine passed each block, the depth and the nearest local benchmarks. Include areas outside the anticipated movement zone and examine the pre-work history for seasonal or pre-existing motion. [1] [5]"
+    },
+    {
+      "title": "Measure a change in radar range",
+      "text": "A side-looking synthetic aperture radar transmits pulses and records the amplitude and phase of echoes. Combine two precisely aligned complex images of the same patch, acquired with matching geometry. The phase difference contains terrain, orbit, atmospheric and displacement terms. After correcting the other terms, one full phase cycle represents half a wavelength of line-of-sight range change: about 28 mm for Sentinel-1’s 5.6 cm wavelength. This conversion gives a scale, not an accuracy guarantee. [2]"
+    },
+    {
+      "title": "Keep points that remain comparable",
+      "text": "Process a stack of dates to identify reflectors whose echoes remain coherent. Remove the modeled terrain contribution and estimate atmospheric delays. Resolve whole phase cycles where the observations support it. For each point, deliver the dates, viewing direction, reference, uncertainty and a quality flag. Gaps often appear where excavation, demolition or vegetation changes the scattering surface. [2] [3]"
+    },
+    {
+      "title": "Check the interpretation on the ground",
+      "text": "Compare changes over matching dates and from a common reference. A level measures height change while one radar look measures motion along a sloping line. Under a vertical-only assumption, 10 mm of downward movement at 35° incidence projects to about 8.2 mm away from the sensor. Horizontal motion can change that result. Flag clusters that persist across dates for independent survey, retaining their distance from the actual marks. [1] [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Specify a usable repeat stack",
+      "text": "For Sentinel-1, request overlapping Interferometric Wide Swath bursts from the same relative orbit, direction and polarization in single-look complex form. These data retain the phase information required for interferometry. Ask for the list of usable dates before ordering processing. A visually sharp amplitude image alone is insufficient. [2] [6]"
+    },
+    {
+      "title": "Design for phase stability",
+      "text": "A custom C-band radar needs a coherent transmitter and receiver, an antenna with a clear side-looking field of view, stable timing and calibration. The spacecraft must support peak power, heat removal, accurate orbit knowledge, pointing, onboard buffering and downlink. The host orbit must reproduce the viewing geometry closely enough to form repeat pairs. A host offering frequent overhead passes can still miss that requirement. [2] [6] [7]"
+    },
+    {
+      "title": "Deliver a survey product the site team can check",
+      "text": "The processing chain needs orbit data, a terrain model, an identified stable reference and survey control. Deliver point time series and coverage gaps in the project coordinate system, with a stated sign convention, pass time, processing version and most recent usable observation. Preserve the original values when converting to a project dashboard. [1] [2] [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated for urban monitoring",
+      "geometry": "Copernicus Sentinel-1 uses a near-polar orbit around 693 km. Compatible repeat tracks permit interferometry. Crossrail also documented a commercial low-orbit radar series. [1] [6]",
+      "performance": "Buildings can hide ground behind them or mix wall and roof echoes. Additional look directions may recover points and constrain motion, but each direction needs its own repeat stack. [2]",
+      "decision": "Compare actual coherent coverage by street, including both sides of the tunnel, before paying for a finer product."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom concept for this application",
+      "geometry": "A more distant active radar has a longer two-way signal path. Keeping equivalent resolution and signal quality changes the antenna, power and integration requirements.",
+      "performance": "A broad footprint offers little value if the repeat geometry, phase stability and location of urban reflectors cannot be demonstrated.",
+      "decision": "Require a measured time series and benchmark comparison over a similar city before pricing a host."
+    },
+    {
+      "orbit": "GEO",
+      "status": "No operational corridor product established here",
+      "geometry": "A geostationary spacecraft remains over one longitude at much greater range. Achieving a useful synthetic aperture depends on relative motion and a suitable observation geometry.",
+      "performance": "Long integration and atmospheric variability complicate coherent measurements over a changing worksite. Continuous visibility alone does not establish displacement accuracy.",
+      "decision": "Use an available low-orbit stack for the pilot. Evaluate a proposed GEO service only against the same coverage, latency and survey tests."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy observations and analysis",
+      "headline": "US$0 for the European Ground Motion Service data",
+      "unit": "December 2026 USD · public baseline access",
+      "detail": "Copernicus provides the product free of charge. No paid order minimum applies to that access. For an illustrative five-kilometre screening pilot, 40 analyst hours at an assumed US$100/hour gives US$4,000 before commercial imagery, field leveling, taxes or construction monitoring support. Request a quote specifying track, minimum area, archive dates, new acquisitions, processing and rights to share results with contractors. The Paris provider’s case study gives no transferable tariff. [3] [4] [5]"
+    },
+    {
+      "model": "Host a radar payload",
+      "headline": "Request a quote for one repeat-pass instrument",
+      "unit": "December 2026 review · no public equivalent hosting price identified",
+      "detail": "NASA’s SIR-C/X-SAR flew in the cargo bay of Endeavour on two missions in 1994, demonstrating hosted imaging radar. Those flights provide no recurring corridor-monitoring service or commercial price. Obtain separate USD prices for radar development, host integration, power allocation, deployment, repeat-orbit control, data downlink and operations. No order minimum or term for a comparable commercial host was verified. [7]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$1,158.9 million NASA lifecycle estimate for NISAR",
+      "unit": "NASA FY 2026 budget submission · U.S. project scope",
+      "detail": "NASA’s estimate covers its contribution to the joint mission. ISRO supplied the spacecraft bus, launch vehicle and other elements. The figure therefore cannot stand for the combined mission cost or a small commercial satellite quote. For a separate launch benchmark, NASA’s 2016 SWOT launch award was about US$112 million including spacecraft processing, integration, tracking and telemetry. These are different missions and the figures should not be added. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 51.514,
+      "longitude": -0.15,
+      "reason": "Crossrail’s comparison covered sites including Bond Street and Paddington. A monitoring lead can reproduce the comparison with records from a completed drive before adopting the method on a new corridor. Separate the value of extra coverage from agreement at existing marks. [1]"
+    },
+    {
+      "country": "France",
+      "iso": "FR",
+      "latitude": 48.86,
+      "longitude": 2.35,
+      "reason": "Société du Grand Paris selected TRE Altamira to monitor the surface effects of the Grand Paris Express works. The supplier describes monitoring buildings and structures along and beside the route. Project records provide a basis for asking bidders about pre-work baselines, successive construction phases and coverage of neighbouring blocks. The marker represents the Paris region. [5]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-1 and European Ground Motion Service",
+      "status": "Operational radar data and processed regional product",
+      "text": "The Basic product reports point measurements in the radar line of sight. Its update cycle and local reference matter when comparing a regional history with current engineering surveys. [3] [4] [6]"
+    },
+    {
+      "name": "Crossrail and TRE Altamira",
+      "status": "Documented construction applications",
+      "text": "The Crossrail authors made a historical comparison against in-situ surveys. The Paris supplier describes a commissioned corridor service. Ask a bidder to show its performance on dates and benchmarks withheld from processing. [1] [5]"
+    },
+    {
+      "name": "NASA and ISRO NISAR",
+      "status": "Dedicated radar mission launched in 2025",
+      "text": "NISAR carries L- and S-band radar instruments and launched on 30 July 2025. It is a civil benchmark for dedicated mission design. Coverage of a particular street and its usable reflectors still needs verification. [10]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A roof point and a leveling mark can move differently",
+      "text": "Match the physical structure as well as the coordinates. Roof expansion, wall geometry or an elevated viaduct can separate the motion of the radar reflector from movement of the pavement below. [1] [2]"
+    },
+    {
+      "title": "A quiet map may have missed rapid change",
+      "text": "Rapid movement between acquisitions can disrupt coherence or make phase unwrapping ambiguous. Publish rejected observations and blind blocks. Keep the project’s instruments and escalation procedures in place for time-critical decisions. [1] [2]"
+    },
+    {
+      "title": "A trend near the alignment has several possible causes",
+      "text": "Seasonal ground motion, other excavations and movement of the reference point can imitate a construction signal. Compare pre-work dates, control blocks and the actual advance of the machine before assigning a cause. [1] [3]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose a completed five-kilometre section",
+      "text": "Use an archive spanning a pre-work period, a drive and a post-work period. Ask the survey team to reserve a set of benchmarks and dates for independent checks. Agree the block length, maximum delivery delay and minimum useful coverage before commissioning the replay."
+    },
+    {
+      "title": "Replay the drive one acquisition at a time",
+      "text": "At each date show only the measurements and construction records then available. Report each block as observed with a change, observed without a resolved change, or inadequately observed. Compare with time-matched field surveys, after projecting into a common direction or explicitly stating the vertical-motion assumption."
+    },
+    {
+      "title": "Price verified decisions",
+      "text": "Count additional blocks selected for survey, subsequently confirmed changes, missed known movements, false referrals and blocks with no reliable points. Report the delay from acquisition to engineer review and the cost per additional confirmed block. Extend to active works only after the monitoring lead accepts the evidence and the division of responsibilities."
+    }
+  ],
+  "conclusion": [
+    "The purchase is worthwhile when the radar series directs surveyors to movement they would otherwise have missed. Require the vendor to deliver the reference point, usable dates and blind blocks alongside each displacement map so the engineer can judge that claim."
+  ],
+  "sources": [
+    {
+      "publisher": "Crossrail Learning Legacy",
+      "title": "Correlation study of in-situ measurements and satellite interferometry on Crossrail",
+      "date": "2016",
+      "url": "https://learninglegacy.crossrail.co.uk/documents/correlation-study-situ-auscultation-satellite-interferometry-assessment-nonlinear-ground-motion-crossrail-london/",
+      "id": 1
+    },
+    {
+      "publisher": "Alaska Satellite Facility",
+      "title": "Sentinel-1 burst interferometry product guide",
+      "date": "Processing reference",
+      "url": "https://hyp3-docs.asf.alaska.edu/hyp3-docs/guides/burst_insar_product_guide/",
+      "id": 2
+    },
+    {
+      "publisher": "European Environment Agency",
+      "title": "European Ground Motion Service product levels and annual updates",
+      "date": "Annual product, checked December 2026",
+      "url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/b67d6289-bc0b-486b-b4ce-d08eb397d337",
+      "id": 3
+    },
+    {
+      "publisher": "Copernicus Rapid Response Desk",
+      "title": "Complementary InSAR applications and free EGMS coverage",
+      "date": "Checked 12 December 2026",
+      "url": "https://www.rapidresponse.copernicus.eu/complementary-insar-applications-using-sentinel-1-and-ccm-data/",
+      "id": 4
+    },
+    {
+      "publisher": "TRE Altamira",
+      "title": "Grand Paris Express tunneling monitoring",
+      "date": "Supplier project record",
+      "url": "https://site.tre-altamira.com/showcases/tunneling-grand-paris-express/",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Sentinel-1 radar mission and data products",
+      "date": "Mission reference",
+      "url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Spaceborne Imaging Radar-C and X-band SAR",
+      "date": "1994 mission record",
+      "url": "https://www.jpl.nasa.gov/missions/spaceborne-imaging-radar-c-x-band-synthetic-aperture-radar-sir-c-x-sar/",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "FY 2026 budget technical supplement, NISAR lifecycle scope and partner contributions",
+      "date": "2025",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/05/fy-2026-budget-technical-supplement-002.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "SWOT launch service award and exclusions from mission scope",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "NISAR spacecraft and instruments",
+      "date": "Mission reference",
+      "url": "https://science.nasa.gov/mission/nisar/about-the-satellite/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Crossrail at the Royal Oak portal",
+      "alt": "Crossrail tunnel boring machine Phyllis at the Royal Oak portal in London.",
+      "caption": "Royal Oak portal, London, March 2012. The construction records locate the machine along the route. Radar observes reflecting surfaces above it.",
+      "source": "https://commons.wikimedia.org/wiki/File:Tbm1.jpg",
+      "credit": "Marcus Rowland. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "files": [
+        {
+          "src": "/images/atlas/crossrail-royal-oak-portal-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/crossrail-royal-oak-portal-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Terrain fringes from two Sentinel-1 passes",
+      "alt": "Coloured radar interference fringes over southern Romania, with Bucharest near the lower right.",
+      "caption": "Sentinel-1A and -1B observed this area six days apart in June 2016. ESA attributes this fringe pattern to terrain height. A deformation analysis must remove that contribution before interpreting movement.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sentinel-1A_and_-1B_combined_ESA362263.jpg",
+      "credit": "Contains modified Copernicus Sentinel data (2016)/ESA/Norut. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/sentinel-romania-interferogram-480.webp",
+          "width": 480,
+          "height": 412
+        },
+        {
+          "src": "/images/atlas/sentinel-romania-interferogram-900.webp",
+          "width": 900,
+          "height": 773
+        }
+      ]
+    }
+  }
+}
