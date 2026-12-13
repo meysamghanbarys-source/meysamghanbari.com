@@ -1,0 +1,288 @@
+{
+  "id": "atlas-026",
+  "title": "Managing barge loads during low river levels",
+  "slug": "managing-barge-loads-during-low-river-levels",
+  "industry": "transportation-logistics",
+  "family": "Freight routing",
+  "tags": [
+    "inland shipping",
+    "river levels"
+  ],
+  "type": "Navigability assessment",
+  "published": "2026-12-13",
+  "reviewed": "2026-12-13",
+  "scope": "civilian",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar altimetry",
+    "Multispectral imaging"
+  ],
+  "dek": "When a river falls, a dispatcher may have to split a cargo before the loading window closes. Satellite passes show how far low water extends. The controlling reach, current channel information and the individual vessel determine the loading plan.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A fleet dispatcher such as one serving Stolt Tankers, or a shipper planning deliveries to BASF’s Ludwigshafen site. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Hold a second sailing slot, split a shipment or keep the original booking. Have the vessel operator confirm the permitted load before dispatch. [1] [2]"
+    },
+    {
+      "label": "Measurement",
+      "value": "Water-surface elevation and width along observed reaches, reported with pass time, quality flags and vertical reference. [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Replay one low-water season with free SWOT records and the gauge history already used by dispatch. Pay for an alert service only if it improves a booking decision. [3] [4]"
+    }
+  ],
+  "problem": [
+    "A plant needs tonnes delivered by a date. A falling river can reduce cargo per trip just when the plant needs to reserve extra capacity. The Rhine commission illustrates at Kaub how gauge level, channel depth, available draught and under-keel clearance enter the loading decision. A gauge reading is a height above a local zero. It cannot be entered directly as vessel draught. [2]",
+    "In its 2023 vessel announcement, BASF reported that the Stolt Ludwigshafen could pass Kaub with roughly 800 tonnes at a 30 cm gauge reading. That example belongs to one specially designed tanker. A dispatcher needs the loading curve and restrictions for the vessel actually booked. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Start with the dispatch clock",
+      "text": "Mark the origin, destination, controlling reaches and last time a second vessel can be booked. Record the gauge forecasts, notices and booking options available at that time. This establishes the decision a satellite observation would have to improve. [1] [2]"
+    },
+    {
+      "title": "Measure the river surface",
+      "text": "SWOT’s Ka-band Radar Interferometer sends microwave pulses toward two swaths beside the ground track. Echo delay gives slant range. The phase difference at antennas separated by a ten-metre boom constrains the arrival direction. Combine both with the spacecraft position and attitude to locate water elevations. [3] [5]"
+    },
+    {
+      "title": "Match observations before comparing levels",
+      "text": "Join each river reach to the correct gauge, bank segment and pass time. Check product quality, vertical datum and distance along the sloping river. Compare anomalies from each record’s baseline when an absolute datum tie is unavailable. Exclude a disconnected side channel even if it is the nearest point on a map. [2] [3]"
+    },
+    {
+      "title": "Send a review request",
+      "text": "Show the last usable pass, its age, the trend at nearby gauges and any contradictory evidence. Route an unusual decline to dispatch. Before revising cargo, consult current navigation notices and surveys and ask the operator to confirm the vessel-specific limit. Archive the decision and the evidence available at the booking deadline. [1] [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Select the deliverable",
+      "text": "Order reach-level elevations, observation dates, widths, uncertainties and flags from the SWOT River Single-Pass product. Request the reach identifiers and a sample covering the exact route. An optical shoreline image can corroborate exposed banks on a clear day. Neither measurement resolves the deepest navigable path under the water. [3] [6]"
+    },
+    {
+      "title": "Specify a payload and host together",
+      "text": "KaRIn needs stable antenna geometry, precise orbit and attitude information, instrument calibration and enough power and downlink capacity for wide-swath returns. SWOT also carries a nadir altimeter and microwave radiometer. A host proposal must show the swath intercepts the nominated reaches and can hold calibration through thermal changes. [5]"
+    },
+    {
+      "title": "Deliver to dispatch",
+      "text": "The ground service must process radar returns into geolocated heights, assign water pixels to a reach, retain quality and uncertainty fields, then pair the results with gauges. Specify latency from observation to delivery and make stale or rejected measurements visible in the dispatcher’s existing planning system. [3] [5]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated river observations",
+      "geometry": "SWOT flies a repeating low orbit. Its science orbit repeats in 21 days. Individual reaches can receive different numbers of usable looks within a cycle. [3] [5]",
+      "performance": "Fast stage changes can occur between observations. Clouds also interrupt complementary optical coverage. [3] [6]",
+      "decision": "Request timestamps for the actual reach and compare the longest useful-data gap with the booking window."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom radar concept",
+      "geometry": "At greater slant range an active altimeter must recover a weaker return and separate river and bank echoes over a wider footprint for the same aperture. [5]",
+      "performance": "A longer view alone does not establish height precision or channel-scale coverage.",
+      "decision": "Require measured reach-width and height-error evidence before considering a host."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional weather context",
+      "geometry": "A fixed viewing longitude can support persistent weather imagery. River altimetry from this distance would require a separate radar design and validation. [3] [5]",
+      "performance": "Cloud, viewing angle and pixel size constrain optical water-width observations. Rainfall over the basin is an indirect indicator.",
+      "decision": "Use weather as forecast context and retain gauge and channel evidence for dispatch."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy data and processing",
+      "headline": "US$0 for public SWOT data",
+      "unit": "December 2026 USD · no minimum scene order",
+      "detail": "NASA Earthdata access is free. An illustrative one-corridor replay using 32 analyst hours at an assumed US$100/hour budgets US$3,200. Excludes commercial forecasts, cloud hosting, survey and live dispatch integration. No comparable managed-service tariff or minimum order was verified. Request price per corridor and delivery deadline. [3] [4]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Quote required for one river altimeter",
+      "unit": "December 2026 review · one hosted payload",
+      "detail": "Price the instrument, accommodation, pointing, calibration, integration, ground processing and downlink separately. NASA’s ISS-hosted GEDI laser altimeter illustrates host integration for a different measurement, forest structure. Its project history supplies no retail price or minimum term for river radar. [7]"
+    },
+    {
+      "model": "Own a spacecraft",
+      "headline": "US$822.4 million NASA lifecycle estimate",
+      "unit": "SWOT · June 2021 replan reported by GAO in 2022",
+      "detail": "This historical estimate covers NASA’s project scope. The approximately US$112 million NASA launch award in 2016 covered launch and related support, including payload integration. These figures overlap. Neither is a quote for a private fleet or a combined international mission cost. Seek a separate estimate for development, launch, commissioning, processing and operations. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Germany",
+      "iso": "DE",
+      "latitude": 50.09,
+      "longitude": 7.76,
+      "reason": "Kaub is a controlling reference for trips serving BASF’s Ludwigshafen site. The commissioning of a purpose-built low-water tanker documents a real freight constraint and a buyer with a vessel-specific alternative. [1] [2]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 32.35,
+      "longitude": -90.88,
+      "reason": "North of Vicksburg, Landsat 9 observed backed-up barges during October 2022 low water. A Mississippi operator can replay the approach to a disruption and compare dispatch alerts with published closure and reopening times. [6]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and CNES SWOT",
+      "status": "Flown mission with distributed river products",
+      "text": "The mission launched in December 2022 and entered its science repeat orbit in 2023. RiverSP is a processed observation for identified reaches. Confirm the applicable product version and actual dates before quoting service availability. [3] [5]"
+    },
+    {
+      "name": "NASA and USGS Landsat 9",
+      "status": "Documented river observation",
+      "text": "The OLI-2 instrument imaged backed-up barges near Vicksburg on 7 October 2022. This is direct visible evidence of surface conditions at one pass. It gives no soundings or current route authorization. [6]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "The bed can move",
+      "text": "A sandbar can shoal the channel while the reach-averaged surface height changes little. Require the latest controlling-depth information and navigation notices even when the basin trend looks favourable. [2] [6]"
+    },
+    {
+      "title": "Timing can erase commercial value",
+      "text": "A technically good observation delivered after the second vessel is committed cannot save that booking. Measure observation-to-desk delay and count decisions for which the newest valid pass predates a material gauge change. [3]"
+    },
+    {
+      "title": "Uncertainty belongs in the message",
+      "text": "Land contamination, narrow branches and changing water masks can degrade observations. Mark missing or flagged reaches explicitly. A blank reach provides no evidence that a load can pass. [3]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay one corridor",
+      "text": "Choose a single cargo class, vessel and gauge. Assemble one low-water season of loading records, actual delivered tonnes, gauge observations and forecasts, reach data and time-stamped notices. Verify that the period overlaps usable satellite records."
+    },
+    {
+      "title": "Test at the original booking deadline",
+      "text": "Compare gauge-and-notice dispatch with the same information plus the latest satellite observations available at each decision. Withhold later observations. Record missed disruptions, unnecessary extra bookings, useful warning hours and the proportion of booking windows with a valid pass."
+    },
+    {
+      "title": "Set an acceptance price",
+      "text": "Before the trial, agree the cost of an unnecessary standby booking and the cost of a late split. Multiply changes in those counts by the operator’s actual costs, include analyst time and compare with a supplier’s annual quote. If gauges alone give the same decisions, retain the free archive for retrospective review."
+    }
+  ],
+  "conclusion": [
+    "Buy a better loading decision only where the supplier can show one. A useful service names the reach and the vessel, gives the age of its evidence and leaves enough time to book an alternative. Keep authority notices, channel surveys and the operator’s loading limits at the point of dispatch."
+  ],
+  "sources": [
+    {
+      "publisher": "BASF and Stolt Tankers",
+      "title": "Introducing the low-water tanker Stolt Ludwigshafen",
+      "date": "26 May 2023",
+      "url": "https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/news-and-media/news-releases/2023/05/p-23-216",
+      "id": 1
+    },
+    {
+      "publisher": "Central Commission for the Navigation of the Rhine",
+      "title": "Annual report 2024, water levels and available draught at Kaub",
+      "date": "2024, p. 56",
+      "url": "https://www.ccr-zkr.org/sites/default/files/2026-03/om24_II_en.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "NASA PO.DAAC",
+      "title": "SWOT Level 2 River Single-Pass Vector Reach Data Product, Version 2.0",
+      "date": "Reviewed December 2026",
+      "url": "https://data.nasa.gov/dataset/swot-level-2-river-single-pass-vector-reach-data-product-version-2-0",
+      "id": 3
+    },
+    {
+      "publisher": "NASA Earthdata",
+      "title": "Earthdata Login and free science data access",
+      "date": "Accessed 7 December 2026",
+      "url": "https://urs.earthdata.nasa.gov/documentation/for_users/welcome",
+      "id": 4
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "SWOT quick facts, spacecraft, payload and coverage",
+      "date": "2022",
+      "url": "https://www.jpl.nasa.gov/press-kits/swot/quick-facts/",
+      "id": 5
+    },
+    {
+      "publisher": "NASA Earth Observatory",
+      "title": "Drought and Barge Backups on the Mississippi",
+      "date": "21 October 2022",
+      "url": "https://science.nasa.gov/earth/earth-observatory/drought-and-barge-backups-on-the-mississippi-150504/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, GEDI project profile",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "US Government Accountability Office",
+      "title": "NASA Assessments of Major Projects, SWOT profile",
+      "date": "2022",
+      "url": "https://www.gao.gov/assets/730/721393.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services for the global surface water survey mission",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Barges at the St. Louis riverport",
+      "alt": "Aerial view of barges grouped along the Mississippi riverfront at St. Louis.",
+      "caption": "At a river terminal, splitting a shipment requires both vessel capacity and another loading slot.",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_barges_in_the_St._Louis_riverport_-_from_USACE.png",
+      "credit": "U.S. Army Corps of Engineers, via Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_barges_in_the_St._Louis_riverport_-_from_USACE.png#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/st-louis-riverport-480.webp",
+          "width": 480,
+          "height": 343
+        },
+        {
+          "src": "/images/atlas/st-louis-riverport-900.webp",
+          "width": 900,
+          "height": 644
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Low water north of Vicksburg",
+      "alt": "Landsat view of a winding Mississippi River reach with exposed bars and queued vessels.",
+      "caption": "Landsat 9, 7 October 2022. The exposed bars and backed-up traffic show the disruption at the surface. Determining the available channel depth requires soundings.",
+      "source": "https://science.nasa.gov/earth/earth-observatory/drought-and-barge-backups-on-the-mississippi-150504/",
+      "credit": "Joshua Stevens, NASA Earth Observatory, using USGS Landsat data. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "files": [
+        {
+          "src": "/images/atlas/vicksburg-low-water-480.webp",
+          "width": 480,
+          "height": 473
+        },
+        {
+          "src": "/images/atlas/vicksburg-low-water-900.webp",
+          "width": 900,
+          "height": 888
+        }
+      ]
+    }
+  }
+}
