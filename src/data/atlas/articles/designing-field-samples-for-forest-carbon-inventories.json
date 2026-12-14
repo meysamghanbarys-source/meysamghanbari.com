@@ -1,0 +1,299 @@
+{
+  "id": "atlas-027",
+  "title": "Designing field samples for forest carbon inventories",
+  "slug": "designing-field-samples-for-forest-carbon-inventories",
+  "type": "Carbon stock estimation",
+  "industry": "environment-climate",
+  "family": "Forests and land use",
+  "tags": [
+    "forest inventory",
+    "biomass"
+  ],
+  "published": "2026-12-14",
+  "reviewed": "2026-12-14",
+  "scope": "civilian",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Waveform lidar",
+    "Multispectral imaging"
+  ],
+  "dek": "A forest inventory manager has a fixed number of crew days. Satellite measurements can help decide how many plots to visit in each forest type. The test is whether the same field budget yields a tighter estimate of aboveground carbon across the whole estate.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A forest owner commissioning an inventory, or a survey lead at a program such as the US Forest Service’s Forest Inventory and Analysis. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Allocate field visits among forest classes before crews mobilize. Give every part of the reporting area a known chance of selection, including forest with no usable laser shots. [2]"
+    },
+    {
+      "label": "Evidence",
+      "value": "GEDI estimates aboveground dry biomass per hectare in sampled footprints. Field crews record tree measurements that support local biomass estimates. [1] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Ask for a plot allocation, field budget and expected uncertainty for the estate total. Start with the public GEDI archive and compare against the existing sampling plan. [3] [4]"
+    }
+  ],
+  "problem": [
+    "A manager might spend half a week reaching a remote stand only to find its trees much like those in three plots already measured. Another stand might mix regrowth and mature forest within a short walk. Mapping these differences before allocating crews can improve precision, provided the sample still represents the full reporting area. [1] [2]",
+    "Define the quantity first. Aboveground live-tree carbon is one pool. A satellite footprint yields a prediction of aboveground biomass density, expressed in megagrams of dry biomass per hectare. Converting field estimates into carbon requires a documented carbon fraction appropriate to the inventory. Roots, deadwood, litter and soil require separate accounting. [2] [3]"
+  ],
+  "workflow": [
+    {
+      "title": "Define the population",
+      "text": "Freeze the boundary, reference date and eligible land classes. Divide the area into non-overlapping units. Record hectares in each class, including recently disturbed areas and locations with uncertain classification. [2]"
+    },
+    {
+      "title": "Read the laser echo",
+      "text": "GEDI sends near-infrared pulses toward the forest. The receiver records how much light returns over time. The round-trip delay separates canopy and ground returns in range. Relative-height metrics describe the vertical distribution of energy within the illuminated footprint. A model calibrated to field biomass converts those metrics into a prediction and standard error. [3] [5]"
+    },
+    {
+      "title": "Map classes over the whole forest",
+      "text": "Use an optical forest-cover mosaic or stand map to assign a class everywhere. Intersect usable GEDI shots with those classes to examine height and biomass variation. Check quality, acquisition date and coverage by class. Treat a cloudy or unsampled stand as an explicit gap. Freeze class boundaries before selecting new plots. [2] [3] [6]"
+    },
+    {
+      "title": "Allocate and draw the plots",
+      "text": "With equal plot costs, a starting allocation is proportional to class area times its field biomass standard deviation. For an illustrative 60 plots, two equally large classes with standard deviations of 20 and 40 Mg/ha get 20 and 40 visits. With unequal access costs, divide each allocation weight by the square root of cost per plot. Apply minimum replication, round to a feasible plan and draw random locations within each class. Log inaccessible plots and follow a prespecified nonresponse procedure. [2]"
+    },
+    {
+      "title": "Report the estate estimate",
+      "text": "For independent random plots within each class, multiply its mean dry biomass density by its hectares and sum across classes. Weight uncertainty using the same design. For equal-probability plots sampled without replacement, each class contributes its squared area times the field sample variance divided by plot count, with a finite-population correction. Report sampling uncertainty separately from tree-model and carbon-conversion uncertainty. [2] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Instrument and host",
+      "text": "GEDI uses three 1064 nm lasers and samples eight ground tracks from the International Space Station. Footprints are about 25 m across and separated by about 60 m along track. A custom payload needs a transmit laser, receiving telescope and waveform digitizer, precise timing, pointing knowledge and a clear view of Earth. Check available power, thermal control and orbit coverage with the host. [3] [5]"
+    },
+    {
+      "title": "Ground processing",
+      "text": "Time-tag and geolocate each waveform using orbit and attitude information. Identify the ground return, calculate relative heights and apply the appropriate biomass model. Deliver the footprint coordinates, time, model and uncertainty fields. Preserve excluded shots and rejection reasons so the analyst can audit coverage. [3] [5]"
+    },
+    {
+      "title": "Match the field support",
+      "text": "Use a consistent plot protocol, georeference tree measurements and align field dates with imagery. A small subplot at a forest edge can represent a different mixture than the laser footprint. Record tree species and diameter under the agreed field manual and retain the equations used to turn them into dry mass. [1] [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated forest structure sampling",
+      "geometry": "GEDI’s ISS orbit samples between approximately 51.6° south and north. The instrument measures narrow tracks within that latitude band. [3] [5]",
+      "performance": "Footprints can miss small ownerships, steep terrain and patches hidden by cloud. The published 1 km product includes uncertainty from sampling and modelling. [6]",
+      "decision": "Count acceptable shots within each class and reporting period before commissioning new analysis."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom concept",
+      "geometry": "For the same beam divergence, increasing slant range enlarges the illuminated spot. A receiver of fixed area collects a smaller fraction of the reflected light. [5]",
+      "performance": "Preserving a stand-scale footprint and reliable ground return would require a new transmitter, receiver and pointing budget.",
+      "decision": "Require representative forest waveforms and independently validated geolocation before funding integration."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional context only",
+      "geometry": "A fixed orbital longitude gives repeated views from a much greater range. Passive imagery can track broad cloud or seasonal conditions.",
+      "performance": "Frequent optical views alone supply neither canopy-to-ground travel times nor a field-calibrated dry-mass estimate. [3] [5]",
+      "decision": "Use a GEO product only for a specified contextual variable. Price a ground inventory and existing LEO observations first."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy data and design services",
+      "headline": "US$0 for NASA archive access",
+      "unit": "December 2026 · no paid scene minimum",
+      "detail": "NASA Earthdata provides free access. For an illustrative one-estate pilot, 36 analyst hours at an assumed US$100/hour cost US$3,600. Twelve two-person crew-days at an assumed US$900 per crew-day add US$10,800. The US$14,400 total excludes travel, permits, remote access, laboratory work and independent audit. This is a budget scenario. A managed design has no verified public tariff or minimum order here. [3] [4]"
+    },
+    {
+      "model": "Host a waveform lidar",
+      "headline": "US$127.7 million historical GEDI project cost",
+      "unit": "NASA inspector general · reported May 2023",
+      "detail": "GEDI demonstrates a hosted forest lidar on the ISS. The figure includes project work beyond accommodation. Obtain separate USD quotes for payload, integration, host operations, pointing, calibration and downlink. No public comparable hosting-only price or minimum term was established. [5] [7]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$839 million historical Landsat 9 lifecycle plan",
+      "unit": "NASA inspector general · 2021 benchmark for the optical mapping layer",
+      "detail": "Landsat 9 provides multispectral land observations useful for mapping classes. Its budget covers a different payload from GEDI. NASA’s 2017 launch award was about US$153.8 million including related services. Launch is part of mission scope and the figures overlap. A dedicated forest lidar requires its own costing for the payload, bus, launch, ground segment, operations and disposal. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 44.1,
+      "longitude": -120.6,
+      "reason": "The US Forest Service publishes standardized inventory data across states. A forest manager in Oregon can use comparable regional measurements to estimate variation before commissioning a new set of plots. [1]"
+    },
+    {
+      "country": "Brazil",
+      "iso": "BR",
+      "latitude": -15.8,
+      "longitude": -47.9,
+      "reason": "The Brazilian Forest Service administers a national forest inventory spanning private and public land. A state inventory team could test an additional sample within one reporting region. Price field access by forest type and validate biomass equations locally. The marker identifies Brasília, the federal administrative context. [10]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and University of Maryland GEDI",
+      "status": "Flown instrument with distributed biomass products",
+      "text": "L4A records give footprint-level biomass predictions and standard errors. L4B gives gridded means and standard errors at 1 km. Check the observation period of the exact release. A grid cell overlapping an estate boundary can extend well outside the estate. [3] [5] [6]"
+    },
+    {
+      "name": "US Forest Service FIA and Brazilian Forest Service",
+      "status": "Established field inventory programs",
+      "text": "Both programs document ground inventories. Their methods and geographic scope can inform a brief for additional fieldwork. Participation in either program does not establish a purchase of GEDI-based sampling services. [1] [10]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Coverage follows the orbit",
+      "text": "Some stands have many shots while others have none. A road-accessible plot selected because it sits beneath a good waveform can bias an estate estimate. Draw inference plots from the full sampling frame and reserve deliberately matched plots for model checks. [2] [3]"
+    },
+    {
+      "title": "Height and biomass can diverge",
+      "text": "Two stands of similar height can contain different species, stem densities and wood densities. Test for systematic errors by forest type. A harvest between overpass and field visit can invalidate the comparison. [1] [3]"
+    },
+    {
+      "title": "Keep the uncertainty at the right scale",
+      "text": "A footprint prediction error and the standard error of a 1 km cell describe different quantities. Averaging published errors across a property ignores shared model error and spatial dependence. Use the inventory design to estimate error for the reporting area. [2] [6]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose a bounded estate",
+      "text": "Agree the aboveground pool, reporting date, crew-day budget and desired confidence interval. Select an estate with archived plots and a recent land-cover map. Set aside independent plots before tuning the satellite-assisted classes."
+    },
+    {
+      "title": "Compare equal-cost designs",
+      "text": "Use historical field measurements to replay the current allocation and a stratified alternative at the same crew-day budget. Track uncertainty in total stock, class-level bias, travel time, nonresponse and the cost of inaccessible plots. Keep the held-out field observations independent of class selection."
+    },
+    {
+      "title": "Make the purchase conditional",
+      "text": "Run a small prospective field round with prespecified random plots and documented inclusion probabilities. Accept a larger contract only if the gain in precision survives observed travel costs, class errors and field checks. Require delivery of the sampling frame, class areas, draw seed, plot weights and estimates with uncertainty."
+    }
+  ],
+  "conclusion": [
+    "An inventory manager can use satellite lidar to decide where another field day is likely to reduce uncertainty. The deliverable worth buying is a reproducible selection of plots and a defensible estimate for the entire forest, including the hectares the laser never sampled."
+  ],
+  "sources": [
+    {
+      "publisher": "US Forest Service",
+      "title": "Forest Inventory and Analysis Database",
+      "url": "https://catalog.data.gov/dataset/forest-inventory-and-analysis-database",
+      "date": "Reviewed 14 December 2026",
+      "id": 1
+    },
+    {
+      "publisher": "FAO",
+      "title": "Manual of forest inventory, sampling and stratification",
+      "url": "https://www.fao.org/4/ap358e/ap358e00.pdf",
+      "date": "Reviewed 14 December 2026",
+      "id": 2
+    },
+    {
+      "publisher": "NASA ORNL DAAC",
+      "title": "GEDI L4A footprint-level aboveground biomass density, version 1",
+      "url": "https://data.nasa.gov/dataset/gedi-l4a-footprint-level-aboveground-biomass-density-version-1",
+      "date": "Reviewed 14 December 2026",
+      "id": 3
+    },
+    {
+      "publisher": "NASA Earthdata",
+      "title": "Free data access through Earthdata Login",
+      "url": "https://urs.earthdata.nasa.gov/documentation/for_users/welcome",
+      "date": "Reviewed 14 December 2026",
+      "id": 4
+    },
+    {
+      "publisher": "University of Maryland GEDI mission team",
+      "title": "GEDI lidar measurement technology",
+      "url": "https://gedi.umd.edu/mission/technology/",
+      "date": "Reviewed 14 December 2026",
+      "id": 5
+    },
+    {
+      "publisher": "NASA ORNL DAAC",
+      "title": "GEDI L4B gridded aboveground biomass density, version 2",
+      "url": "https://data.nasa.gov/dataset/gedi-l4b-gridded-aboveground-biomass-density-version-2",
+      "date": "Reviewed 14 December 2026",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth System Science Pathfinder Program, GEDI project costs",
+      "date": "2023",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-23-018.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Landsat 9 planned life-cycle cost",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 launch services contract",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 9
+    },
+    {
+      "publisher": "Brazilian Forest Service",
+      "title": "National Forest Inventory of Brazil",
+      "url": "https://www.gov.br/florestal/pt-br/assuntos/ifn",
+      "date": "Reviewed 14 December 2026",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Measuring a sample tree in Montana",
+      "alt": "A Forest Service crew member measures the diameter of a tree in a Montana forest.",
+      "caption": "A field measurement from Montana’s Interior West inventory program. Diameter and species observations help convert a plot of living trees into an estimate of dry biomass.",
+      "credit": "US Forest Service, Rocky Mountain Research Station, IWFIA staff. Resized and converted to WebP.",
+      "source": "https://commons.wikimedia.org/wiki/File:30_nonplot_dbhmeasurement_05132015155516_(39562394050).jpg",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:30_nonplot_dbhmeasurement_05132015155516_(39562394050).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/montana-tree-diameter-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/montana-tree-diameter-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Assembling the GEDI laser instrument",
+      "alt": "Technicians integrate GEDI’s optical bench and instrument housing in a cleanroom.",
+      "caption": "The GEDI optical assembly before flight. Its laser and receiver measure the distribution of returning light through a forest canopy. The biomass estimate comes later, from a model calibrated with field plots.",
+      "source": "https://commons.wikimedia.org/wiki/File:GEDI_(GSFC_20180424_GEDI_06211).jpg",
+      "credit": "Barbara Lambert / NASA Goddard Space Flight Center. Resized and converted to WebP.",
+      "rights": "NASA public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:GEDI_(GSFC_20180424_GEDI_06211).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/gedi-forest-instrument-480.webp",
+          "width": 480,
+          "height": 719
+        },
+        {
+          "src": "/images/atlas/gedi-forest-instrument-900.webp",
+          "width": 900,
+          "height": 1349
+        }
+      ]
+    }
+  }
+}
