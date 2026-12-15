@@ -1,0 +1,280 @@
+{
+  "id": "atlas-028",
+  "title": "Estimating berth congestion from satellite AIS",
+  "slug": "estimating-berth-congestion-from-satellite-ais",
+  "type": "Traffic analysis",
+  "industry": "maritime-coastal",
+  "family": "Navigation and ports",
+  "tags": [
+    "commercial vessels",
+    "port congestion"
+  ],
+  "published": "2026-12-15",
+  "reviewed": "2026-12-15",
+  "scope": "civilian",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Satellite AIS"
+  ],
+  "dek": "Six container ships waiting off a port can represent six competing calls, or six different plans. A terminal planner needs to know which calls are ready for its berths, how long they have waited and whether that changes the next shift.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A container terminal’s berth planner or a shipping line’s port-call coordinator. The Port of Rotterdam Authority documents a workflow that links terminals, agents and nautical service providers. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Keep the planned labour shift, reserve extra capacity or request a revised arrival window from the carrier. The berth schedule remains the source for a confirmed slot. [1]"
+    },
+    {
+      "label": "Evidence",
+      "value": "Compare time-stamped commercial AIS reports with terminal nominations, actual mooring times and reasons for delay. Summarize wait by terminal and service window. [2] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Quote a historical extract for one terminal and test whether satellite reports add useful warning beyond its terrestrial feed. VesselFinder prices satellite viewing separately from API and historical data services. [4]"
+    }
+  ],
+  "problem": [
+    "A count of ships near a port mixes inbound calls with passing traffic, lay-by calls and vessels waiting for tide or instructions. Rotterdam describes how an arriving container ship can use a lay-by berth while its working berth is occupied. Counting that intermediate stop as the start of cargo operations would hide part of the wait. [1]",
+    "Agree on the clock with the buyer. The World Bank’s Container Port Performance Index compares time spent in port across container ports. For staffing, define a narrower measure: time from a qualifying arrival to all lines fast at the assigned working berth. Record any known early arrival separately from a delay attributable to the terminal. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Receive the broadcast",
+      "text": "The ship’s Automatic Identification System broadcasts navigation data, including position, speed and course, over VHF radio. A satellite AIS payload passively receives a message containing the reported position. The payload is not imaging the hull. A coastal receiver can hear the same broadcast. Preserve observation time, receiver source and delivery time. [3] [5]"
+    },
+    {
+      "title": "Reconstruct calls from authorized records",
+      "text": "Match commercial reports to scheduled calls and approved port, anchorage and berth boundaries. Deduplicate repeated receptions. Follow a call through arrival, waiting, any lay-by, the working berth and departure. Keep unmatched traffic out of the confirmed queue and report unmatched calls as a separate count. [1] [2]"
+    },
+    {
+      "title": "Bracket each uncertain event",
+      "text": "If the last report outside a berth is at 09:00 and the first inside is at 09:40, the transition lies in that 40-minute interval. A terminal record of all lines fast can establish the operational time. Without it, retain the interval. Never silently turn the first received packet into an exact mooring time. [2] [5]"
+    },
+    {
+      "title": "Publish a shift-level estimate",
+      "text": "Deliver the number of nominated calls still waiting, the age of the oldest confirmed wait and the median and upper-quartile wait for completed calls. Show the fraction with usable arrival and berthing evidence. Keep open waits visible: omitting them makes the worst congestion look better until those calls finally berth. [1] [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload and host",
+      "text": "ESA’s COLAIS experiment used an external antenna on the Columbus laboratory and internal NORAIS and LUXAIS receivers. A commercial host needs a clear VHF antenna view, a compatible receiver, stable timing, power, onboard storage and a downlink. Ask about interference from the host and how overlapping messages affect reception in busy approaches. [5]"
+    },
+    {
+      "title": "Spacecraft and ground service",
+      "text": "A dedicated low-orbit satellite needs attitude and orbit knowledge, receiver calibration, onboard time tagging and a ground segment for collection and delivery. A single successful pass says little about the age of the next report at the planning desk. Ask for observed gaps and end-to-end delivery latency by hour for the actual port. [5] [6]"
+    },
+    {
+      "title": "Local integration",
+      "text": "Request both source timestamps, documented event definitions, a usable historical export and permission to retain aggregate results. Join the feed to terminal calls, berth assignments and mooring records. Log schedule revisions so a replay sees only what dispatch knew when a staffing decision was due. [1] [2] [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated AIS reception",
+      "geometry": "The Columbus experiment and AISSat-1 received VHF broadcasts in low orbit. A wider view than a coastal station brings many independent local transmissions into the same receiver footprint. [5] [6]",
+      "performance": "Overlapping transmissions and gaps between usable passes can leave an inbound call partly observed. Terrestrial reception can supply better local continuity. [5]",
+      "decision": "Compare satellite-plus-shore with shore alone at each planning cutoff."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Custom concept",
+      "geometry": "At greater slant range, a ship’s broadcast reaches a fixed receiving antenna with less power. A broad field of view can combine more overlapping transmissions. [5]",
+      "performance": "More time in view does not establish a usable report rate at a busy harbour.",
+      "decision": "Require measured commercial port-call completeness before pricing this orbit."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Custom regional concept",
+      "geometry": "A fixed longitude gives prolonged visibility of a region. The much longer VHF path places a heavier burden on the receive antenna and link budget. [5]",
+      "performance": "Continuous visibility of the port cannot guarantee individual broadcasts will decode or establish why a ship is waiting.",
+      "decision": "Buy an evidenced aggregate waiting-time service before considering a new receiver architecture."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy existing data",
+      "headline": "US$139 for one month of satellite map access",
+      "unit": "VesselFinder published USD price checked 15 December 2026",
+      "detail": "The listed annual option is US$1,399. The shortest listed Satellite subscription is one month. The map includes terrestrial and satellite coverage. API access and historical data services are separate. Request a quote for one port, dates, source flags, export and internal reuse. An illustrative replay budget of 30 analyst hours at an assumed US$100/hour is US$3,000 before feed licensing, integration and taxes. [4]"
+    },
+    {
+      "model": "Host a receiver",
+      "headline": "Request a quote for one payload",
+      "unit": "December 2026 review · no comparable public hosting tariff found",
+      "detail": "COLAIS demonstrates antenna installation and two receivers sharing a host. Ask for separate USD prices for antenna and receiver development, accommodation, integration, downlink, calibration and operations. The experiment does not establish a commercial minimum term or price per usable port call. [5]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "About US$5 million historical AISSat-1 project benchmark",
+      "unit": "AISSat-1 · one mission · approximate 2010 USD",
+      "detail": "The Norwegian Space Centre reported about NOK 30 million. At the 2010 annual rate of 6.04417 NOK per USD, that is roughly US$5 million in launch-year dollars. [8] The source does not itemize launch, operations or replenishment. This is a historical project figure, not a launch quote. Price the spacecraft, launch allocation, ground service and mission lifetime separately. A constellation requires additional satellites and operations. [6]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "latitude": 51.95,
+      "longitude": 4.14,
+      "reason": "Rotterdam describes berth coordination, waiting areas and lay-by berths. A terminal planner here can test whether satellite data improve warning of incoming work once local berth and tug schedules are known. The marker represents the Maasvlakte area. [1]"
+    },
+    {
+      "country": "Singapore",
+      "iso": "SG",
+      "latitude": 1.26,
+      "longitude": 103.84,
+      "reason": "The Maritime and Port Authority of Singapore uses digitalPORT@SG to coordinate arrivals and reduce time at anchorage before berthing. A participating terminal could replay busy shifts to see whether offshore observations improve its planned arrival windows. [7]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "ESA COLAIS and AISSat-1",
+      "status": "Hosted demonstration and flown dedicated mission",
+      "text": "ESA started COLAIS in 2010 to evaluate orbital reception. AISSat-1 launched in 2010 as a separate small satellite. These are hardware precedents. Neither historical record establishes a current port-level service guarantee. [5] [6]"
+    },
+    {
+      "name": "VesselFinder",
+      "status": "Commercial satellite and terrestrial viewing service",
+      "text": "The vendor distinguishes its viewing subscription from commercial API and historical services. Ask for a sample extract and rights to compare it with terminal records before buying a port-wide feed. [4]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Waiting has several causes",
+      "text": "A carrier can arrive early, a tide window can close or a vessel can be ready while its berth is occupied. AIS alone cannot distinguish all three. Use berth assignments and delay codes, and leave the cause unknown when the operator cannot confirm it. [1] [2]"
+    },
+    {
+      "title": "Silence is ambiguous",
+      "text": "Shore and satellite receivers have different coverage. A missing message can be a reception gap. It cannot prove a berth is vacant. Report missingness by terminal, vessel class and time of day. [3] [5]"
+    },
+    {
+      "title": "Keep the product at the planning scale",
+      "text": "IMO raises concerns about unrestricted publication of ship information. Use licensed commercial data internally and share aggregated queue and dwell statistics with authorized planners. A staffing estimate is unsuitable for navigation or berth clearance. [3] [4]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose one terminal and one decision",
+      "text": "Replay eight representative weeks, including a busy period, for one container terminal. Agree when the next shift becomes irrevocable. Obtain historical versions of the schedule, berth records, delay reasons and licensed shore and satellite observations."
+    },
+    {
+      "title": "Compare three forecasts at equal deadlines",
+      "text": "At each cutoff, compare the published schedule alone, schedule plus shore AIS and schedule plus both feeds. Measure error in confirmed waiting calls, absolute error in berth-arrival time and how often a genuinely useful warning arrived before the shift cutoff. Include missed calls and unfinished waits."
+    },
+    {
+      "title": "Set a break-even rule",
+      "text": "Price a missed extra shift and an unnecessary call-in with the terminal. Apply those costs to held-out weeks. Buy the satellite increment only if its gain over the shore baseline exceeds its licence and integration cost under plausible busy-week conditions. Require the supplier to deliver completeness and latency alongside every aggregate."
+    }
+  ],
+  "conclusion": [
+    "The queue worth paying to measure is the set of nominated calls that could use a working berth if it became available. A useful feed changes a shift or arrival decision early enough to act. Local records establish what happened alongside the quay."
+  ],
+  "sources": [
+    {
+      "publisher": "Port of Rotterdam Authority",
+      "title": "Port call optimisation: waiting area",
+      "date": "Reviewed December 2026",
+      "url": "https://publications.portofrotterdam.com/port-call-optimisation/waiting-area",
+      "id": 1
+    },
+    {
+      "publisher": "World Bank and S&P Global",
+      "title": "Container Port Performance Index: vessel time in port",
+      "date": "Reviewed December 2026",
+      "url": "https://www.worldbank.org/en/topic/transport/publication/cppi",
+      "id": 2
+    },
+    {
+      "publisher": "International Maritime Organization",
+      "title": "AIS transponders and publication of ship data",
+      "date": "Reviewed December 2026",
+      "url": "https://www.imo.org/en/ourwork/safety/pages/ais.aspx",
+      "id": 3
+    },
+    {
+      "publisher": "VesselFinder",
+      "title": "Subscription plans and exclusions for API and historical data",
+      "date": "15 December 2026",
+      "url": "https://www.vesselfinder.com/get-premium",
+      "id": 4
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "AIS on ISS: the Columbus hosted-receiver experiment",
+      "date": "2010",
+      "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/AIS_on_ISS",
+      "id": 5
+    },
+    {
+      "publisher": "Norwegian Space Centre",
+      "title": "Norwegian AIS satellite AISSat-1, project and cost, slide 21",
+      "date": "Mission launched 2010",
+      "url": "https://matchpoints2018.au.dk/fileadmin/matchpoints/Powerpoint_from_Paal_Brekke_opt.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "Maritime and Port Authority of Singapore",
+      "title": "digitalPORT@SG: just-in-time planning and coordination",
+      "date": "Reviewed December 2026",
+      "url": "https://www.mpa.gov.sg/finance-e-services/digitalport%40sg",
+      "id": 7
+    },
+    {
+      "publisher": "World Bank, World Development Indicators",
+      "title": "Annual NOK per US dollar for Norway",
+      "date": "2010 observation",
+      "url": "https://api.worldbank.org/v2/country/NOR/indicator/PA.NUS.FCRF?date=2010&format=json",
+      "id": 8
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Barbours Cut on the Houston Ship Channel",
+      "alt": "Aerial view of container berths, yards and approach waters at Barbours Cut on the Houston Ship Channel.",
+      "caption": "Barbours Cut, Texas. Ships can share the same approach water while waiting for different working berths. The terminal’s call list identifies which arrivals compete for a slot.",
+      "source": "https://commons.wikimedia.org/wiki/File:Houston_Ship_Channel_Barbours_Cut.jpg",
+      "credit": "U.S. Army Corps of Engineers Digital Visual Library. Resized and converted to WebP.",
+      "rights": "U.S. public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Houston_Ship_Channel_Barbours_Cut.jpg",
+      "files": [
+        {
+          "src": "/images/atlas/barbours-cut-channel-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/barbours-cut-channel-900.webp",
+          "width": 900,
+          "height": 601
+        }
+      ]
+    },
+    "evidence": {
+      "title": "The Columbus laboratory in orbit",
+      "alt": "The cylindrical Columbus laboratory on the International Space Station above Earth’s horizon.",
+      "caption": "NASA photographed Columbus in 2008. The laboratory later hosted the COLAIS experiment, with an external antenna and receivers inside. The photograph shows the host before that experiment.",
+      "credit": "NASA, STS-122 crew. Resized and converted to WebP.",
+      "source": "https://commons.wikimedia.org/wiki/File:S122e008264.jpg",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:S122e008264.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/columbus-laboratory-480.webp",
+          "width": 480,
+          "height": 317
+        },
+        {
+          "src": "/images/atlas/columbus-laboratory-900.webp",
+          "width": 900,
+          "height": 594
+        }
+      ]
+    }
+  }
+}
