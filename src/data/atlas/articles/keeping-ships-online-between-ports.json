@@ -1,0 +1,315 @@
+{
+  "id": "atlas-030",
+  "title": "Keeping ships online between ports",
+  "slug": "keeping-ships-online-between-ports",
+  "type": "Mobile connectivity",
+  "industry": "telecommunications",
+  "family": "Network extension",
+  "tags": [
+    "maritime broadband",
+    "fleet communications"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-17",
+  "reviewed": "2026-12-17",
+  "orbits": [
+    "LEO",
+    "MEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite communications"
+  ],
+  "dek": "A maintenance engineer needs to send a photograph ashore while the off-watch crew calls home. Both jobs draw on the same shipboard connection. A fleet can use one round trip to find out which data plan, antenna position and backup link its ships actually need.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Fleet IT and the marine superintendent, with a crew representative to define demand after each watch."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose the ocean data allowance, usable upload capacity and backup service for one named itinerary."
+    },
+    {
+      "label": "Measure",
+      "value": "Completed uploads, minutes of interrupted calls, longest loss of connection and gigabytes used per vessel-day."
+    },
+    {
+      "label": "First purchase",
+      "value": "Obtain an all-in price for one vessel. Starlink lists 500 GB of Global Priority ocean service from US$900 per month. Installation and equipment need separate pricing. [2]"
+    }
+  ],
+  "problem": [
+    "During a port call, a crew can download updates over a shore connection. At sea, a large update can compete with calls home and a time-sensitive maintenance report. Monthly gigabytes measure volume. Upload capacity during a watch change determines whether the report arrives on time.",
+    "Maersk reported a trial on more than 30 vessels before signing a 2023 agreement covering more than 330 operated container ships. It identified crew contact with families and shore-based technical support as reasons to buy. That fleet decision makes a practical starting point for a smaller operator testing one ship. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Choose two tasks with a shore endpoint",
+      "text": "Send a fixed-size maintenance attachment to a test inbox and run a scheduled crew call. Agree on what counts as delivery and a usable conversation. Repeat the same tasks alongside and underway."
+    },
+    {
+      "title": "Follow a packet from cabin to shore",
+      "text": "The ship’s router passes packets to a modem that encodes bits onto a radio carrier. A stabilized dish or a steered array directs the uplink. In a gateway-based system, a satellite spot beam receives the signal and the payload relays it toward a ground station. The gateway connects to the shore network. The reply takes the return path. [3] [4]"
+    },
+    {
+      "title": "Observe the connection on both ends",
+      "text": "Record UTC time, route leg, heading, active network, data volume, and the shore acknowledgment. Track antenna obstruction and signal quality where the terminal exposes them. Compare the modem log with application failures to separate a blocked radio path from slow onboard Wi-Fi. [4] [5]"
+    },
+    {
+      "title": "Turn the voyage log into an order",
+      "text": "Group results by open sea, approach and berth, then by busy and quiet watches. Seek a larger allowance for excess volume, a better mount for repeated heading-dependent outages, or guaranteed upload capacity for busy periods. Price the change that addresses the measured problem."
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Above and below deck",
+      "text": "A dish on a stabilized mount compensates for ship motion. An electronically steered array changes relative phase across antenna elements to steer the beam. Either design needs clear sky in the required directions, a marine-rated installation, power, cabling, a modem and a router. Survey both headings with typical deck cargo in place. [2] [4]"
+    },
+    {
+      "title": "A payload with two sides",
+      "text": "Boeing designed the Inmarsat-5 spacecraft with 89 Ka-band beams. The user links serve mobile terminals and the feeder links reach gateways. For a comparable payload, specify the return-link capacity, antenna gain and amplifier power per beam. The spacecraft must hold the antenna pointing direction, supply electrical power and reject amplifier heat. [3] [6]"
+    },
+    {
+      "title": "Gateway and shore application",
+      "text": "The operator needs gateway antennas, modems, onward network capacity and network control. Ask where a session exits the carrier network and which shore applications depend on that exit. An alternate space link is useful only if the ship can still reach the intended recipient. [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Fleet-tested mobile broadband",
+      "geometry": "A moving constellation gives a ship successive short paths to satellites. Its terminal tracks and hands traffic between them during a voyage. [1] [2]",
+      "performance": "Shorter paths reduce propagation delay. A funnel or high stack can repeatedly block part of the tracking arc even when the weather is clear.",
+      "decision": "Test calls on both sailing headings and ask the provider to confirm service along the entire itinerary."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Commercial cruise connectivity",
+      "geometry": "SES operates O3b mPOWER at about 8,000 km and reports service since April 2024. Moving beams and tracking terminals connect to the ground network. [4] [7]",
+      "performance": "The space path is longer than LEO. A managed service can allocate capacity to a busy ship, subject to footprint, terminal and contract. [7]",
+      "decision": "Ask for committed upload and download rates separately, plus handover and coverage commitments for each leg."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Operational Global Xpress service",
+      "geometry": "A geostationary spacecraft appears fixed in direction from a stationary observer. A moving ship still needs to maintain pointing as it rolls, pitches and changes course. [3]",
+      "performance": "At 35,786 km altitude, four vertical radio legs divided by the speed of light give a ship–gateway round-trip floor near 0.48 seconds. Real slant paths and queues add time. Low elevation increases the chance of obstruction.",
+      "decision": "Time an actual conversation and upload. Fleet Xpress can use an L-band backup when its primary link is unavailable. Test the smaller workload that the backup must carry. [5]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy an ocean data plan",
+      "headline": "From US$300 for 50 GB or US$900 for 500 GB per month",
+      "unit": "Starlink public maritime listing checked 17 December 2026 · one service line",
+      "detail": "The smallest listed Global Priority tier is 50 GB. At the 500 GB starting price, two monthly billing periods cost US$1,800 for service. A 500 GB allowance over 30 days averages 16.7 GB per day for the entire ship. The published tier gives no vessel-specific installation price or guaranteed per-user speed. Request the contract term, hardware, cabling, installation, extra data, taxes and treatment after the allowance is exhausted. [2]"
+    },
+    {
+      "model": "Host a communications payload",
+      "headline": "Maritime relay and minimum order require a negotiated quote",
+      "unit": "Historical USD benchmark · constellation-wide hosting and operations",
+      "detail": "ESA documents Avanti’s HYLAS-3 payload aboard EDRS-C. That shows a broadband payload can share a platform. For scale, Iridium’s 2023 report records US$200 million in contracted hosting fees for Aireon’s aircraft receivers plus approximately US$23.5 million annually for power and data. Those fees cover a different payload across a constellation. Price the fleet relay’s bandwidth, integration, host power, gateways, operations and lifetime separately. [8] [9]"
+    },
+    {
+      "model": "Commission a dedicated system",
+      "headline": "US$1.6 billion historical Global Xpress investment project",
+      "unit": "Inmarsat’s 2014 report · multi-spacecraft programme in then-current USD",
+      "detail": "Inmarsat reported a five-year investment across the programme. Boeing disclosed a three-satellite manufacturing contract and withheld its price. A dedicated GEO spacecraft could cover a suitable regional route. One LEO spacecraft would leave gaps between passes. Obtain separate prices for payload and bus, launch, insurance, gateways, terminals, operations and replacement. A public launch-only division of the programme cost and a comparable minimum order were unavailable. [3] [6] [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Denmark",
+      "iso": "DK",
+      "latitude": 55.68,
+      "longitude": 12.59,
+      "reason": "Copenhagen is the procurement example. Maersk announced its owned-fleet agreement there after testing at sea. The marker identifies the shipping company’s decision centre. Each ship needs itinerary-specific coverage. [1]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 26.09,
+      "longitude": -80.12,
+      "reason": "Fort Lauderdale appears as the departure port in an SES Caribbean cruise connectivity example serving ports including Cozumel. SES also documents Royal Caribbean as a regional MEO customer. A pilot from Florida can split port, coastal and open-water results to compare passenger demand and coverage. [11] [12]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Maersk and Starlink",
+      "status": "Completed shipboard trial and announced fleet agreement",
+      "text": "The October 2023 announcement distinguishes ships that tested the equipment from the larger fleet scheduled to receive it. It gives no route-by-route uptime figures. [1]"
+    },
+    {
+      "name": "SES O3b and O3b mPOWER",
+      "status": "Commercial MEO networks",
+      "text": "The first O3b system has supplied commercial service since 2014. Its successor entered service in 2024. SES names cruise operators among its customers. Ask which satellites, terminals and service levels apply to a specific ship. [7] [12]"
+    },
+    {
+      "name": "Inmarsat Global Xpress and FleetBroadband",
+      "status": "Operational GEO links",
+      "text": "The Fleet Link operator guide distinguishes the primary GX connection and its backup L-band connection. The ship can use those status records to identify which link carried an individual test. [3] [5]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Test the upload direction",
+      "text": "An advertised downlink rate cannot predict the delivery time of an engine-room photograph. A 20 MB test file contains roughly 160 megabits. At a steady usable 2 Mbps upload it takes about 80 seconds before application delays. Repeated attempts also consume data."
+    },
+    {
+      "title": "Distinguish blockage, rain and congestion",
+      "text": "A steel obstruction removes line of sight on particular headings. Rain attenuates a Ka-band link, while many concurrent users can fill a working link. Compare signal readings, heading, weather, traffic and shore acknowledgments before choosing a remedy. [3] [5]"
+    },
+    {
+      "title": "Check each route and each onboard network",
+      "text": "Obtain written coverage and permission to operate for the relevant waters, and agree on support during crossings. Keep the pilot on the business and crew networks. Leave the vessel’s distress and navigation systems outside the trial."
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Agree on the test before departure",
+      "text": "Use one ship on a repeat itinerary over two billing periods. The superintendent and crew representative choose busy and quiet watches. For a proposed trial, require at least 19 of 20 test reports to arrive within two minutes and record the longest call interruption. Adjust the targets to the fleet’s needs before sailing."
+    },
+    {
+      "title": "Collect paired observations",
+      "text": "On outbound and return legs, time the same 20 MB upload and ten-minute test call on the business and crew networks according to the agreed schedule. Log the active carrier and aggregate usage without retaining conversation content. Record missed trials, retries and whether the ship was using a shore connection."
+    },
+    {
+      "title": "Price the second vessel",
+      "text": "A December 2026 planning example allows US$1,800 for two months of the 500 GB service plus 16 hours of fleet IT time at an assumed US$75 per hour, or US$3,000 before the terminal, installation, backup service, excess data and tax. Obtain those quotes before approval. Expand only if both voyages meet the agreed task deadlines within the proposed allowance. [2]"
+    }
+  ],
+  "conclusion": [
+    "Buy against the busiest watch and the weakest route leg. A fleet can justify its second installation when it can show what a crew call and a maintenance upload cost, when each fails, and which backup still works."
+  ],
+  "sources": [
+    {
+      "publisher": "A.P. Moller – Maersk",
+      "title": "Starlink agreement for the Ocean fleet",
+      "date": "12 October 2023",
+      "url": "https://www.maersk.com/news/articles/2023/10/12/maersk-signs-deal-with-starlink-for-its-ocean-fleet",
+      "id": 1
+    },
+    {
+      "publisher": "Starlink",
+      "title": "Business maritime service and Global Priority starting prices",
+      "date": "USD listing checked 17 December 2026",
+      "url": "https://starlink.com/business/maritime",
+      "id": 2
+    },
+    {
+      "publisher": "Inmarsat",
+      "title": "Global Xpress network and terminal overview",
+      "date": "Consulted December 2026",
+      "url": "https://developer.inmarsat.com/technology/gx/",
+      "id": 3
+    },
+    {
+      "publisher": "SES",
+      "title": "The Connected Cruise · managed networks from ship to shore",
+      "date": "February 2020",
+      "url": "https://www.ses.com/sites/default/files/2020-02/Maritime_Solution_Brief_The-Connected-Cruise.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "Inmarsat",
+      "title": "Fleet Link dashboard and connection types",
+      "date": "June 2023 guide",
+      "url": "https://www.inmarsat.com/content/dam/viasat-maritime/documents/solutions-services/INM_FleetLink_Guide_INSD_June2023.pdf",
+      "id": 5
+    },
+    {
+      "publisher": "Boeing",
+      "title": "Three-satellite Inmarsat-5 manufacturing contract",
+      "date": "2010 contract announcement",
+      "url": "https://boeing.mediaroom.com/2010-08-06-Boeing-Receives-3-Satellite-Contract-from-Inmarsat",
+      "id": 6
+    },
+    {
+      "publisher": "SES",
+      "title": "O3b mPOWER system factsheet",
+      "date": "July 2025",
+      "url": "https://www.ses.com/sites/default/files/2025-07/SES_O3bmPOWER_PressFactsheet_EN_2025-1.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "European Data Relay System · platforms and hosted payloads",
+      "date": "Mission record consulted December 2026",
+      "url": "https://www.esa.int/articles/about-us/directorates/commercialisation-and-industry-partnership/edrs/overview",
+      "id": 8
+    },
+    {
+      "publisher": "Iridium Communications",
+      "title": "Annual report · Aireon hosting agreement",
+      "date": "Financial year 2023",
+      "url": "https://investor.iridium.com/download/2023_Iridium_Annual_Report.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "Inmarsat plc",
+      "title": "Annual Report and Accounts 2014 · Global Xpress investment",
+      "date": "Financial year 2014",
+      "url": "https://www.annualreports.com/HostedData/AnnualReportArchive/i/LSE_ISAT_2014.pdf",
+      "id": 10
+    },
+    {
+      "publisher": "SES",
+      "title": "First-quarter investor presentation · Caribbean cruise route",
+      "date": "29 April 2015",
+      "url": "https://www.ses.com/sites/default/files/2016-11/150429_Q1_2015_Analyst_PresentationFINAL.pdf",
+      "id": 11
+    },
+    {
+      "publisher": "SES",
+      "title": "Close-Up with Cruise · O3b customers and service geography",
+      "date": "February 2023",
+      "url": "https://www.ses.com/sites/default/files/2023-02/SES_CloseUpSeries_Cruise_Handbook_Final.pdf",
+      "id": 12
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A Maersk ship approaches the mouth of the Elbe",
+      "alt": "A loaded container ship seen broadside beyond the grassy shore of the Elbe.",
+      "caption": "A Maersk container ship near Cuxhaven, Germany, in October 2026. A useful broadband trial follows the ship from coastal waters onto the open-sea leg.",
+      "source": "https://commons.wikimedia.org/wiki/File:2026-10-17_Containerschiff_0085.jpg",
+      "credit": "Bärbel Miemietz. Cropped, resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0 (including these adaptations)",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/maersk-elbe-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/maersk-elbe-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Aft satellite antennas on Ruby Princess",
+      "alt": "Two white spherical antenna covers mounted at different heights above the ship’s deck.",
+      "caption": "The aft antennas on Ruby Princess, photographed in August 2026. A deck survey records which structures could block each antenna as the ship turns. The network and radio band cannot be identified from the covers alone.",
+      "source": "https://commons.wikimedia.org/wiki/File:Ruby_Princess_satellite_antennas.jpg",
+      "credit": "Eric Polk. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0 (including these adaptations)",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/ruby-princess-antennas-480.webp",
+          "width": 480,
+          "height": 310
+        },
+        {
+          "src": "/images/atlas/ruby-princess-antennas-900.webp",
+          "width": 900,
+          "height": 581
+        }
+      ]
+    }
+  }
+}
