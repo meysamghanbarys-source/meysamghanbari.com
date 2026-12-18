@@ -1,0 +1,306 @@
+{
+  "id": "atlas-031",
+  "slug": "screening-offshore-wind-development-areas",
+  "title": "Screening offshore wind development areas",
+  "industry": "energy-infrastructure",
+  "family": "Renewable generation",
+  "tags": [
+    "wind resource",
+    "offshore development"
+  ],
+  "type": "Site assessment",
+  "scope": "civilian",
+  "published": "2026-12-18",
+  "reviewed": "2026-12-18",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Synthetic aperture radar",
+    "Scatterometry",
+    "Floating lidar"
+  ],
+  "dek": "Two offshore blocks can have similar average winds and very different evidence behind them. Before booking a survey vessel, a developer can compare years of radar observations, find the least certain part of each block and decide where a floating lidar will answer the most important question.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A developer’s wind-resource lead or a public agency commissioning a site study. The Netherlands Enterprise Agency publishes such studies for IJmuiden Ver. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Which block merits a measurement campaign, and where should the first wind profiler be moored?"
+    },
+    {
+      "label": "Satellite measurement",
+      "value": "Microwave echoes from short waves on the sea surface support estimates of near-surface winds. A floating lidar samples the vertical wind profile needed for turbine design. [2] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with free archived wind data. Commission a comparison of sampling gaps and a costed field-measurement plan. [4] [5]"
+    }
+  ],
+  "problem": [
+    "A developer with one buoy and two candidate areas needs to know where an extra year of measurements could change the investment decision. A high mean based mostly on winter passes could look more attractive than a lower mean sampled across all seasons. Compare both sites on the same dates before paying to mobilize the buoy.",
+    "For IJmuiden Ver, the Netherlands Enterprise Agency describes a resource assessment combining a mesoscale model, floating lidars, a meteorological mast and a vertical profiler. Its approach illustrates what comes after the satellite shortlist: measuring how wind changes with height and validating the model used for the project. [1]"
+  ],
+  "workflow": [
+    {
+      "title": "Start from the lease boundaries",
+      "text": "Draw both candidate polygons and a buffer around land and existing turbines. Retrieve the same years of reprocessed scatterometer observations for both. Keep time, sensor, wind components, grid spacing and quality flags with every value. Copernicus offers different grids according to the input swath product. [4]"
+    },
+    {
+      "title": "Read the sea-surface echo",
+      "text": "Wind generates small waves that scatter a radar pulse back toward the instrument. ASCAT views the water from several directions. A geophysical model relates normalized backscatter to wind speed, direction relative to the beam and incidence angle. Several directions may fit an echo pattern, so retain the retrieval flags. [2]"
+    },
+    {
+      "title": "Check local structure at a second scale",
+      "text": "Overlay finer synthetic aperture radar (SAR) wind fields where coverage permits. The Copernicus Atlantic product combines SAR observations with coincident weather-model output on a 1 km grid. Keep the input direction and acquisition time. Closely spaced pixels in one pass are a single weather event. [6]"
+    },
+    {
+      "title": "Compare like with like",
+      "text": "At each site tabulate observations by month, direction sector and local time. Compare paired acquisition days, repeat with each year omitted, and plot how often the ranking reverses. Compare available buoy observations at matching times and heights before relating surface winds to the rotor layer. [1] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload and spacecraft",
+      "text": "Metop’s ASCAT is an active C-band scatterometer. Its antennas view ocean strips on either side of the ground track. A SAR instrument concentrates pulses into a synthetic aperture using spacecraft motion to resolve finer features. Both need stable timing, antenna pointing, radar power, thermal control and accurate orbit information. [2] [6]"
+    },
+    {
+      "title": "From echo to map",
+      "text": "The ground chain calibrates echo strength, locates the footprint, accounts for viewing geometry, estimates winds and flags unsuitable observations. Download the actual observations and quality metadata alongside any map. A daily grid can still contain gaps or multiple passes at similar local times. [2] [4]"
+    },
+    {
+      "title": "Independent measurements",
+      "text": "A floating Doppler lidar transmits laser pulses and measures the frequency shift of light scattered by airborne particles along its beam. Scans at multiple angles give a wind profile. Specify motion correction, measurement heights, availability by height, mooring and servicing. PNNL documents campaigns and validation of its buoy lidars. [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational archive and coastal SAR products",
+      "geometry": "Metop carries ASCAT past successive ocean swaths. SAR provides a second view of selected coastal waters. [2] [4] [6]",
+      "performance": "Shorter range supports useful echoes at practical transmit power. Overpass timing and coast-contaminated cells limit comparisons.",
+      "decision": "Choose this archive first. Count valid independent overpasses in each candidate area."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Engineering comparison",
+      "geometry": "A higher radar orbit gives a wider geometric view and a larger ground footprint at the same antenna beamwidth.",
+      "performance": "For an individual scatterer, the outgoing illumination and returning echo both spread with range. An extended ocean footprint changes the integrated return, so range alone cannot predict usable resolution.",
+      "decision": "Require demonstrated coastal-cell quality, instrument power and validation before funding a MEO concept. The cited wind archives use lower orbits. [2] [4]"
+    },
+    {
+      "orbit": "GEO",
+      "status": "Fixed regional view, different measurement",
+      "geometry": "A geostationary spacecraft could view a region repeatedly. High-latitude seas appear at shallow elevation.",
+      "performance": "Cloud movement in weather imagery follows air at cloud height. A comparable surface-wind radar from GEO would face a much longer two-way path and a demanding aperture requirement.",
+      "decision": "Use weather products for meteorological context. Calibrate the wind-resource comparison against surface-sensitive radar and measured profiles. [1] [2]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing observations",
+      "headline": "US$0 data access",
+      "unit": "December 2026 · registered Copernicus Marine user",
+      "detail": "Registration and product access are free. There is no paid minimum data order. The reprocessed scatterometer archive can support both candidate areas. Analyst time, storage, optional commercial processing and a field campaign are extra. A two-area planning allowance of 32 analyst hours at an assumed US$100/hour is US$3,200 before tax. [4] [5]"
+    },
+    {
+      "model": "Host a scatterometer",
+      "headline": "US$30 million historical NASA investment",
+      "unit": "2014 US dollars · one ISS-RapidScat project",
+      "detail": "NASA reported US$30 million total investment for this station-hosted mission. It reused earlier hardware. Its ISS orbit determined the latitude range and local-time sampling. A new host would need a clear Earth view, compatible power, thermal interfaces, data delivery and calibration. A standalone hosting fee, minimum commercial order and current turnkey price are unavailable in this record. [7] [8]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$71 million excluding the launch vehicle",
+      "unit": "1999 US dollars · one QuikSCAT mission at launch",
+      "detail": "NASA’s launch kit itemized US$39 million for the satellite, US$13 million for the radar and US$19 million for operations, science and other costs. The same kit gave US$93 million as the total mission cost. These are historical mission figures. Obtain separate current prices for spacecraft, sensor, launch, ground processing, operations and validation. A comparable commercial minimum and firm price were unavailable. [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "latitude": 52.9,
+      "longitude": 3.6,
+      "reason": "IJmuiden Ver in the Dutch North Sea has a published site assessment drawing on nearby floating lidars and masts. A tender team can use the published evidence to test whether its own satellite-based ordering survives comparison at measurement height. The marker indicates the general study area. [1]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 39.4,
+      "longitude": -74.1,
+      "reason": "PNNL’s New Jersey offshore deployment ran from November 2015 to February 2017. Archived profiles provide a historical validation case for an Atlantic developer considering a new campaign. A present-day lease still needs current boundary and site checks. [3]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "ESA and Metop ASCAT",
+      "status": "Flown scatterometer family",
+      "text": "ASCAT measures radar backscatter from wind-roughened water. Copernicus distributes reprocessed multi-mission sea-surface winds suitable for inspecting the sampling history. [2] [4]"
+    },
+    {
+      "name": "Copernicus Marine",
+      "status": "Published Atlantic SAR wind product",
+      "text": "The 1 km product covers a specified Atlantic domain and uses collocated model output. Check the catalogue footprint and dates before requesting it for a candidate. [6]"
+    },
+    {
+      "name": "NASA RapidScat and QuikSCAT",
+      "status": "Completed wind-observing missions",
+      "text": "RapidScat ended operations in 2016 after two years on the ISS. Dedicated QuikSCAT collected wind vectors until its spinning antenna mechanism failed in 2009. Both provide heritage for procurement comparisons. [8] [10]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A coastal pixel can include land",
+      "text": "A grid centre inside the lease boundary does not guarantee that the full radar footprint lies over water. Exclude suspect coastal cells and repeat the ranking with a larger mask. A finer output grid can still share underlying observations. [2] [4]"
+    },
+    {
+      "title": "Surface wind and rotor wind can disagree",
+      "text": "Stability and vertical shear vary with weather and season. Applying one constant height multiplier can reverse a marginal ranking. Compare profiles from the field record across sectors and seasons. Carry the spread into the decision. [1] [3]"
+    },
+    {
+      "title": "Keep other site decisions visible",
+      "text": "Water depth, seabed conditions, grid connection and environmental constraints can rule out a windy block. Report those as separate screening criteria. Reserve energy-yield and financing decisions for a validated long-term resource and project model. [1]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Commission two polygons and one reference record",
+      "text": "Allow four weeks of elapsed time and 32 analyst hours for a desktop pilot. Select a historical buoy record with overlapping satellite passes. Define the decision in advance: select a buoy location, defer it, or request more evidence. The field deployment is a separate purchase. [3] [4]"
+    },
+    {
+      "title": "Deliver the comparison and its uncertainty",
+      "text": "Require a reproducible extract, two seasonal wind roses, a common-date comparison, a map of excluded cells and a table of matched buoy observations. Report sample count and bias by season. Show what happens when the least sampled season or a single year is removed."
+    },
+    {
+      "title": "Price the unresolved question",
+      "text": "If the preferred block changes under those tests, use the profiler where measured shear or coastal gradients could resolve the difference. Ask bidders to separate buoy rental, mobilisation, mooring, vessel days, insurance, data checks and recovery. A comparable all-in site quote was unavailable. [1] [3]"
+    }
+  ],
+  "conclusion": [
+    "The useful output is a buoy location with a reason for choosing it. Show which wind sectors favour each block, where observations are missing and what a measured rotor-height profile would need to show to change the decision."
+  ],
+  "sources": [
+    {
+      "publisher": "Netherlands Enterprise Agency",
+      "title": "IJmuiden Ver Gamma-A and Gamma-B site description, section 4.12",
+      "date": "December 2024",
+      "url": "https://offshorewind.rvo.nl/file/download/80a91ef6-07f0-4ff5-b9c7-80decd71912d/ijv_20241210_psd_ijv-gamma-a-and-b_wcag_v5-f.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "About ASCAT",
+      "date": "Instrument record",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/Meteorological_missions/MetOp/About_ASCAT",
+      "id": 2
+    },
+    {
+      "publisher": "U.S. Department of Energy",
+      "title": "Offshore Wind Energy – Buoy Lidar Project",
+      "date": "Campaign archive, consulted December 2026",
+      "url": "https://wdh.energy.gov/projects/buoy",
+      "id": 3
+    },
+    {
+      "publisher": "Copernicus Marine Service",
+      "title": "Global ocean daily gridded reprocessed L3 sea surface winds",
+      "date": "Archive checked December 2026",
+      "url": "https://data.marine.copernicus.eu/product/WIND_GLO_PHY_L3_MY_012_005/description",
+      "id": 4
+    },
+    {
+      "publisher": "Copernicus Marine Service",
+      "title": "Registration and free data access",
+      "date": "Checked 18 December 2026",
+      "url": "https://help.marine.copernicus.eu/en/articles/4220332-how-to-register-for-copernicus-marine-service",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Marine Service",
+      "title": "High-resolution L3 sea surface wind over the Atlantic",
+      "date": "Product specification",
+      "url": "https://data.marine.copernicus.eu/product/WIND_ATL_PHY_HR_L3_NRT_012_101/description",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "ISS-RapidScat launch press kit, quick facts",
+      "date": "September 2014",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/rapidscat.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "ISS-RapidScat Earth science mission ends",
+      "date": "28 November 2016",
+      "url": "https://www.nasa.gov/news-release/nasas-iss-rapidscat-earth-science-mission-ends/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "QuikSCAT launch press kit, mission overview and quick facts",
+      "date": "June 1999",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/qslaunchhq.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Quick Scatterometer mission record",
+      "date": "Mission history",
+      "url": "https://www.jpl.nasa.gov/missions/quick-scatterometer-quikscat/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Horns Rev offshore wind farm",
+      "alt": "Aerial view across rows of offshore turbines beside the Horns Rev sandbank in Denmark.",
+      "caption": "Horns Rev, photographed from an aircraft in September 2018. Turbine rows show the scale of a developed site. The photograph supplies geographic context for the radar comparison.",
+      "credit": "Hartmut Schmidt, Heidelberg. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0, including these adaptations",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Offshore_wind_farm_with_sand_bank_%22Horns_Rev%22,_Denmark.jpg",
+      "files": [
+        {
+          "src": "/images/atlas/horns-rev-480.webp",
+          "width": 480,
+          "height": 235
+        },
+        {
+          "src": "/images/atlas/horns-rev-900.webp",
+          "width": 900,
+          "height": 440
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Sentinel-1D satellite being lowered onto Ariane 6 launch adaptor",
+      "alt": "A gold-wrapped Sentinel-1D hangs from a yellow lifting frame above its launch adapter. Technicians below give a sense of the spacecraft’s size.",
+      "caption": "Sentinel-1D is lowered toward its launch adapter in Kourou before its November 2025 launch. The radar antenna and solar arrays travel folded against the spacecraft and open in orbit.",
+      "credit": "ESA–M. Pédoussaut (archive credit). Image-file credit: ESA–CNES–Arianespace–ArianeGroup / Optique vidéo du CSG, S. Martin. Cropped and resized.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-480.webp",
+          "width": 480,
+          "height": 600
+        },
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-800.webp",
+          "width": 800,
+          "height": 1000
+        },
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-1280.webp",
+          "width": 1280,
+          "height": 1600
+        }
+      ]
+    }
+  }
+}
