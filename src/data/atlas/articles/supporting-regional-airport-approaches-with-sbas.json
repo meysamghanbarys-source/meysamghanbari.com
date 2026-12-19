@@ -1,0 +1,308 @@
+{
+  "id": "atlas-032",
+  "slug": "supporting-regional-airport-approaches-with-sbas",
+  "title": "Supporting regional airport approaches with SBAS",
+  "industry": "navigation-geospatial",
+  "family": "Augmentation and integrity",
+  "tags": [
+    "civil aviation",
+    "approach procedures"
+  ],
+  "type": "Navigation augmentation",
+  "scope": "civilian",
+  "published": "2026-12-19",
+  "reviewed": "2026-12-19",
+  "orbits": [
+    "MEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite navigation",
+    "Satellite-based augmentation"
+  ],
+  "dek": "A regional airport that loses arrivals in low cloud may already receive the satellite signal it needs. The investment decision is whether enough aircraft could use an approved approach to one runway end to justify the survey, procedure work and upkeep.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "The airport manager and air navigation service provider, with the operators whose aircraft regularly use the runway."
+    },
+    {
+      "label": "Decision",
+      "value": "Fund a feasibility study for one runway end, or put the money toward a more consequential constraint on arrivals."
+    },
+    {
+      "label": "Service",
+      "value": "A satellite-based augmentation system (SBAS) broadcasts corrections and information about the trustworthiness of navigation signals. Localizer performance with vertical guidance (LPV) is one use of that service. [1] [2]"
+    },
+    {
+      "label": "First cost to separate",
+      "value": "Europe’s EGNOS Safety of Life signal has no direct user charge. Budget separately for procedure development, aircraft eligibility and ongoing support. [3]"
+    }
+  ],
+  "problem": [
+    "Start with the diversion log. A closed runway, a crosswind or an unavailable aircraft would remain a problem after a new procedure was published. Ask operators which past diversions plausibly involved approach capability, how often the affected runway end was in use, and whether their aircraft could use LPV. Treat the resulting count as a ceiling on potential benefit.",
+    "The FAA documents an LPV example at Oklahoma City, and European programme records identify Pau in France among the early airports with EGNOS-based procedures. Those precedents establish that the service has been used. A sponsor still needs a local feasibility decision and the responsible authority’s approval. [2] [4] [5]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure travel time",
+      "text": "The aircraft antenna receives time-coded radio signals from several GPS satellites. Its receiver compares transmitted and received code timing to estimate apparent distances, called pseudoranges. Satellite and receiver clock offsets and ionospheric delay affect those measurements. Several viewing directions allow the receiver to estimate position and its own clock offset. [1] [6]"
+    },
+    {
+      "title": "Compare against surveyed stations",
+      "text": "Reference antennas at known locations observe many of the same satellites. Their measurements travel over terrestrial links to master stations, where processors estimate clock, orbit and ionospheric corrections and bounds on the remaining errors. A single average position error would conceal rare large errors. [1] [7]"
+    },
+    {
+      "title": "Broadcast the message back to users",
+      "text": "An uplink station sends the augmentation message to a navigation transponder on a geostationary satellite. The payload rebroadcasts it across the service region. Aircraft receive it passively. One broadcast can serve many airports without a dedicated uplink at each runway. [1]"
+    },
+    {
+      "title": "Check whether the guidance can be used",
+      "text": "Approved avionics combine the ranging measurements, corrections, error bounds and satellite geometry to compute a position and protection levels. Those levels describe bounded uncertainty under the system assumptions. If they exceed the applicable alert limits, the corresponding service is unavailable even if the displayed position looks plausible. A published procedure and eligible aircraft are separate requirements. [2] [3] [7]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "In the aircraft",
+      "text": "The procurement unit is an approved installation: antenna, compatible navigator, guidance display, wiring, current navigation data and recorded installation approval. Ask each operator which aircraft are eligible and what upgrades its maintenance organisation would actually quote. Garmin’s GPS 175 illustrates LPV-capable equipment for certain light aircraft. [8]"
+    },
+    {
+      "title": "On the ground",
+      "text": "The service provider operates surveyed receivers, master processing, integrity monitoring, communications links and uplinks. The airport sponsor supplies runway and obstacle information and coordinates with the procedure authority. The FAA explicitly requires an airport GIS survey when converting a US airport from visual to instrument operations. [1] [5]"
+    },
+    {
+      "title": "In space",
+      "text": "GPS spacecraft carry timing and ranging payloads. The augmentation broadcaster has a different job. On SES-15, a hosted WAAS navigation payload relays ground-generated messages. A host agreement must cover Earth-pointing antenna coverage, signal power, spectrum, uplink access, monitoring and continuity through spacecraft replacement. The FAA recorded completion of SES-15 integration in 2019. [1] [6] [9]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Alternative architecture requiring its own approval",
+      "geometry": "A low satellite moves quickly across the airport sky and is visible for only part of each orbit.",
+      "performance": "A shorter link can reduce path loss. A continuous regional broadcast would still need multiple spacecraft, handovers and compatible aircraft receivers.",
+      "decision": "Exclude an experimental LEO service from the airport benefit calculation unless the provider documents an approved aviation service and supported fleet. [2] [3]"
+    },
+    {
+      "orbit": "MEO",
+      "status": "Operational GPS ranging constellation",
+      "geometry": "GPS satellites orbit at about 20,200 km. Signals arrive from different directions as the constellation moves. [6]",
+      "performance": "Multiple ranges supply positioning geometry. Clock, orbit and propagation errors contribute to the uncertainty that SBAS monitors. [1]",
+      "decision": "Use the existing ranging constellation. A single airport-owned ranging satellite could not supply the geometry or integrity of the complete system."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Operational regional augmentation broadcast",
+      "geometry": "A geostationary relay remains near one apparent direction. Its footprint can cover many airports, while its elevation falls toward the edge of visibility. [1] [9]",
+      "performance": "Broadcast reach alone gives no guarantee of bounded error at a specific runway. Ground monitoring and the declared service area both matter. [3] [7]",
+      "decision": "Check the provider’s declared service and performance evidence for the site. Treat a horizon obstruction and a regional integrity limitation as different feasibility issues."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use the existing augmentation service",
+      "headline": "US$0 direct EGNOS signal charge",
+      "unit": "Service terms checked 19 December 2026 · no paid signal minimum",
+      "detail": "The EGNOS Safety of Life service is freely accessible. For scale, Garmin announced a US$4,995 starting list price for one GPS 175 navigator in 2019. This historical equipment price excludes installation, compatible displays, database subscriptions, training and procedure work. Obtain current aircraft-specific quotes. In the US, the FAA states that development costs for a private-use procedure must be reimbursed. A public site-specific total was unavailable. [3] [5] [8]"
+    },
+    {
+      "model": "Host a GEO navigation payload",
+      "headline": "About US$117 million for a regional service contract",
+      "unit": "2018 Leidos disclosure · one FAA GEO 7 task order",
+      "detail": "Leidos reported four years of development and ten years of operations and maintenance. The FAA identified Galaxy 30 as the GEO 7 host. The figure covers a service programme. The disclosure does not isolate the transponder, hosting rent or launch price. A comparable standalone payload quote and commercial minimum were unavailable. [9] [10]"
+    },
+    {
+      "model": "Commission dedicated navigation spacecraft",
+      "headline": "About US$1.76 billion for a design-and-build benchmark",
+      "unit": "Two 2021 Galileo contracts · illustrative conversion at US$1.20 per euro",
+      "detail": "ESA reported €1.47 billion for the first batch of second-generation Galileo navigation spacecraft. The rounded USD figure is a scale comparison using the stated conversion assumption. It covers dedicated ranging satellites, a different job from a GEO corrections relay. Launch, ground integrity infrastructure, operations and airport approval require distinct budgets. A current turnkey dedicated SBAS spacecraft price and minimum order were unavailable. [11]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 35.39,
+      "longitude": -97.6,
+      "reason": "The FAA uses Will Rogers World Airport in Oklahoma City as a published example of LPV implementation. A regional sponsor can use the FAA initiation process to establish survey and coordination requirements for its own runway. The historical example is not a current approach chart. [2] [5]"
+    },
+    {
+      "country": "France",
+      "iso": "FR",
+      "latitude": 43.38,
+      "longitude": -0.42,
+      "reason": "Pau-Pyrénées appears in the European programme’s record of early LPV adoption. An airport manager in France can start with the EGNOS service definition, then ask the responsible air navigation provider and local operators which approvals and aircraft installations apply. [3] [4]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "FAA Wide Area Augmentation System",
+      "status": "Operational regional service",
+      "text": "The FAA describes the reference network, processing and GEO broadcast architecture and documents US procedures using it. Its procedure office evaluates requests for individual sites. [1] [2] [5]"
+    },
+    {
+      "name": "European Geostationary Navigation Overlay Service",
+      "status": "Declared Safety of Life service",
+      "text": "The EGNOS Service Definition Document describes signal performance and responsibilities for aviation users. Pau provides a documented adoption example. Confirm current service notices and publications with the relevant authority. [3] [4]"
+    },
+    {
+      "name": "SES-15 and Galaxy 30",
+      "status": "Flown hosted payload examples",
+      "text": "The FAA recorded SES-15 integration in 2019 and Galaxy 30 launch in 2020. These milestones demonstrate the hosting architecture. The 2021 status report is historical evidence, not a current service-availability notice. [9]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Average accuracy does not establish integrity",
+      "text": "A receiver can give repeatable positions on the apron yet lack an acceptable protection level at another time. Request service-provider performance evidence and have the procedure authority assess the site. A consumer receiver test cannot demonstrate aviation integrity. [3] [7]"
+    },
+    {
+      "title": "The runway may be the limiting factor",
+      "text": "Lighting, terrain, obstacles, surveys and the responsible authority’s design criteria can limit what is publishable. Ask which change would address the actual constraint before ordering avionics. [2] [5]"
+    },
+    {
+      "title": "Count eligible aircraft and eligible events",
+      "text": "Separate seasonal operators, fleet types and runway ends. Discount a diversion that another weather or operational constraint would still have caused. Report a range of avoidable events and show the assumptions behind it."
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Scope one runway end",
+      "text": "For a proposed four-week desk study, the airport manager supplies a year of movements, diversion reasons, current published procedures and available survey dates. Ask two regular operators for anonymised fleet eligibility counts. No trial flights are needed for this screening step."
+    },
+    {
+      "title": "Build a defensible shortlist of costs",
+      "text": "Ask the air navigation service provider for a feasibility discussion, survey requirements and the next decision point. Ask an avionics shop for installed pricing only for fleet types with an identified gap. Separate airport spending from operator spending and recurring costs from one-time work. [3] [5]"
+    },
+    {
+      "title": "Set a funding threshold",
+      "text": "Illustrative December 2026 desk budget: 24 specialist hours at US$125 and eight airport staff hours at US$75, or US$3,600. This excludes surveys, design, validation flights, installation, tax and maintenance. Compare the annualised project cost with the operator-verified value of plausible avoided diversions. Advance only if the benefit survives a conservative case and the authority identifies a feasible pathway."
+    }
+  ],
+  "conclusion": [
+    "Fund the next study when three things line up: an eligible runway end, enough suitably equipped aircraft and a credible history of disruptions that better approach access could address. The most valuable early purchase is a scoped feasibility assessment that can also justify stopping."
+  ],
+  "sources": [
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS – How It Works",
+      "date": "System overview",
+      "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/waas/howitworks",
+      "id": 1
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "NAS implementation of LPV procedures",
+      "date": "Implementation overview",
+      "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/nas/procedures/lpv",
+      "id": 2
+    },
+    {
+      "publisher": "EGNOS User Support",
+      "title": "Safety of Life for Aviation service definition",
+      "date": "Checked 19 December 2026",
+      "url": "https://egnos.gsc-europa.eu/documents/egnos-safety-life-sol-aviation-service-definition-document-sdd",
+      "id": 3
+    },
+    {
+      "publisher": "EU Agency for the Space Programme",
+      "title": "EGNOS now approved for aviation in Germany · early European implementations",
+      "date": "Historical programme record",
+      "url": "https://www.euspa.europa.eu/newsroom-events/news-archive/egnos-now-approved-aviation-germany",
+      "id": 4
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "Instrument Flight Procedure Initiation",
+      "date": "Updated February 2026",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/procedures/ifp_initiation/",
+      "id": 5
+    },
+    {
+      "publisher": "GPS.gov",
+      "title": "GPS space segment",
+      "date": "Constellation overview",
+      "url": "https://www.gps.gov/space-segment",
+      "id": 6
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS terms and definitions",
+      "date": "Performance glossary",
+      "url": "https://www.nstb.tc.faa.gov/DisplayDefinitions.htm",
+      "id": 7
+    },
+    {
+      "publisher": "Garmin",
+      "title": "GPS 175 and GNX 375 navigator introduction",
+      "date": "March 2019",
+      "url": "https://www.garmin.com/en-US/blog/aviation/garmin-gps-175-and-gnx-375-compelling-navigators-offering-waas-lpv-approaches-and-optional-ads-b-in-out/",
+      "id": 8
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS program status update, GEO integration",
+      "date": "June 2021",
+      "url": "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/ato/WAAS_Program_Status_Update_Jun_2021.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "Leidos",
+      "title": "GEO 7 task order award announcement",
+      "date": "2 April 2018",
+      "url": "https://www.prnewswire.com/news-releases/leidos-awarded-geo-7-task-order-to-enhance-us-air-traffic-system-300622329.html",
+      "id": 10
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Contracts for a new generation of Galileo",
+      "date": "28 May 2021",
+      "url": "https://www.esa.int/articles/esa-signs-contract-for-new-generation-of-galileo",
+      "id": 11
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Pau-Pyrénées Airport",
+      "alt": "Travellers approach the glass terminal entrance at Pau-Pyrénées Airport beyond a pedestrian crossing.",
+      "caption": "Pau-Pyrénées, France, photographed in 2011. The European programme identifies Pau as an early airport with an EGNOS-based approach.",
+      "credit": "Poudou99. Resized and converted to WebP.",
+      "rights": "CC BY 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:A%C3%A9roport_Pau-Pyr%C3%A9n%C3%A9es_IMG_8908.JPG",
+      "files": [
+        {
+          "src": "/images/atlas/pau-terminal-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/pau-terminal-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A WAAS reference station in Alaska",
+      "alt": "Antenna mounts on a metal frame beside a red and white shelter at the snowy Barrow reference station.",
+      "caption": "The FAA photographed this reference station in Barrow, Alaska, in 2005. Stations at surveyed locations observe navigation signals and send measurements to the regional processing network.",
+      "credit": "Federal Aviation Administration. Converted to WebP, with a smaller responsive version.",
+      "rights": "U.S. federal public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:WAAS_Reference_Station_Barrow_Alaska.jpg",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:WAAS_Reference_Station_Barrow_Alaska.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/barrow-waas-240.webp",
+          "width": 240,
+          "height": 170
+        },
+        {
+          "src": "/images/atlas/barrow-waas-352.webp",
+          "width": 352,
+          "height": 249
+        }
+      ]
+    }
+  }
+}
