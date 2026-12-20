@@ -1,0 +1,323 @@
+{
+  "id": "atlas-033",
+  "slug": "tracking-volcanic-ash-clouds-for-aviation-dispatch",
+  "title": "Tracking volcanic ash clouds for aviation dispatch",
+  "industry": "weather-hazards",
+  "family": "Aviation weather",
+  "tags": [
+    "volcanic ash",
+    "airspace"
+  ],
+  "type": "Advisory support",
+  "scope": "civilian",
+  "published": "2026-12-20",
+  "reviewed": "2026-12-20",
+  "orbits": [
+    "GEO",
+    "LEO"
+  ],
+  "technologies": [
+    "Multichannel infrared imaging",
+    "Atmospheric dispersion modelling",
+    "Lidar"
+  ],
+  "dek": "An ash plume may disappear from a satellite image while an advisory remains in force. For an airline dispatch desk, the valuable part of a monitoring service is knowing what changed, when it changed and which evidence supports the next operational review.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Airline operations control, dispatch and aviation meteorology teams. Jetstar and Qantas documented the disruption and recovery work on their Australia–Bali services in November 2024. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Does a paid feed help the duty team identify affected schedules and review alternatives sooner under its approved procedures?"
+    },
+    {
+      "label": "Three different times",
+      "value": "Show the satellite acquisition time, advisory issue time and forecast validity separately. A new image can accompany an older advisory. [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Replay a past disruption with official bulletins and publicly available NASA imagery before commissioning a supported integration. [2] [3]"
+    }
+  ],
+  "problem": [
+    "A duty dispatcher receives a fresh image during a handover. One edge of the plume has faded. Did the ash disperse, did cloud hide it, or did the vendor simply change the colour scale? The desk needs the original observation, the relevant altitude layer, the latest official advisory and an explicit account of missing evidence. [2] [4]",
+    "When Jetstar and Qantas resumed Australia–Denpasar services on 14 November 2024, their teams were still planning recovery flights and notifying passengers. A useful procurement test is whether a service shortens the time to assemble a traceable briefing for such decisions. The airline retains its own risk assessment and operational authority. [1] [5]"
+  ],
+  "workflow": [
+    {
+      "title": "Record the advisory first",
+      "text": "Archive the issuing Volcanic Ash Advisory Centre (VAAC), bulletin identifier, issue time, observed or estimated ash extent, forecast times and altitude layers. Associate each update with the bulletin it supersedes. London VAAC combines volcano reports, observations, weather forecasts and dispersion modelling. [2]"
+    },
+    {
+      "title": "Measure the infrared contrast",
+      "text": "An imager measures radiance in separate thermal infrared bands. Ground processing converts radiances to brightness temperatures. Silicate particles absorb and emit differently across these wavelengths. JMA’s Himawari ash composite uses the 12.3 minus 10.4 micrometre difference, the 10.4 minus 8.6 difference and the 10.4 channel itself. The colours encode spectral contrasts. They do not directly measure ash concentration at an aircraft. [4] [6]"
+    },
+    {
+      "title": "Estimate where ash may travel",
+      "text": "Forecasters constrain a dispersion model with eruption timing, source height and meteorology. London’s NAME model transports particles using three-dimensional forecast winds and represents settling, deposition and washout. Save model issue time, valid time and source assumptions alongside the observed footprint. A revised source height can change the forecast even before another clear image arrives. [2]"
+    },
+    {
+      "title": "Hand the duty team a versioned briefing",
+      "text": "Display the official advisory and its validity beside the image and forecast. Label an obscured or missing scene as unknown. Present potentially affected schedules to the authorised team, with links back to original messages. Route decisions follow the operator’s approved process and applicable aviation information. [2] [5]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "On the observing satellite",
+      "text": "The Advanced Himawari Imager scans Earth in multiple bands. Thermal detectors, calibrated optics and stable pointing are essential: a small band-to-band alignment error can turn a sharp cloud boundary into a false colour edge. A hosted imager would also need a clear Earth view, power, thermal control, onboard timing, downlink and a calibration plan. [4] [6] [7]"
+    },
+    {
+      "title": "At the ground processor",
+      "text": "Geolocate and calibrate the channels, retain viewing geometry, then produce the composite or retrieval with its quality flags. Record pixel spacing and the acquisition time at the plume. The GOES-R aviation demonstration describes retrievals when ash is the highest cloud layer. An overlying cloud can hide the target. A valid numerical retrieval alone is insufficient evidence of ash. [6]"
+    },
+    {
+      "title": "Where height information comes from",
+      "text": "An orbital lidar times the return of laser pulses scattered by atmospheric layers. CALIPSO provided narrow profiles of altitude and backscatter. That vertical slice can complement a broad imager footprint when the two coincide. A slice at a different time or longitude cannot establish ash height everywhere in the image. [8]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "GEO",
+      "status": "Operational regional weather imaging",
+      "geometry": "A geostationary imager repeatedly sees the same region. Himawari-8/9 AHI can scan the full disk every ten minutes. [7]",
+      "performance": "A sequence reveals movement and changing cloud cover. Near the limb, footprints grow and high clouds appear displaced. Scan interval also excludes processing and delivery time.",
+      "decision": "Prioritise timestamped sequences and measured end-to-desk delivery for routes inside the useful footprint."
+    },
+    {
+      "orbit": "LEO",
+      "status": "Documented imagery and profile missions",
+      "geometry": "Terra MODIS observed the Icelandic eruption in 2010. CALIPSO sampled atmospheric layers along its ground track until its science mission ended in 2023. [8] [9]",
+      "performance": "Closer views or a lidar profile can clarify a particular scene. Gaps between overpasses leave the evolution between them uncertain.",
+      "decision": "Use matching overpasses to investigate discrepancies. Specify maximum acceptable observation age for the replay."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Concept comparison",
+      "geometry": "At intermediate altitude a single imager sees a changing region. Holding the same angular resolution gives a larger nadir footprint than at lower altitude.",
+      "performance": "Repeated observations at useful angles would require a coverage and constellation study, plus validated channels, calibration and timely delivery.",
+      "decision": "Require evidence of an actual service, validation and latency before costing a MEO option. The documented operational comparison here is Himawari GEO imagery plus lower-orbit observations. [7] [9]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing observations and advisories",
+      "headline": "US$0 NASA EOS data access",
+      "unit": "December 2026 · public satellite inputs for an archive replay",
+      "detail": "NASA makes Earth Observing System mission data freely available. There is no paid minimum imagery order for those inputs. Analyst review, storage, integration, alert delivery, guaranteed uptime and 24-hour support are separate. Request a written price per desk or fleet, contract minimum and latency commitment for a commercial service. An all-in vendor quote was unavailable. [3]"
+    },
+    {
+      "model": "Host an atmospheric instrument",
+      "headline": "US$133 million historical project estimate",
+      "unit": "2016 NASA Inspector General estimate · SAGE III on the ISS",
+      "detail": "This was the estimated lifecycle cost for a hosted atmospheric science instrument. SAGE III measures aerosol profiles along the atmospheric limb and has been used to study volcanic aerosol. It does not deliver a dispatch ash map. Use this benchmark to distinguish the instrument project from host rent. Obtain separate prices for instrument, integration, calibration, data return and operations. A comparable hosting-only rate and minimum were unavailable. [10] [11]"
+    },
+    {
+      "model": "Own a dedicated observing spacecraft",
+      "headline": "US$200 million NASA share for CALIPSO",
+      "unit": "October 2005 launch press kit · one satellite mission with a shared launch",
+      "detail": "NASA budgeted US$29 million for its launch-vehicle share and US$171 million for satellite development, science and mission operations. The kit also estimated French hardware and operations at US$75 million. These figures describe a research mission with a narrow lidar track. They provide neither a current turnkey imager quote nor continuous regional service. Price repeat coverage, ground processing and sustained support separately. [8] [12]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Iceland",
+      "iso": "IS",
+      "latitude": 63.63,
+      "longitude": -19.62,
+      "reason": "Eyjafjallajökull supplies a historical archive case. NASA documented satellite observations during the 2010 disruption. London VAAC covers eruptions originating in Iceland and describes how its forecasters incorporate Icelandic observations and source estimates. The marker locates the volcano. [2] [9]"
+    },
+    {
+      "country": "Indonesia",
+      "iso": "ID",
+      "latitude": -8.75,
+      "longitude": 115.17,
+      "reason": "Denpasar is the affected market in Jetstar’s 2024 recovery notice. Darwin VAAC’s area includes Indonesia and its published advisories cite satellite observations. The map marker indicates the destination airport rather than the erupting volcano. [1] [13]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Met Office London VAAC",
+      "status": "Designated advisory service",
+      "text": "Forecasters interpret satellite and other observations with model output. Use the official bulletin and forecast revision history as the anchor for a North Atlantic replay. [2]"
+    },
+    {
+      "name": "Darwin VAAC and Himawari",
+      "status": "Operational advisory and GEO observation",
+      "text": "Australia’s Bureau of Meteorology covers the volcanically active Indonesian region. JMA documents the imager and its repeated observations. Keep the advisory author distinct from the satellite operator in vendor displays. [7] [13]"
+    },
+    {
+      "name": "NASA and CNES CALIPSO",
+      "status": "Completed science mission",
+      "text": "Its lidar record provides historical vertical evidence. NASA reports that the mission ended in 2023. Exclude it from bids promising a present-day live feed. [8]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "An obscured plume creates an unknown",
+      "text": "Meteorological cloud can hide ash below it. Thin or mixed plumes may have weak spectral contrast. Preserve quality flags, other reports and the forecaster’s interpretation when the imagery becomes inconclusive. [2] [6]"
+    },
+    {
+      "title": "A column is different from a flight level",
+      "text": "Retrieved mass per unit area integrates material through the column. Concentration at a particular altitude also depends on the layer’s depth and vertical distribution. Require units and vertical assumptions on every quantitative display. [2] [6] [8]"
+    },
+    {
+      "title": "An observation has a clock",
+      "text": "A ten-minute scan cycle does not imply a ten-minute alert. Measure acquisition, processor completion, vendor delivery and receipt at the dispatch desk separately. Demand an explicit stale-data indication during outages. [7]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay two disruptions without hindsight",
+      "text": "Use a four-week desktop exercise. Select one Icelandic eruption and one Indonesian event with accessible advisories and satellite scenes. Release each record to the team only at its original availability time. Log missing timestamps rather than inventing them. [1] [2] [9] [13]"
+    },
+    {
+      "title": "Measure the decision support",
+      "text": "Compare the existing briefing process with the proposed feed on the same cases. Score time to identify the controlling bulletin, select its valid altitude and time, and recognise an obscured or stale observation. Record every instance where a superseded advisory remains active. Keep the exercise separate from live dispatch. [5]"
+    },
+    {
+      "title": "Budget and acceptance",
+      "text": "Illustrative December 2026 budget: 32 meteorologist hours at US$110, 16 dispatcher hours at US$90 and US$200 for storage, totalling US$5,160. This excludes tax, software contracts, operational approval and integration into production. Before testing, agree on a time-saving target and require every briefing to retain its source bulletin and every stale test input to be marked."
+    }
+  ],
+  "conclusion": [
+    "Buy the service that lets the next dispatcher reconstruct the briefing: which advisory applied, what the satellite actually saw, where cloud blocked the view and which forecast assumptions changed. That evidence gives the airline a way to compare vendors without turning an image into a clearance."
+  ],
+  "sources": [
+    {
+      "publisher": "Jetstar",
+      "title": "Statement on Bali operations",
+      "date": "14 November 2024",
+      "url": "https://files.jetstar.com/api/public/content/2024-statement-on-bali-operations",
+      "id": 1
+    },
+    {
+      "publisher": "Met Office",
+      "title": "The London VAAC process",
+      "date": "Operational service description",
+      "url": "https://www.metoffice.gov.uk/services/transport/aviation/regulated/international-aviation/vaac/further-info/process",
+      "id": 2
+    },
+    {
+      "publisher": "NASA Earthdata",
+      "title": "Earthdata Login and free data access",
+      "date": "Checked December 2026",
+      "url": "https://urs.earthdata.nasa.gov/documentation/for_users/welcome",
+      "id": 3
+    },
+    {
+      "publisher": "Japan Meteorological Agency",
+      "title": "Himawari Ash RGB interpretation",
+      "date": "2015 training material",
+      "url": "https://www.jma.go.jp/jma/jma-eng/satellite/VLab/RGB-Ash.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "European Aviation Safety Agency",
+      "title": "Part-ORO guidance on volcanic ash contamination",
+      "date": "European operator risk-management guidance",
+      "url": "https://www.easa.europa.eu/sites/default/files/dfu/Consolidated%20unofficial%20AMC%26GM_Annex%20III%20Part-ORO.pdf",
+      "id": 5
+    },
+    {
+      "publisher": "NOAA",
+      "title": "GOES-R aviation proving ground operations plan",
+      "date": "2010–2011 demonstration",
+      "url": "https://www.goes-r.gov/users/docs/pg-activities/PGOP-Aviation-AAWU-2010-2011-Final.pdf",
+      "id": 6
+    },
+    {
+      "publisher": "Japan Meteorological Agency",
+      "title": "HimawariRequest service description and AHI scan sequence",
+      "date": "Service description",
+      "url": "https://www.data.jma.go.jp/sat_info/data/Tg/pdf/HimawariRequest.pdf",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "First long-duration lidar satellite mission CALIPSO ends",
+      "date": "2023",
+      "url": "https://www.nasa.gov/missions/calipso/first-long-duration-lidar-satellite-mission-calipso-ends/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Satellite images provide insights into Iceland volcanic plume",
+      "date": "April 2010",
+      "url": "https://science.nasa.gov/photojournal/nasa-satellite-images-provide-insights-into-iceland-volcanic-plume/",
+      "id": 9
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Earth Science Mission Portfolio, Appendix B: SAGE-III",
+      "date": "2016",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-17-003.pdf",
+      "id": 10
+    },
+    {
+      "publisher": "NASA Technical Reports Server",
+      "title": "Monitoring the 2022 Hunga Tonga-Hunga Ha’apai aerosol cloud",
+      "date": "2022 research record",
+      "url": "https://ntrs.nasa.gov/citations/20220018784",
+      "id": 11
+    },
+    {
+      "publisher": "NASA",
+      "title": "CloudSat–CALIPSO launch press kit",
+      "date": "October 2005",
+      "url": "https://www.nasa.gov/wp-content/uploads/2013/06/133608main_cloudsat-calipso-launch.pdf",
+      "id": 12
+    },
+    {
+      "publisher": "Australian Bureau of Meteorology",
+      "title": "Darwin Volcanic Ash Advisory Centre",
+      "date": "Regional service description",
+      "url": "https://www.bom.gov.au/aviation/volcanic-ash/",
+      "id": 13
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Ash rising over Eyjafjallajökull",
+      "alt": "Horses stand in a field below a snow-covered ridge as a dark ash column rises behind it.",
+      "caption": "Eyjafjallajökull seen from Fljótshlíð, Iceland, on 17 April 2010. A ground observer can see the column near its source while satellites follow material farther downwind.",
+      "credit": "David Karnå / Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC BY 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eyjafjallaj%C3%B6kull_ash_cloud_20100417.jpg",
+      "files": [
+        {
+          "src": "/images/atlas/iceland-ash-column-480.webp",
+          "width": 480,
+          "height": 723
+        },
+        {
+          "src": "/images/atlas/iceland-ash-column-900.webp",
+          "width": 900,
+          "height": 1355
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Terra observes the plume from orbit",
+      "alt": "A narrow tan plume stretches over dark ocean between bright cloud banks in a MODIS satellite image.",
+      "caption": "NASA’s Terra MODIS observed the plume on 14 April 2010. This daylight image shows its horizontal extent where visible. It cannot resolve the ash concentration at an individual flight level.",
+      "credit": "NASA / MODIS Rapid Response Team. Resized and converted to WebP.",
+      "source": "https://commons.wikimedia.org/wiki/File:Ash_plume_from_Eyjafjallajokull_Volcano.jpg",
+      "rights": "U.S. public domain",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Ash_plume_from_Eyjafjallajokull_Volcano.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/terra-iceland-ash-480.webp",
+          "width": 480,
+          "height": 373
+        },
+        {
+          "src": "/images/atlas/terra-iceland-ash-900.webp",
+          "width": 900,
+          "height": 700
+        }
+      ]
+    }
+  }
+}
