@@ -1,0 +1,301 @@
+{
+  "id": "atlas-034",
+  "slug": "mapping-growth-beyond-serviced-urban-land",
+  "title": "Mapping growth beyond serviced urban land",
+  "industry": "cities-construction",
+  "family": "Urban planning",
+  "tags": [
+    "urban expansion",
+    "utility planning"
+  ],
+  "type": "Land-use mapping",
+  "scope": "civilian",
+  "published": "2026-12-21",
+  "reviewed": "2026-12-21",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging"
+  ],
+  "dek": "A new street grid at the edge of town can appear in satellite images before it reaches a utility map. Compare both records to decide where to send an inspector and what to ask before budgeting for a water extension.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A water utility’s capital planning team or a city planning department."
+    },
+    {
+      "label": "Decision",
+      "value": "Which districts merit a records check or site visit before the next capital budget?"
+    },
+    {
+      "label": "Deliverable",
+      "value": "A shortlist with dated images, the applicable service boundary, permit evidence and an owner for each follow-up."
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with free Landsat archive scenes. Budget for a GIS analyst and field verification. [1]"
+    }
+  ],
+  "problem": [
+    "A subdivision appears beyond the line on a utility map. Three explanations would send the planning team to different places: the developer already funded a main, another provider serves the area, or the area needs a feasibility study. A satellite image can establish when visible construction began. The utility needs its own records to choose among those explanations.",
+    "Portland distinguishes its municipal limits from the urban services boundary, which describes where the city intends to provide services as the area develops. In Nevada, the Las Vegas Valley Water District directs developers to the district for parcel-specific water availability. Both are examples of the institutional checks a planner needs before labeling an apparent gap. [2] [3]"
+  ],
+  "workflow": [
+    {
+      "title": "1. Freeze the map as it was on the decision date",
+      "text": "Ask the utility for dated service polygons, commissioned extensions and nearby providers. Obtain permits available at that date. Keep planned works in a separate layer and mark areas with missing records as unknown. Portland’s urban services boundary illustrates why an intended service area needs its own legend. [2]"
+    },
+    {
+      "title": "2. Compare the same ground in the same season",
+      "text": "Use Landsat Collection 2 Level-2 surface reflectance. Select a clear baseline and subsequent observations, apply the product scale and offset, mask clouds and shadows, and align dates on one grid. Reflected red and near-infrared light help separate vegetation from other surfaces. Shortwave infrared adds sensitivity to moisture. Dry exposed soil and new paving can still look alike. [4] [5]"
+    },
+    {
+      "title": "3. Look for a persistent change across a block",
+      "text": "Trace adjoining changed pixels where an emerging street grid, roof clusters or sustained vegetation loss supports the interpretation. Check another clear date and inspect both images. Record an earliest and latest plausible change date. A single graded field or bare construction pad stays provisional. NASA’s Las Vegas sequence shows how a developed footprint becomes legible over time. [6]"
+    },
+    {
+      "title": "4. Compare with the utility record",
+      "text": "Intersect each candidate polygon with the service layer effective on the image date. Flag boundary slivers for manual review. Group the remaining area by district, attach permit and commissioning dates, and ask the relevant provider to confirm apparent exceptions. Keep network records internal. Give the budget team a district-level shortlist and the evidence for each visit. [2] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "What the instrument measures",
+      "text": "The Operational Land Imager 2 on Landsat 9 samples reflected sunlight in bands including red, near infrared and shortwave infrared at 30 m. One such pixel covers about 900 m² at nadir and can mix roofs, trees, roads and bare ground. The sensor sees the surface. Underground water mains and individual service connections require utility evidence. [4] [7]"
+    },
+    {
+      "title": "What a spacecraft must deliver",
+      "text": "For a custom imager, specify the smallest district change worth investigating, then test the required pixel size and swath against archived examples. A stable line of sight, accurate timing and orbit knowledge keep observations aligned. Calibration, thermal control, onboard storage and a downlink sized for all required bands sustain a usable time series. Landsat 9 provides a 185 km swath from a near-polar, sun-synchronous orbit at about 705 km. [7]"
+    },
+    {
+      "title": "What happens on the ground",
+      "text": "After downlink, the ground processor calibrates and geolocates the measurements. Use atmospherically corrected reflectance and retain its quality flags alongside the image. The utility GIS then joins the change polygons to versioned records. Each exported district should carry its source scene IDs, last clear date, map version and verification status. [4] [5]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated for district mapping",
+      "geometry": "Landsat 9 repeats its ground track in 16 days. Together, Landsat 8 and 9 offer nominal eight-day coverage. [7]",
+      "performance": "The 30 m bands resolve changes spanning several pixels. Clouds can hide an entire construction stage.",
+      "decision": "Request the actual clear observations for the trial districts and season."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Possible with a purpose-built imager",
+      "geometry": "At a fixed angular sample, ground sampling distance grows with slant range.",
+      "performance": "The same optics used higher up would blend more ground into each sample. Recovering block detail calls for finer sampling, adequate aperture and tighter pointing.",
+      "decision": "Require demonstrated resolution and repeatable alignment across a real urban fringe before pricing a mission."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Poor fit for a quarterly district survey",
+      "geometry": "A geostationary spacecraft views the same region continuously from above the equator. Mid-latitude cities are viewed obliquely.",
+      "performance": "Frequent looks could catch brief cloud breaks. The long range and oblique view make small blocks harder to separate.",
+      "decision": "Choose repeatable, clear district-scale detail over minute-by-minute coverage for this decision."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data",
+      "headline": "US$0 for Landsat archive imagery",
+      "unit": "December 2026 USD · per available scene",
+      "detail": "NASA provides open access with no paid scene minimum. For a one-city pilot, assume 32 analyst hours at US$75 and two field-team days at US$600. That gives a US$3,600 planning allowance, excluding travel, commercial imagery, tax, hosting and utility staff time. The rates are assumptions. For a managed service, ask for the minimum area, usable dates, cloud policy and rights to retain derived polygons. [1]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Host and integration price unavailable",
+      "unit": "December 2026 review · one payload",
+      "detail": "DESIS returned 30 m observations from the International Space Station. It demonstrates that a host can support optical imaging. DLR’s mission material gives no comparable USD tariff or minimum booking. Request itemized prices for the instrument, integration, launch allocation, pointing time, downlink, calibration and service term. Confirm usable coverage before commissioning a payload. [8]"
+    },
+    {
+      "model": "Own a dedicated satellite",
+      "headline": "US$839 million historical mission plan",
+      "unit": "2021 USD figure as reported · one Landsat 9 mission",
+      "detail": "NASA’s Inspector General reported a planned US$839 million life-cycle cost in 2021. NASA’s 2017 estimate of US$153.8 million covered launch service and related costs. These figures overlap and have different dates. A small municipal imaging mission needs its own quote for payload, bus, ground segment, operations and replacement. Neither figure is a current purchase price. [9] [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States · Las Vegas Valley",
+      "iso": "US",
+      "latitude": 36.17,
+      "longitude": -115.14,
+      "reason": "The regional Landsat record shows the city expanding across the desert. A water planner can compare newly developed blocks with dated service records, then use the Las Vegas Valley Water District’s availability process to resolve specific cases. Dry graded ground is a useful false-alarm test here. [3] [6]"
+    },
+    {
+      "country": "United States · Portland region",
+      "iso": "US",
+      "latitude": 45.52,
+      "longitude": -122.68,
+      "reason": "Portland defines intended urban services and municipal limits separately. Regional government Metro also manages the urban growth boundary. A planning team can test whether an apparent exception reflects recent annexation, an outdated map or a genuine need for field review. These are prospective uses of published planning processes. [2] [11]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and USGS Landsat",
+      "status": "Operational archive",
+      "text": "The Landsat 8 and 9 record offers repeated multispectral observations. NASA has documented growth in Las Vegas with earlier Landsat missions as well. The archive provides direct evidence of footprint change over decades. [1] [6] [7]"
+    },
+    {
+      "name": "DLR and Teledyne Brown Engineering",
+      "status": "Flown hosted instrument",
+      "text": "DESIS produced its first processed images from the ISS in 2018. Its 235 spectral channels and 30 m sampling demonstrate a hosted optical data path. A utility still needs a coverage commitment, a delivery schedule and rights to use the output in its GIS. [8]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Dry soil can resemble development",
+      "text": "A dry field can brighten and vegetation can disappear without any building work. Compare the same season, look for street geometry and persistence, and use permit or field evidence. Where clear dates are sparse, report the timing uncertainty. [4] [5]"
+    },
+    {
+      "title": "Boundary errors can dominate small changes",
+      "text": "An edge shifted by one 30 m pixel along a 1 km straight boundary creates about 3 hectares of apparent mismatch. Compare alignment on stable roads and test how the district ranking changes when uncertain edge pixels are removed. [7]"
+    },
+    {
+      "title": "Coverage and capacity need different records",
+      "text": "A district inside the service polygon may still lack pressure or treatment capacity. A district outside it may have another supplier. Confirm the responsible utility and the date its infrastructure entered service before proposing an engineering study. [2] [3]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay one budget cycle",
+      "text": "Select one fringe district with recent permits and a similar district with little change. Freeze imagery, service records and permits at the historical budget date. Ask a planner to rank blocks using the records alone, then compare with a ranking that adds satellite change."
+    },
+    {
+      "title": "Check the misses as well as the hits",
+      "text": "Within a two-day field allowance, aim to review ten flagged and ten unflagged blocks, stratified by district. Use later inspection or commissioning records where access is limited. Record confirmed new development, confirmed service status, false alarms, unknowns and field hours separately."
+    },
+    {
+      "title": "Buy the next increment only if it changes the decision",
+      "text": "Compare the number of verified, previously unknown service questions found per staff-day against the records-only review. Document which inspections changed and why. If mixed pixels drove the misses, request a small licensed image sample over those blocks. If stale service data drove errors, update the utility GIS first."
+    }
+  ],
+  "conclusion": [
+    "Give the capital planning team a short list it can act on: the district, the dated surface change, the service question and the person who can resolve it. An extension enters the engineering budget only after the utility confirms need and capacity. [2] [3]"
+  ],
+  "sources": [
+    {
+      "publisher": "NASA",
+      "title": "Landsat data access and products",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat/data-overview/",
+      "id": 1
+    },
+    {
+      "publisher": "City of Portland",
+      "title": "Annexation and the urban services boundary",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://www.portland.gov/bps/planning/annexation",
+      "id": 2
+    },
+    {
+      "publisher": "Las Vegas Valley Water District",
+      "title": "Building water systems and checking parcel availability",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://www.lvvwd.com/engineering-resources/about/construction/index.html",
+      "id": 3
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat spectral bands and applications",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat/spectral-bands-and-applications/",
+      "id": 4
+    },
+    {
+      "publisher": "USGS via Google Earth Engine",
+      "title": "Landsat 9 Collection 2 Level-2 surface reflectance and quality bands",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "id": 5
+    },
+    {
+      "publisher": "NASA Scientific Visualization Studio",
+      "title": "Las Vegas growth from Landsat",
+      "date": "2008",
+      "url": "https://science.nasa.gov/svs/las-vegas-growth-from-landsat/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 mission and orbital specifications",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat-9/",
+      "id": 7
+    },
+    {
+      "publisher": "German Aerospace Center (DLR)",
+      "title": "First processed images from DESIS",
+      "date": "2018",
+      "url": "https://www.dlr.de/en/latest/news/2018/4/20181002_first-processed-images-desis",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "COVID-19 impacts on major programs and projects, Landsat 9 cost table",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for Landsat 9",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 10
+    },
+    {
+      "publisher": "Metro",
+      "title": "Greater Portland’s urban growth boundary",
+      "date": "Reviewed 21 December 2026",
+      "url": "https://www.oregonmetro.gov/what-metro-does/land-use-and-development/2040-growth-concept/urban-growth-boundary",
+      "id": 11
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Suburban development in Las Vegas",
+      "alt": "Aerial photograph of rows of houses and streets in a Las Vegas neighborhood.",
+      "caption": "Las Vegas in April 2014. A street grid gives a planner a visible feature to compare across dates. Water availability comes from district records.",
+      "credit": "Marek Ślusarczyk. Resized and converted to WebP.",
+      "rights": "CC BY 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:05_Suburban_homes_in_Las_Vegas_-_American_suburbia_aerial_view.jpg",
+      "files": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/atlas/las-vegas-suburbs-480.webp"
+        },
+        {
+          "width": 960,
+          "height": 640,
+          "src": "/images/atlas/las-vegas-suburbs-960.webp"
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Las Vegas from Landsat 7",
+      "alt": "Landsat image with a dense street grid across the valley and dark mountains to the west.",
+      "caption": "February 2006 frame from NASA’s Las Vegas growth series. The urban footprint is visible across the valley. The image carries no utility service boundaries.",
+      "credit": "NASA Goddard Space Flight Center, Scientific Visualization Studio. Visualization by Horace Mitchell. Resized and converted to WebP.",
+      "rights": "NASA informational reuse guidelines",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": "https://science.nasa.gov/svs/las-vegas-growth-from-landsat/",
+      "files": [
+        {
+          "width": 480,
+          "height": 601,
+          "src": "/images/atlas/las-vegas-landsat-2006-480.webp"
+        },
+        {
+          "width": 960,
+          "height": 1202,
+          "src": "/images/atlas/las-vegas-landsat-2006-960.webp"
+        }
+      ]
+    }
+  }
+}
