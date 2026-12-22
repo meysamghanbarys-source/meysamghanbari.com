@@ -1,0 +1,300 @@
+{
+  "id": "atlas-035",
+  "title": "Optimizing ocean routes for fuel and schedule",
+  "slug": "optimizing-ocean-routes-for-fuel-and-schedule",
+  "type": "Route optimization",
+  "industry": "transportation-logistics",
+  "family": "Freight routing",
+  "tags": [
+    "merchant shipping",
+    "weather routing"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-22",
+  "reviewed": "2026-12-22",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar altimetry",
+    "Ocean wind scatterometry"
+  ],
+  "dek": "A shorter passage can burn more fuel if the ship spends it pushing into waves or an adverse current. A fleet planner can compare route and speed together, using forecasts available at departure and the same arrival window for every option.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A shipping line’s fleet performance team. CMA CGM commissioned Actimar to compare ocean-current products for navigation support. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Which feasible route and speed profile offers the lowest expected fuel use while preserving the berth window?"
+    },
+    {
+      "label": "Inputs",
+      "value": "Forecast wind, waves and currents, plus vessel draft, speed through water, fuel-flow history and the required arrival time. [1] [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Test archived forecasts against voyages the operator already understands. Copernicus Marine registration and data access are free. [3]"
+    }
+  ],
+  "problem": [
+    "Consider an illustrative 1,000 nautical mile passage. At a constant 15 knots through the water and an opposing one-knot current, it takes about 71.4 hours. A 1,030 nautical mile alternative at the same speed with neutral current takes about 68.7 hours. If both can use the same berth slot, the longer route may let the master reduce speed. Calculating fuel still requires a vessel-specific consumption curve and an allowance for waves.",
+    "Mitsui O.S.K. Lines announced deployment of Sofar’s Wayfinder after testing voyage optimization. The service combines forecasts, vessel performance and operating constraints. A buyer can evaluate a comparable offer by asking how often its advice changes a feasible voyage plan and whether the resulting fuel difference exceeds measurement uncertainty. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure the sea surface",
+      "text": "A scatterometer transmits microwave pulses. Short wind-driven ripples alter the normalized radar backscatter. Views from different directions constrain near-surface wind speed and direction. Metop’s ASCAT uses C-band radar and three look directions per swath. Retain uncertainty and direction-ambiguity flags. [4]"
+    },
+    {
+      "title": "Turn tracks into forecasts",
+      "text": "A nadir altimeter times the round trip to the sea surface. Precise orbit height minus corrected radar range gives sea-surface height. Echo shape also carries significant-wave-height information. The horizontal slope of dynamic ocean topography constrains the geostrophic component of currents. Wind-driven flow, tides and coastal effects require other information. Combine quality-controlled tracks, in-water observations and model dynamics to estimate conditions between passes. [1] [5] [6] [7]"
+    },
+    {
+      "title": "Evaluate the ship along each path",
+      "text": "Sample each forecast at the time the ship would reach each leg. Add the along-track current to speed through water to estimate progress. Use heading relative to waves and wind, draft and engine setting to estimate fuel rate. Multiply fuel rate by hours on each leg and sum. Repeat over plausible forecast members to show the arrival range as well as expected tonnes. [1] [2]"
+    },
+    {
+      "title": "Make the recommendation usable",
+      "text": "Give the master the proposed track, engine settings, forecast issue time, expected fuel difference and arrival range against the approved baseline. Apply operator and vessel limits before ranking options. Keep the original plan and retain the master’s decision and reason for any override. [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Scatterometer and altimeter",
+      "text": "ASCAT measures wind-sensitive roughness across swaths. Sentinel-6 Michael Freilich carries the Poseidon-4 altimeter, which sends microwave pulses toward the ocean to measure the range along its ground track. A wave-height value alone cannot supply the direction or period needed for a vessel response model. Obtain those fields from the wave forecast. [4] [7]"
+    },
+    {
+      "title": "Platform and ground segment",
+      "text": "An active radar needs a transmit power budget, stable antenna geometry, precise timing and thermal control. Altimetry additionally needs precise orbit determination and atmospheric range corrections. Specify calibration, storage, downlink contacts and time from observation to forecast ingestion. A high-quality observation delivered after departure cannot inform that departure decision. [4] [5]"
+    },
+    {
+      "title": "Shore to bridge",
+      "text": "The shore service ingests versioned forecast grids and vessel logs, computes feasible alternatives, and sends a small route and speed update. Cache the approved plan aboard ship. Identify the forecast cycle and expiry in each update so a delayed transmission cannot silently replace newer advice. [1] [2]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational measurements",
+      "geometry": "Metop scans surface winds across swaths. Sentinel-6 samples a narrow track beneath the satellite. [4] [7]",
+      "performance": "Repeat passes sample different places and times. A model carries information forward between observations.",
+      "decision": "Buy a forecast with measured delivery latency and evaluate it across the entire crossing."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Poor match for a new active radar",
+      "geometry": "With the same antenna beamwidth the footprint grows with range. Both outward and returning microwave signals travel farther.",
+      "performance": "Recovering the same footprint and radar sensitivity would change antenna, power and pointing requirements.",
+      "decision": "Require a demonstrated marine measurement and a costed design before considering this orbit."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Useful weather context",
+      "geometry": "A geostationary platform keeps much of one ocean basin in view. Surface viewing angles become increasingly oblique toward the edge.",
+      "performance": "Cloud imagery can show developing weather. It does not yield the along-track sea-surface height measured by a nadir radar altimeter. [5]",
+      "decision": "Use geostationary weather inputs where available alongside the ocean forecast."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data or a managed service",
+      "headline": "US$0 for Copernicus Marine data access",
+      "unit": "December 2026 USD · no paid data minimum",
+      "detail": "Registration and downloads are free. For an illustrative one-vessel retrospective pilot, 40 analyst hours at US$90/hour plus eight fleet-engineer hours at US$125/hour total US$4,600. This planning budget excludes connectivity, commercial archived forecasts, storage, tax and bridge integration. MOL discloses its platform choice without a subscription price or minimum fleet commitment. Request those terms per vessel and contract year. [2] [3]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "US$26 million historical development cost",
+      "unit": "2014 USD as reported · one ISS-RapidScat development",
+      "detail": "NASA reported that RapidScat combined inherited and new hardware. The figure covers development and does not establish a hosting tariff. Request a host quote for one payload including integration, power, pointing, calibration, launch allocation, downlink and minimum service term. Forecast generation and ship delivery are additional. [8]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$97 million historical launch estimate",
+      "unit": "2017 USD as reported · Sentinel-6A launch and related costs",
+      "detail": "NASA’s award describes the launch service and related costs. Payload, bus, ground processing and multi-year operations require separate budgeting. No comparable complete mission quote or minimum commercial order was established. A single radar satellite still needs partner observations and forecasting infrastructure to serve a fleet. [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "France",
+      "iso": "FR",
+      "latitude": 43.3,
+      "longitude": 5.37,
+      "reason": "CMA CGM’s navigation support centre commissioned Actimar to compare regional Mediterranean and Iberian–Biscay–Irish models with global current products. This is a documented buyer evaluating different data products for the same decision. [1]"
+    },
+    {
+      "country": "Japan",
+      "iso": "JP",
+      "latitude": 35.66,
+      "longitude": 139.75,
+      "reason": "Tokyo-based Mitsui O.S.K. Lines announced Wayfinder for group vessels in 2024. Its account describes ship-specific daily speed and route recommendations using buoy-informed forecasts. This documents demand for the integrated decision service without attributing its outcomes to a single satellite. [2]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Metop ASCAT and Sentinel-6",
+      "status": "Operational data products",
+      "text": "ASCAT-C provides ocean wind observations. Poseidon-4 supplies a different input by measuring the ocean beneath the spacecraft. Use both as inputs to forecast systems and check which observations the chosen product actually assimilated. [4] [7]"
+    },
+    {
+      "name": "NASA ISS-RapidScat",
+      "status": "Completed hosted mission",
+      "text": "RapidScat flew on the International Space Station from 2014 to 2016. It demonstrated hosted ocean-wind sensing and supplied a historical development benchmark. Current voyages need a continuing observation and forecast service. [8] [10]"
+    },
+    {
+      "name": "Actimar and Sofar Ocean",
+      "status": "Documented commercial use",
+      "text": "Actimar compared ocean-current products for CMA CGM. Sofar supplied an integrated optimization platform selected by MOL. The two procurements illustrate different buying decisions: comparing environmental inputs and purchasing vessel-specific advice. [1] [2]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Measure fuel at comparable arrival times",
+      "text": "A route that arrives late may save fuel simply by running slowly. Hold arrival constraints and vessel loading fixed across candidates. Record changes to berth instructions separately. [2]"
+    },
+    {
+      "title": "Do not train on tomorrow’s weather",
+      "text": "A retrospective analysis can incorporate measurements unavailable at departure. Replay archived forecasts with their original delivery times. Use later observations only for scoring and flag missing cycles. [1] [7]"
+    },
+    {
+      "title": "Keep the master’s constraints explicit",
+      "text": "Wave direction, encounter period, cargo condition and vessel limits can rule out a route with favorable currents. Exclude infeasible legs first and record where the master rejected a recommendation. [2]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose one ship and one recurring service",
+      "text": "Select ten completed crossings with departure forecasts, loading condition, speed, fuel totals and arrival instructions. Withhold the last few crossings from model tuning. Document meter accuracy and inconsistent noon reports before comparing routes."
+    },
+    {
+      "title": "Replay each departure",
+      "text": "Compare the approved plan with a speed-only alternative and a route-plus-speed alternative. Use the same forecast vintage and berth window. Check predicted fuel on the sailed track against recorded fuel. Label fuel on all unsailed alternatives as modeled."
+    },
+    {
+      "title": "Decide what to procure",
+      "text": "Shadow the next crossings before using advice operationally. Compare expected tonnes saved, late-arrival risk, delivery failures and staff time. For example, at an assumed US$600 per tonne, a US$4,600 pilot would require about 7.7 tonnes in realized savings to recover its cost, before subscriptions. Agree on the acceptance threshold with the buyer before starting."
+    }
+  ],
+  "conclusion": [
+    "A useful bid lets the fleet team replay an ordinary voyage and inspect why the recommendation changed. Start with existing observations, compare at the same arrival window, and pay for a managed service when its advice improves a decision the master can actually use."
+  ],
+  "sources": [
+    {
+      "publisher": "Copernicus Marine Service",
+      "title": "Ship routing to save fuel and reduce CO₂ emissions: CMA CGM and Actimar",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://marine.copernicus.eu/sites/default/files/wp-content/uploads/use-cases/ship-routing-save-fuel-reduce-co2-emissions.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "Mitsui O.S.K. Lines",
+      "title": "Introduction of Sofar’s Wayfinder voyage optimization platform",
+      "date": "2024",
+      "url": "https://www.mol.co.jp/en/pr/2024/24089.html",
+      "id": 2
+    },
+    {
+      "publisher": "Copernicus Marine Service",
+      "title": "Registration and data access pricing",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://help.marine.copernicus.eu/en/articles/4220332-how-to-register-for-copernicus-marine-service",
+      "id": 3
+    },
+    {
+      "publisher": "EUMETSAT",
+      "title": "ASCAT Level 1 product generation specification",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://user.eumetsat.int/s3/eup-strapi-media/pdf_ten_990009_eps_ascat_pgs_7c47389546.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "NASA",
+      "title": "Taking a measure of sea level rise: ocean altimetry",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://science.nasa.gov/earth/earth-observatory/taking-a-measure-of-sea-level-rise-ocean-altimetry-147435/",
+      "id": 5
+    },
+    {
+      "publisher": "NASA JPL",
+      "title": "Dynamic ocean topography and geostrophic currents",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://grace.jpl.nasa.gov/data/get-data/dynamic-ocean-typography/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA",
+      "title": "Payloads onboard Sentinel-6 Michael Freilich",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://science.nasa.gov/blogs/sentinel-6/2020/11/21/payloads-onboard-sentinel-6-michael-freilich-satellite/",
+      "id": 7
+    },
+    {
+      "publisher": "NASA JPL",
+      "title": "Watching the winds where sea meets sky",
+      "date": "2014",
+      "url": "https://www.jpl.nasa.gov/news/watching-the-winds-where-sea-meets-sky/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Sentinel-6A launch services contract",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-sentinel-6a-mission/",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "ISS-RapidScat mission record",
+      "date": "Reviewed 22 December 2026",
+      "url": "https://science.nasa.gov/mission/iss-rapidscat/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A Maersk ship approaches the mouth of the Elbe",
+      "alt": "A loaded container ship seen broadside beyond the grassy shore of the Elbe.",
+      "caption": "A container ship near the mouth of the Elbe, Germany. The ocean passage and the time the vessel can enter port belong in the same fuel comparison.",
+      "source": "https://commons.wikimedia.org/wiki/File:2026-10-17_Containerschiff_0085.jpg",
+      "credit": "Bärbel Miemietz. Cropped, resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0 (including these adaptations)",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/maersk-elbe-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/maersk-elbe-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    "evidence": {
+      "title": "RapidScat being installed in orbit",
+      "alt": "The space station’s robotic arm carries the RapidScat instrument assembly outside the station.",
+      "caption": "September 2014. Dextre carries RapidScat toward its mounting point on the Columbus laboratory. The instrument observed ocean surface winds from the station.",
+      "credit": "NASA / Alex Gerst, ISS041-E-049091. Resized and converted to WebP.",
+      "rights": "Public domain (NASA image)",
+      "source": "https://commons.wikimedia.org/wiki/File:SPDM_Dextre_carrying_the_Rapidscat_Instrument_Assembly_(ISS041-E-049091).jpg",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:SPDM_Dextre_carrying_the_Rapidscat_Instrument_Assembly_(ISS041-E-049091).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/rapidscat-installation-480.webp",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "src": "/images/atlas/rapidscat-installation-960.webp",
+          "width": 960,
+          "height": 639
+        }
+      ]
+    }
+  }
+}
