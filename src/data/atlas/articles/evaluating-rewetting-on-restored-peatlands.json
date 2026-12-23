@@ -1,0 +1,300 @@
+{
+  "id": "atlas-036",
+  "title": "Evaluating rewetting on restored peatlands",
+  "slug": "evaluating-rewetting-on-restored-peatlands",
+  "type": "Restoration assessment",
+  "industry": "environment-climate",
+  "family": "Restoration and habitats",
+  "tags": [
+    "peatland",
+    "restoration"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Synthetic aperture radar",
+    "Multispectral imaging"
+  ],
+  "dek": "A pool behind a new drain block shows that water collected there. Has the surrounding peat stayed wet through summer? Radar and optical images can help a restoration team choose where to inspect, with monitoring wells providing the depth measurements.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A peatland rehabilitation manager responsible for inspecting works across several bogs. Ireland’s Bord na Móna documents groundwater monitoring as part of its rehabilitation programme. [1]"
+    },
+    {
+      "label": "Decision",
+      "value": "Which drain blocks or restoration cells deserve the next field visit, and which need another season of observations?"
+    },
+    {
+      "label": "Evidence",
+      "value": "Before-and-after satellite observations, a comparable untreated area, rainfall history and dated well readings referenced to the peat surface. [2] [3]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Use open Sentinel imagery for a retrospective pilot. Ask a supplier to quote separately for field instruments, processing and interpretation. [4]"
+    }
+  ],
+  "problem": [
+    "A contractor has blocked drains across a bog. The project manager has funding for two inspection days and dozens of blocks to check. A wet pocket immediately upstream of a dam could coexist with dry peat farther away. A regional wet spell could also raise the water table at both restored and untreated sites. The useful deliverable is a ranked inspection list with a reason and an uncertainty for each visit.",
+    "A northern Finland study tested this distinction at eleven peatlands affected by forestry drainage. Six sites were restored and five served as controls. Researchers combined field measurements with Sentinel-1 radar and Sentinel-2 and Landsat optical imagery. Changes varied across each site and were concentrated near restoration works. This supports checking individual treatment areas before drawing conclusions about a whole bog. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Define success on the ground",
+      "text": "Record the completion date, extent of the works and water-level objective for each management cell. Agree on the seasonal window and measure depth relative to the local peat surface. Select an untreated comparison area with similar drainage history, vegetation and terrain. Keep open pools separate from vegetated peat. [1] [2] [3]"
+    },
+    {
+      "title": "Measure two different surface signals",
+      "text": "Sentinel-1 transmits C-band microwave pulses and records the returning signal. Smooth open water can reflect energy away from the antenna and look dark. Wet rough peat can brighten as its dielectric properties change. Stems above water can also brighten the return. Compare calibrated, terrain-corrected observations from the same relative orbit, polarization and viewing geometry. [2] [5]"
+    },
+    {
+      "title": "Cross-check the radar interpretation",
+      "text": "Sentinel-2’s multispectral imager measures reflected sunlight. Water absorbs near-infrared light strongly, while vegetation can reflect it strongly. Compare cloud- and shadow-screened green and near-infrared reflectance to identify exposed pools. Keep a separate class for obscured or ambiguous ground. Both sensors respond to the surface and vegetation, so estimating depth beneath the moss requires local well data. [2] [6]"
+    },
+    {
+      "title": "Compare changes and issue a work order",
+      "text": "Match observations by season and check rainfall before each acquisition. If median depth below the surface falls from 30 to 18 cm in a restored cell and from 28 to 22 cm in its comparison cell, the relative rise is 6 cm. These are illustrative well readings. If the estimated change is smaller than local validation error, request another reading. Where wells and imagery both show persistent drying, send the team to inspect the block and look for bypass flow. [2] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Space segment",
+      "text": "Sentinel-1’s interferometric wide-swath mode covers 250 km with nominal 5 × 20 m ground resolution. Cell boundaries and narrow drains can occupy only part of a resolution element. A custom active radar would need a deployable antenna, transmit power, thermal control, precise timing and orbit knowledge. Budget onboard recording and downlink for repeat observations of every trial site. [5] [7]"
+    },
+    {
+      "title": "Ground segment",
+      "text": "Retain radar acquisition geometry, calibration and quality flags. Align radar and optical dates on a common terrain grid without treating resampled pixels as new detail. Archive clear-pixel counts, rain history, field datum and the dates each control structure was completed. Well readings can then be traced to the scene and restoration stage used in each decision. [1] [2]"
+    },
+    {
+      "title": "Sampling on the bog",
+      "text": "Place wells near and away from works, including a reference area. Retain readings through dry periods and check each logger against manual measurements. In 2025 Scotland’s Peatland ACTION described hourly measurements and a network of 116 loggers across 35 sites. These time series resolve short events a satellite pass can miss. [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated with Sentinel and Landsat",
+      "geometry": "Repeat low-orbit passes provide radar and optical views over the management cells. [2] [5]",
+      "performance": "Radar can observe through cloud. Optical comparisons need clear views. The two sensors seldom observe the same conditions at exactly the same time.",
+      "decision": "Inspect the archive for usable dry-season acquisitions and matched wells before buying more imagery."
+    },
+    {
+      "orbit": "MEO",
+      "status": "No validated bog-scale service identified here",
+      "geometry": "At fixed angular sampling the footprint grows with range.",
+      "performance": "A radar designed for greater range needs a new link budget, antenna and pointing specification to preserve a small-cell signal.",
+      "decision": "Require repeat observations of the same treatment and reference cells before commissioning an instrument."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Poor geometry for northern bogs",
+      "geometry": "An equatorial geostationary spacecraft views Finland and Scotland obliquely from much farther away.",
+      "performance": "Frequent wide-area weather views help interpret rainfall. Their cadence alone does not resolve a drain block or measure subsurface depth.",
+      "decision": "Use weather records as context and buy cell-scale observations from an established service."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data and field records",
+      "headline": "US$0 for open Sentinel scenes",
+      "unit": "December 2026 USD · no paid scene minimum",
+      "detail": "Copernicus provides free Sentinel data access. For a pilot with existing wells, assume 32 analyst hours at US$80/hour and two field-team days at US$650/day: US$3,860 in labor. This is a planning allowance. It excludes new loggers, installation, travel, cloud processing, taxes and commercial scenes. Ask for a quote per site and monitoring season with field validation priced separately. [3] [4]"
+    },
+    {
+      "model": "Host a custom instrument",
+      "headline": "Comparable host price unavailable",
+      "unit": "December 2026 review · one instrument",
+      "detail": "DLR’s DESIS produced 30 m optical observations from the ISS in 2018. It demonstrates a flown hosted imager. A host would need the right latitude coverage, revisit and calibration for the proposed bogs. The cited mission description gives no comparable USD tariff or minimum contract term. Request separate costs for instrument, integration, launch allocation, host time, downlink and processing. [8]"
+    },
+    {
+      "model": "Own a radar spacecraft",
+      "headline": "US$1.1589 billion NASA contribution to NISAR",
+      "unit": "2025 mission press kit · one international radar mission",
+      "detail": "NASA’s figure covers its formulation, development and mission operations. ISRO provided the spacecraft bus, launch vehicle, launch services and other contributions. The figure therefore excludes partner costs and cannot serve as a full mission or launch quote. NISAR is a dual-band observatory. A dedicated peat-monitoring spacecraft requires its own costed payload, bus, launch, ground service and operating life. [7]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Ireland",
+      "iso": "IE",
+      "latitude": 53.25,
+      "longitude": -7.55,
+      "reason": "Bord na Móna’s rehabilitation methodology specifies monitoring wells and baseline hydrology on cutaway bogs. A rehabilitation manager could use satellite screening to allocate field visits between cells with different drainage treatments. The operating programme establishes the need for monitoring. [1]"
+    },
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 57.48,
+      "longitude": -4.22,
+      "reason": "Scotland’s Peatland ACTION already has water-table records across multiple sites. A prospective pilot could test whether imagery identifies exceptions between logger locations and whether that changes where maintenance crews go. [3]"
+    },
+    {
+      "country": "Finland",
+      "iso": "FI",
+      "latitude": 65.01,
+      "longitude": 25.47,
+      "reason": "The northern Finland field study provides evidence in open boreal peatlands. Buyers working on wooded bogs or different substrates should budget for fresh calibration before transferring its model. [2]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-1 and Sentinel-2",
+      "status": "Flown sensors and open archives",
+      "text": "The Finnish study used observations from both missions to model water-table changes. The archive supports a before-works baseline even where a restoration team begins analysis later. Check usable dates before promising a reporting interval. [2] [4]"
+    },
+    {
+      "name": "University of Oulu and collaborators",
+      "status": "Field-tested research method",
+      "text": "The published regression had an overall root mean square error of 6.01 cm, with site-specific differences. That pooled error belongs to the eleven-site study. Set a new acceptance threshold using held-out wells and seasons on the buyer’s own sites. [2]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A flooded ditch can hide dry peat",
+      "text": "Report the fraction of exposed water independently of estimated water-table depth. Exclude mixed edges and inspect nearby wells. If only the ditch became wet, the surrounding treatment cell may still need attention. [1] [2]"
+    },
+    {
+      "title": "Weather can mimic a treatment response",
+      "text": "Match the pre-works and post-works seasons, and report both treated and reference trajectories. Flag frozen ground, snow cover, recent heavy rain and long gaps in clear optical imagery. [2]"
+    },
+    {
+      "title": "Hydrology is one restoration outcome",
+      "text": "A wetness map cannot establish greenhouse-gas balance or certify a carbon credit. Bord na Móna’s annual monitoring report describes separate chamber measurements near piezometers, illustrating the additional evidence needed to assess gas exchange. [9]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay a completed intervention",
+      "text": "Choose two restored cells and a comparable untreated area with a dated works record, baseline imagery and field wells. Fix the target season, decision threshold and inspection budget with the hydrologist before analyzing the imagery."
+    },
+    {
+      "title": "Reserve independent field checks",
+      "text": "Hold out whole wells and one season. Compare the screening result against field readings and a baseline using rainfall and the nearest well alone. Report depth error in centimetres, missed dry cells, unnecessary visits and the area left unclassified. [2]"
+    },
+    {
+      "title": "Test the maintenance decision",
+      "text": "Give the crew a short list of blocks to inspect and include a small sample of unflagged cells. Record bypass flow, visible damage, intact controls and cases where the crew cannot determine the cause. Expand only if the method finds additional actionable defects within the same crew-day budget."
+    }
+  ],
+  "conclusion": [
+    "Give the restoration manager three things for each proposed visit: the change observed across the cell, what the nearest wells show, and the field observation that would settle the question. A block adjustment should follow inspection and the site’s hydrological plan."
+  ],
+  "sources": [
+    {
+      "publisher": "Bord na Móna",
+      "title": "Peatland rehabilitation methodology and groundwater monitoring",
+      "date": "2022",
+      "url": "https://www.bnmpcas.ie/wp-content/uploads/sites/18/2022/11/Methodology%20Report%20v19%20For%20issue.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "Isoaho et al., University of Oulu",
+      "title": "Multi-sensor satellite imagery reveals spatiotemporal changes in peatland water table after restoration",
+      "date": "2024",
+      "url": "https://jukuri.luke.fi/items/ace2a7ac-ba5f-4de3-8532-d67a5dcbdeb8",
+      "id": 2
+    },
+    {
+      "publisher": "Peatland ACTION",
+      "title": "Keeping peat wet: monitoring water tables on restoration sites",
+      "date": "2025",
+      "url": "https://peatlandaction.wordpress.com/2025/03/21/monitoring-water-tables-on-peatland-action-sites/",
+      "id": 3
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Open access to Copernicus Sentinel data",
+      "date": "Reviewed 23 December 2026",
+      "url": "https://dataspace.copernicus.eu/",
+      "id": 4
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Sentinel-1 radar modes",
+      "date": "Reviewed 23 December 2026",
+      "url": "https://www.esa.int/media/sentinel-1-radar-modes",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Sentinel-2 bands and composites",
+      "date": "Reviewed 23 December 2026",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/UserGuides/Sentinel2BandsComposites.html",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "NISAR quick facts: hardware, responsibilities and budget",
+      "date": "2025",
+      "url": "https://www.jpl.nasa.gov/press-kits/nisar/quick-facts/",
+      "id": 7
+    },
+    {
+      "publisher": "German Aerospace Center",
+      "title": "First processed images from DESIS",
+      "date": "2018",
+      "url": "https://www.dlr.de/en/latest/news/2018/4/20181002_first-processed-images-desis",
+      "id": 8
+    },
+    {
+      "publisher": "Bord na Móna",
+      "title": "Annual monitoring report: groundwater and gas flux measurements",
+      "date": "2023 monitoring year",
+      "url": "https://www.bnmpcas.ie/wp-content/uploads/sites/18/2024/08/Annual-Monitoring-Report_2023_Final_Redacted.pdf",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Peat restoration works at Bleaklow",
+      "alt": "An eroded peat gully on the eastern flank of Bleaklow in Derbyshire.",
+      "caption": "Gully-blocking works at Bleaklow, England, photographed in July 2015. A field inspection can show whether a block holds water and whether flow bypasses its edges.",
+      "source": "https://commons.wikimedia.org/wiki/File:Eroded_peat_moorland,_Bleaklow,_Derbyshire.JPG",
+      "credit": "Nick Moyes. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0, including these adaptations",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/bleaklow-peat-gully-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "src": "/images/atlas/bleaklow-peat-gully-960.webp",
+          "width": 960,
+          "height": 1280
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Sentinel-1D satellite being lowered onto Ariane 6 launch adaptor",
+      "alt": "A gold-wrapped Sentinel-1D hangs from a yellow lifting frame above its launch adapter. Technicians below give a sense of the spacecraft’s size.",
+      "caption": "Sentinel-1D is lowered toward its launch adapter in Kourou before its November 2025 launch. The radar antenna and solar arrays travel folded against the spacecraft and open in orbit.",
+      "credit": "ESA–M. Pédoussaut (archive credit). Image-file credit: ESA–CNES–Arianespace–ArianeGroup / Optique vidéo du CSG, S. Martin. Cropped and resized.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-480.webp",
+          "width": 480,
+          "height": 600
+        },
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-800.webp",
+          "width": 800,
+          "height": 1000
+        },
+        {
+          "src": "/images/atlas/sentinel-1d-hardware-1280.webp",
+          "width": 1280,
+          "height": 1600
+        }
+      ]
+    }
+  }
+}
