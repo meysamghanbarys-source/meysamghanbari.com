@@ -1,0 +1,301 @@
+{
+  "id": "atlas-037",
+  "title": "Monitoring erosion near coastal infrastructure",
+  "slug": "monitoring-erosion-near-coastal-infrastructure",
+  "type": "Coastline monitoring",
+  "industry": "maritime-coastal",
+  "family": "Coastal engineering",
+  "tags": [
+    "shoreline change",
+    "erosion"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-24",
+  "reviewed": "2026-12-24",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging"
+  ],
+  "dek": "When a beach appears narrower beside a road, the first question is how much of the change came from the tide. A coastal engineer can compare waterlines at a common water level and use the result to choose where to survey the beach, dune or cliff.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A coastal council, road operator or engineering firm allocating a limited beach-profile survey budget."
+    },
+    {
+      "label": "Decision",
+      "value": "Which stretch of coast needs a new profile or cliff-edge survey before the next maintenance review?"
+    },
+    {
+      "label": "Inputs",
+      "value": "A dated asset map, optical imagery, tide heights, local beach slopes and independent survey profiles. [1] [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "Start with free Landsat scenes and existing survey records. Ask for the cost of one validated kilometre of coast, including the handling of unusable observations. [3]"
+    }
+  ],
+  "problem": [
+    "A road manager can inspect only a few kilometres before the winter works programme. On one reach, the last image shows waves close to the road. On another, the waterline is farther away but has moved landward through several comparable summers. The time series can prioritize the second reach even when the first image looks more dramatic. The engineer still needs a survey of the feature that protects the asset.",
+    "In Happisburgh, North Norfolk District Council funded changes to Beach Road access as erosion progressed, then announced work on a replacement car park inland. The relevant failure mechanism there is retreat of the cliff. A beach waterline series can describe the foreshore below it. The surveyor must measure the cliff crest and its distance from the access road separately. The council’s account documents the decision, without establishing that satellites informed it. [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Choose the line the decision needs",
+      "text": "Map the road, outfall or access point in a common horizontal reference system. Draw fixed transects across shore from stable land. Specify whether the field benchmark is a surveyed elevation contour, dune toe or cliff crest. Only compare the image-derived waterline with a field contour at a corresponding water level. [1] [2]"
+    },
+    {
+      "title": "Extract the land–water boundary",
+      "text": "Landsat’s Operational Land Imager measures reflected sunlight. Open water generally absorbs shortwave infrared more strongly than exposed sand. Combine green and shortwave-infrared bands to locate the transition, mask clouds and shadows, and review each crossing against the original scene. Reject foam bands, detached bars and implausible jumps between adjacent transects. Store the scene ID and acquisition time. [2] [5]"
+    },
+    {
+      "title": "Remove the horizontal shift caused by tide",
+      "text": "Use a tide gauge or a validated local tide model at acquisition time. For an approximately planar beach rising 1 m per 20 m horizontally, a 0.5 m higher water level moves the waterline about 10 m landward even if the sand stays put. To refer that high-water observation back to the lower datum, shift it seaward. Estimate slope per reach and season. Track the remaining uncertainty from waves, slope and tide. [2]"
+    },
+    {
+      "title": "Rank reaches and book a survey",
+      "text": "Plot the corrected distances along each transect. Compare the same seasons across multiple years, flag storm and nourishment dates, and test whether the trend survives removal of uncertain scenes. Rank reaches using the surveyed asset position, remaining beach width and uncertainty. If the uncertainty overlaps the operator’s inspection threshold, send a crew to resolve it. [1] [6]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Spacecraft and payload",
+      "text": "Landsat 9 carries OLI-2. Its visible and shortwave-infrared multispectral bands have 30 m ground sampling, with a 185 km swath from about 705 km altitude. Landsat 8 and 9 together offer a nominal eight-day repeat opportunity. Clouds, breaking waves and an unsuitable tide can reduce the number of usable observations. [5]"
+    },
+    {
+      "title": "What a custom imager would need",
+      "text": "Define the narrowest beach width that would change a survey booking. Specify the spectral bands, optical resolution, signal quality over dark water, and alignment across bands. Stable pointing, orbit knowledge, calibration, storage and downlink are necessary to compare the same transect across dates. Test geolocation on fixed land features before interpreting a shoreline shift. [2] [5]"
+    },
+    {
+      "title": "Ground processing and handoff",
+      "text": "Keep calibrated reflectance, image geometry and time with each waterline. Record the tide source, vertical datum, local slope, rejection reason and profile date. Deliver one map for field use and a table of transect positions with uncertainty. Include the most recent field profile so the survey team knows which result to verify. [1] [2]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational coastal archive",
+      "geometry": "Repeated low-orbit Landsat passes cover long sections of coast in one scene. [5]",
+      "performance": "The archive supports multi-year comparisons, but each acquisition is a snapshot at one tide and sea state.",
+      "decision": "Check how many cloud-free observations span each season before buying finer imagery."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Requires a different optical design",
+      "geometry": "For the same angular sampling, the ground footprint grows with slant range.",
+      "performance": "Resolving narrow beaches from a higher orbit requires finer angular sampling, sufficient aperture and accurate pointing.",
+      "decision": "Ask for independently surveyed shoreline comparisons from the proposed geometry before pricing a payload."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Limited fit for narrow-beach mapping",
+      "geometry": "A geostationary sensor keeps a regional view and sees high-latitude coasts obliquely.",
+      "performance": "Frequent views can describe storm clouds. The longer range and viewing angle make the small sand–water boundary harder to resolve.",
+      "decision": "Use weather context alongside the optical archive. Require demonstrated positional accuracy for a survey decision."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use archive data or buy a survey service",
+      "headline": "US$0 for Landsat archive scenes",
+      "unit": "December 2026 USD · no paid scene minimum",
+      "detail": "NASA provides Landsat data free of charge. For one 5 km pilot, assume 24 GIS analyst hours at US$85 and two survey crew-days at US$900: US$3,840 total, or US$768 per kilometre. This illustrative labor budget assumes existing survey equipment and tide data. It excludes travel, permits, commercial imagery, compute fees and taxes. Ask a vendor for minimum area, cloud replacement and field-validation terms. [3]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Host and integration price unavailable",
+      "unit": "December 2026 review · one instrument",
+      "detail": "DLR’s DESIS returned optical images from the International Space Station in 2018, demonstrating a hosted imager with 30 m ground resolution. A coastal payload would need bands and orbit coverage appropriate to the chosen waterline method. The mission report gives no comparable commercial price or minimum booking. Seek itemized costs for the sensor, launch allocation, integration, pointing, downlink and calibrated products. [7]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$839 million historical Landsat 9 life-cycle plan",
+      "unit": "NASA plan reported in 2021 · one land observatory",
+      "detail": "The NASA Inspector General reported US$839 million planned for the mission life cycle. NASA’s 2017 estimate of US$153.8 million covered launch service and related costs. The scopes overlap. Neither amount prices a small coastal satellite today. Scope the instrument, spacecraft, launch, ground processing, operations and replenishment before comparing a dedicated design with an archive service. [8] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United Kingdom",
+      "iso": "GB",
+      "latitude": 52.82,
+      "longitude": 1.54,
+      "reason": "At Happisburgh, a council-managed coastal transition project addressed access to a parish-operated car park. For a site like this, request separate beach-profile and cliff-top products before using a map to prioritize inspections. [4]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -33.71,
+      "longitude": 151.3,
+      "reason": "Geoscience Australia publishes annual median shorelines at mean sea level extending back to 1988. Its documentation uses Narrabeen Beach near Sydney to compare product versions. A council can screen a long coastline with this national record, then commission local surveys on shortlisted reaches. [1]"
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 41.68,
+      "longitude": -69.95,
+      "reason": "NASA’s Landsat record near Chatham, Massachusetts, shows breaches and changes in barrier connectivity. This is a case where a single trend can be misleading: when an inlet opens, inspect the geometry before fitting a rate to an old transect. [10]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Geoscience Australia",
+      "status": "Published national monitoring product",
+      "text": "DEA Coastlines reports shoreline accuracy of roughly 7–10 m against about 57,000 validation points. That national result provides a benchmark. Accuracy declines on complex intertidal flats and around shifting channels. Check ground control on the actual reach. [1]"
+    },
+    {
+      "name": "CoastSat and the coastal research community",
+      "status": "Open processing workflow and field benchmark",
+      "text": "CoastSat combines image extraction, transects and tide correction. Vos and colleagues compared five methods at four sandy beaches. Error exceeded 20 m at the high-energy, macrotidal Truc Vert site in France. Set a site-specific acceptance threshold before paying for subpixel shoreline coordinates. [2] [6]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A waterline is only one coastal feature",
+      "text": "An intertidal waterline can move without corresponding movement of a dune toe, cliff crest or buried pipe. Report which feature was observed, and commission the appropriate topographic or engineering survey where the distinction affects the asset. [1] [4]"
+    },
+    {
+      "title": "Wave runup survives a tide correction",
+      "text": "A tide model removes only one component of water-level variation. Breaking waves, setup and swash can shift the visible boundary. Keep rough-sea acquisitions separate and report the sensitivity of the trend to their inclusion. [2] [6]"
+    },
+    {
+      "title": "A breach can invalidate a transect",
+      "text": "A fixed cross-shore line may begin intersecting a different sand body or both sides of an inlet. Show the dated images and flag those periods for manual interpretation. Fit a new segment only when the mapped feature can be followed consistently. [10]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Select a reach with independent profiles",
+      "text": "Use one 5 km stretch with dated asset geometry and several years of beach profiles. Set aside survey dates for validation. Agree with the asset owner on the feature, acceptable uncertainty and inspection threshold before extracting the waterline."
+    },
+    {
+      "title": "Test the correction and its limits",
+      "text": "Compare uncorrected and tide-corrected distances with the held-out observations at a common elevation. Report signed bias, absolute error and retained dates by transect. Repeat for calm and rough conditions and vary the assumed slope over its surveyed range. [2] [6]"
+    },
+    {
+      "title": "Measure value in crew-days",
+      "text": "Give the field team the ranked list plus a sample of unflagged reaches. Log confirmed narrowing, false alarms, missed changes and inconclusive sites. Expand coverage only if the ranking improves on the existing survey rotation at the same field budget."
+    }
+  ],
+  "conclusion": [
+    "A useful purchase ends with a field decision. Ask for a dated shoreline, a common water level, an uncertainty in metres and a named reach to inspect. Where an asset depends on a dune or cliff, keep its surveyed position beside the waterline history."
+  ],
+  "sources": [
+    {
+      "publisher": "Geoscience Australia",
+      "title": "DEA Coastlines accuracy, methods and limitations",
+      "date": "Reviewed 24 December 2026",
+      "url": "https://www.ga.gov.au/scientific-topics/dea/dea-data-and-products/dea-coastlines/faqs",
+      "id": 1
+    },
+    {
+      "publisher": "Kilian Vos and CoastSat contributors",
+      "title": "CoastSat shoreline extraction, transects and tidal correction",
+      "date": "Reviewed 24 December 2026",
+      "url": "https://github.com/kvos/CoastSat",
+      "id": 2
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat data access and products",
+      "date": "Reviewed 24 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat/data-overview/",
+      "id": 3
+    },
+    {
+      "publisher": "North Norfolk District Council",
+      "title": "Work to start on Happisburgh car park relocation",
+      "date": "2026",
+      "url": "https://www.north-norfolk.gov.uk/news/2026/january/work-to-start-on-happisburgh-car-park-relocation/",
+      "id": 4
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 mission, instruments and orbit",
+      "date": "Reviewed 24 December 2026",
+      "url": "https://science.nasa.gov/mission/landsat-9/",
+      "id": 5
+    },
+    {
+      "publisher": "Vos et al.",
+      "title": "Benchmarking satellite-derived shoreline mapping algorithms",
+      "date": "2023",
+      "url": "https://kvos.github.io/publication/natearthenv_2023/",
+      "id": 6
+    },
+    {
+      "publisher": "German Aerospace Center",
+      "title": "First processed images from DESIS",
+      "date": "2018",
+      "url": "https://www.dlr.de/en/latest/news/2018/4/20181002_first-processed-images-desis",
+      "id": 7
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "Major programs and projects: Landsat 9 planned life-cycle cost",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for Landsat 9",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 9
+    },
+    {
+      "publisher": "NASA Earth Observatory",
+      "title": "Changes on the Cape Cod coastline",
+      "date": "2014",
+      "url": "https://science.nasa.gov/earth/earth-observatory/changes-on-the-cape-cod-coastline-83749/",
+      "id": 10
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "End of the road, Happisburgh",
+      "alt": "Coastal view from the end of the road at Happisburgh, Norfolk.",
+      "caption": "Happisburgh, July 2024. The council’s access project illustrates why surveyors distinguish the cliff edge above the beach from the waterline below it.",
+      "source": "https://commons.wikimedia.org/wiki/File:End_of_the_road,_Happisburgh_-_geograph.org.uk_-_7816654.jpg",
+      "credit": "Jim Barton / End of the road, Happisburgh / Geograph. Resized and converted to WebP.",
+      "rights": "CC BY-SA 2.0, including these adaptations",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "files": [
+        {
+          "src": "/images/atlas/happisburgh-road-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/happisburgh-road-960.webp",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Cape Cod barrier shoreline from Landsat 8",
+      "alt": "Landsat view of narrow sandy barriers and tidal inlets off Chatham, Massachusetts.",
+      "caption": "Landsat 8 observed the Nauset–Monomoy barrier system on July 30, 2013. NASA’s paired 1984 observation, available at the source, shows how the inlets and barrier connections changed.",
+      "source": "https://science.nasa.gov/earth/earth-observatory/changes-on-the-cape-cod-coastline-83749/",
+      "credit": "NASA Earth Observatory images by Jesse Allen and Robert Simmon, using USGS Landsat data. Resized and converted to WebP.",
+      "rights": "NASA informational reuse guidelines",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "files": [
+        {
+          "src": "/images/atlas/chatham-landsat-2013-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "src": "/images/atlas/chatham-landsat-2013-960.webp",
+          "width": 960,
+          "height": 959
+        }
+      ]
+    }
+  }
+}
