@@ -1,0 +1,327 @@
+{
+  "id": "atlas-038",
+  "slug": "assessing-forage-availability-across-grazing-leases",
+  "title": "Assessing forage availability across grazing leases",
+  "industry": "agriculture-water",
+  "family": "Livestock and rangelands",
+  "tags": [
+    "pasture",
+    "grazing"
+  ],
+  "type": "Resource assessment",
+  "scope": "civilian",
+  "published": "2026-12-25",
+  "reviewed": "2026-12-25",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging",
+    "Vegetation time series",
+    "Field sampling"
+  ],
+  "dek": "Which pasture can carry the herd until the next move? Use satellite growth estimates to choose where to sample, then turn measured dry matter into grazing days.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Grazing cooperative, ranch manager or public-land range specialist"
+    },
+    {
+      "label": "Decision",
+      "value": "Move cattle, shorten a rotation or rest a pasture."
+    },
+    {
+      "label": "First purchase",
+      "value": "A field-checked feed budget per pasture, with observation dates and uncertainty."
+    },
+    {
+      "label": "Units to request",
+      "value": "Kilograms of edible dry matter per accessible hectare and days for the actual herd."
+    }
+  ],
+  "problem": [
+    "Two pastures can grow the same amount of grass in spring and have very different amounts left in July. The first may have carried cattle for three weeks while the second rested. The Rangeland Analysis Platform (RAP) estimates new herbaceous growth. A manager also needs to know what livestock removed, what is edible and how much cover to leave. [1] [2] [3]",
+    "For a cooperative planning its next rotation, a wrong estimate can mean moving a herd twice or ordering feed at short notice. On US Bureau of Land Management (BLM) allotments, permits or leases specify conditions such as season and forage use. A pasture budget can inform a discussion with a range specialist about an earlier move. The authorization still governs use. [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Map the area cattle can use",
+      "text": "Outline each pasture, subtract fenced exclusions, water bodies and inaccessible ground, then group comparable soils and vegetation. Keep previous grazing dates and field observations with each polygon. The lease acreage alone can overstate the area supplying feed. [3]"
+    },
+    {
+      "title": "Observe growth",
+      "text": "Green leaves absorb much of the incident red light and scatter near-infrared light. The contrast in these reflected bands helps track changes in a canopy. Use cloud- and shadow-screened surface reflectance to identify changes over time. RAP combines vegetation information with weather and a model of plant growth to estimate production at 30 m. Use its herbaceous layer to rank sampling visits. [1] [2] [5]"
+    },
+    {
+      "title": "Measure what remains",
+      "text": "Clip edible species in known-area plots across the mapped land types. Dry the samples, weigh them and scale to kilograms per hectare. Keep the clip date, plot area, land type and recent use. Include both sparse and productive patches. Pair each sample with the closest valid observation and report the time gap. [3]"
+    },
+    {
+      "title": "Convert feed to days",
+      "text": "Subtract the agreed residual from the measured standing edible dry matter. Allow for trampling and other losses on the remaining surplus, then multiply by accessible hectares. Divide by daily dry-matter demand for the herd. If a local utilization factor already includes residual and losses, apply that factor once. [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "The sensor",
+      "text": "Landsat 9 carries the Operational Land Imager 2 (OLI-2). Its reflective bands sample red and near-infrared light at 30 m across a 185 km swath. A 30 m pixel covers 900 m² and can include both shrubs and grass. The optical measurement alone cannot tell how much material an animal will eat. [3] [5]"
+    },
+    {
+      "title": "Spacecraft and ground segment",
+      "text": "Repeat observations require stable pointing, precise image registration, calibrated detectors, onboard storage and a downlink. USGS operates Landsat 9 and handles downlink, processing and delivery. A forage service must also mask invalid observations, retain processing versions and link field samples to the correct pasture. [5] [6]"
+    },
+    {
+      "title": "Hosting an instrument",
+      "text": "Specify spectral bands, ground sampling distance and usable clear-sky coverage over the actual leases. Ask the host to document viewing obstructions, pointing, power, thermal stability, calibration opportunities, data volume and delivery latency. The DESIS spectrometer on the ISS demonstrates a hosted sensor and operator-managed ground segment. [7]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated",
+      "geometry": "Landsat 9 flies at about 705 km in a near-polar, Sun-synchronous orbit. [5]",
+      "performance": "Each Landsat repeats its track every 16 days. Landsat 8 and 9 together offer a nominal eight-day opportunity. Cloud or shadow can extend the gap. [5]",
+      "decision": "Compare the history of usable passes with the dates when crews must move cattle."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Engineering trade-off",
+      "geometry": "At an illustrative 10,000 km altitude, a 30 m sample at nadir spans about 3 microradians, versus 43 at 705 km. These angles follow from sample width divided by range. [5]",
+      "performance": "Preserving the same ground detail needs finer angular sampling and suitable optics, pointing and signal quality. A larger footprint alone cannot separate pasture types.",
+      "decision": "Require demonstrated pasture-scale imagery and a delivery history before considering this orbit."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional context",
+      "geometry": "A geostationary imager repeatedly sees the same region. NOAA’s ABI red band has a best resolution of about 500 m. [8]",
+      "performance": "Even at best resolution one red-band pixel covers about 25 ha. Field edges, bare soil and trees can share that pixel.",
+      "decision": "Use regional weather context to interpret gaps or rain events. Use finer imagery and clips for the lease budget."
+    }
+  ],
+  "providers": [
+    {
+      "name": "NASA and USGS Landsat",
+      "status": "Operational observations",
+      "text": "Landsat 9 launched in 2021 and USGS took over operations in 2022. Its archive supplies comparable imagery for a retrospective pilot. [5] [6]"
+    },
+    {
+      "name": "Rangeland Analysis Platform",
+      "status": "Published US range product",
+      "text": "RAP publishes annual and 16-day production estimates. Current-year 16-day estimates are provisional and recalculated after year-end. Save the version used for a decision. [1] [2]"
+    },
+    {
+      "name": "DLR and Teledyne Brown Engineering",
+      "status": "Flown hosted instrument",
+      "text": "DESIS flew to the ISS in 2018 and acquired hyperspectral data on the MUSES platform. This demonstrates hosting and data delivery. A forage product still requires a local field calibration. [7]"
+    },
+    {
+      "name": "Queensland Government FORAGE",
+      "status": "Available property reports",
+      "text": "Producers can request land-type, rainfall and pasture growth information through Long Paddock. Use the regional service to interpret local conditions and plan sampling. [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 46.4,
+      "longitude": -105.8,
+      "reason": "Eastern Montana is a plausible pilot for BLM range staff and permittees. The BLM Montana/Dakotas office manages lands used for livestock forage, and permit conditions constrain stocking decisions. Ask the operator which pasture decision needs an answer first. [4] [10]"
+    },
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -20.1,
+      "longitude": 146.3,
+      "reason": "Near Charters Towers, the Wambiana trial compared stocking strategies under variable rainfall. Wambiana Station managers and Queensland grazing advisers illustrate the decision audience. Pair local Long Paddock reports with field clips and locally agreed residuals. US RAP estimates do not supply Queensland coverage. [1] [9] [11]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing data",
+      "headline": "US$0 for standard Landsat data",
+      "unit": "No minimum imagery order. Pilot priced per group of leases.",
+      "detail": "NASA distributes standard Landsat products at no charge. Illustrative December 2026 budget for three nearby leases: 24 analyst hours at US$80 plus two field crew-days at US$600 totals US$3,120. These assumed labor rates exclude travel, drying equipment, compute, taxes and producer time. A repeat visit outside those two days costs extra. A managed-service price and minimum order require a quote. [3] [5]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Integration and service require a quote",
+      "unit": "One payload on a compatible host. Minimum term unavailable.",
+      "detail": "As of December 2026 the DESIS mission description supplies architecture and ground responsibilities, with no public tariff for a comparable payload. Request separate USD prices for the instrument, qualification, integration, launch share, operations, downlink and data rights. Confirm the minimum term and whether missed collections are credited. [7]"
+    },
+    {
+      "model": "Own a spacecraft",
+      "headline": "US$839 million historical mission benchmark",
+      "unit": "One Landsat 9 mission, 2021 planned life-cycle estimate.",
+      "detail": "NASA’s inspector general reported this planned whole-mission figure in 2021. The separate 2017 launch announcement put launch and related costs at about US$153.8 million. Adding those figures would double-count overlapping scope. A pasture-only small spacecraft would need its own specification, operations budget and supplier quotation. No comparable turnkey price or minimum order was identified. [12] [13]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose three leases and one decision",
+      "text": "Over one rotation, have the manager identify the move date, accessible area, herd size, daily feed demand and residual for each land type. Set a tolerable error in grazing days and a deadline before seeing the results. [3]"
+    },
+    {
+      "title": "Blind-test the map",
+      "text": "Use a mix of rested and recently grazed paddocks. Have the field crew clip independent check plots across land types and record the sampling dates. Compare a map-assisted estimate with the manager’s usual estimate against those checks. Report bias, error in grazing days, field time and leases with imagery too old to use. [1] [3]"
+    },
+    {
+      "title": "Work one feed budget",
+      "text": "Illustrative values: 100 accessible ha with 800 kg/ha of edible dry matter, a local residual of 500 kg/ha and two-thirds of the surplus available after losses give 20,000 kg. At an assumed 10 kg per head per day for 100 cattle, that buys 20 days. If clips instead show 700 kg/ha, the same herd has about 13 days. Set all inputs locally. [3]"
+    },
+    {
+      "title": "Set the purchase decision",
+      "text": "Continue only if held-out pasture checks meet the agreed tolerance and the report arrives before the move. Ask for an explicit “field check needed” result when the uncertainty spans the move date. Price the next rotation against the crew hours saved."
+    }
+  ],
+  "limits": [
+    {
+      "title": "Dry grass can still be feed",
+      "text": "A green-up after rain can dominate the optical signal while old dry forage contributes to what animals can eat. Species selection, water access and recent grazing can reverse an apparent ranking. Check forage quality separately when it affects the ration. [2] [3]"
+    },
+    {
+      "title": "A composite can hide a recent change",
+      "text": "A 16-day production interval can span a herd move or fire. Record the date of the event and the latest clear observation. Trigger a new field visit if either predates a material change. Keep provisional estimates distinguishable from revised ones. [1]"
+    }
+  ],
+  "conclusion": [
+    "Start with a dated list of the pastures most worth visiting. A useful supplier can show how one clipped plot changes the grazing-day estimate, how much grass the plan leaves behind and when the estimate expires. That is enough to test the service before investing in new flight hardware."
+  ],
+  "sources": [
+    {
+      "publisher": "Rangeland Analysis Platform",
+      "title": "Vegetation production products and provisional estimates",
+      "date": "Accessed December 2026",
+      "url": "https://rangelands.app/products/",
+      "id": 1
+    },
+    {
+      "publisher": "Rangeland Analysis Platform",
+      "title": "Rangeland production dataset and interpretation",
+      "date": "Accessed December 2026",
+      "url": "https://dev.rangelands.app/support/49-rangeland-production",
+      "id": 2
+    },
+    {
+      "publisher": "Washington State University Extension",
+      "title": "Determining forage production and stocking rates",
+      "date": "Accessed December 2026",
+      "url": "https://extension.wsu.edu/kittitas/determining-forage-production-and-stocking-rates/",
+      "id": 3
+    },
+    {
+      "publisher": "Bureau of Land Management",
+      "title": "Livestock grazing on public lands",
+      "date": "Accessed December 2026",
+      "url": "https://www.blm.gov/programs/natural-resources/rangelands-and-grazing/livestock-grazing",
+      "id": 4
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 mission and instrument specifications",
+      "date": "Accessed December 2026",
+      "url": "https://science.nasa.gov/mission/landsat-9/",
+      "id": 5
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat 9 mission details and ground operations",
+      "date": "Accessed December 2026",
+      "url": "https://science.nasa.gov/mission/landsat-9/mission-details/",
+      "id": 6
+    },
+    {
+      "publisher": "German Aerospace Center (DLR)",
+      "title": "DESIS mission and ground segment",
+      "date": "Accessed December 2026",
+      "url": "https://www.dlr.de/en/eoc/research-transfer/projects-missions/desis/mission",
+      "id": 7
+    },
+    {
+      "publisher": "NOAA National Centers for Environmental Information",
+      "title": "GOES-R terrestrial weather and ABI channel specifications",
+      "date": "Accessed December 2026",
+      "url": "https://www.ncei.noaa.gov/products/goes-terrestrial-weather-abi-glm",
+      "id": 8
+    },
+    {
+      "publisher": "Queensland Government",
+      "title": "About FORAGE property reports",
+      "date": "Accessed December 2026",
+      "url": "https://longpaddock.qld.gov.au/forage/",
+      "id": 9
+    },
+    {
+      "publisher": "Bureau of Land Management",
+      "title": "Montana/Dakotas State Office",
+      "date": "Accessed December 2026",
+      "url": "https://www.blm.gov/office/montanadakotas-state-office",
+      "id": 10
+    },
+    {
+      "publisher": "Queensland Government",
+      "title": "The Wambiana grazing trial",
+      "date": "2011",
+      "url": "https://era.dpi.qld.gov.au/id/eprint/8285/",
+      "id": 11
+    },
+    {
+      "publisher": "NASA Office of Inspector General",
+      "title": "COVID-19 impacts on NASA’s major programs and projects, Landsat 9 entry",
+      "date": "2021",
+      "url": "https://oig.nasa.gov/wp-content/uploads/2024/02/IG-21-016.pdf",
+      "id": 12
+    },
+    {
+      "publisher": "NASA",
+      "title": "NASA awards launch services contract for Landsat 9 mission",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 13
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Cattle on Newman Ranch",
+      "alt": "Cattle graze on open grassland in Teton County, Montana.",
+      "caption": "Newman Ranch, Montana, July 1983. A field crew samples the grasses animals can reach and eat when it estimates feed on a lease.",
+      "credit": "USDA Natural Resources Conservation Service, Montana. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Rangeland28_(38324757714).jpg#Licensing",
+      "source": "https://commons.wikimedia.org/wiki/File:Rangeland28_(38324757714).jpg",
+      "files": [
+        {
+          "src": "/images/atlas/newman-ranch-grazing-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/newman-ranch-grazing-960.webp",
+          "width": 960,
+          "height": 640
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A grazing landscape from Landsat 8",
+      "alt": "Parallel dune ridges alternate with low areas in a satellite view of the Nebraska Sandhills.",
+      "caption": "Landsat 8 recorded this part of the Nebraska Sandhills on August 19, 2025. Sample the different land types separately before estimating a pasture average.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin, using USGS Landsat data. Resized and converted to WebP.",
+      "rights": "NASA Earth Observatory image, used under NASA media guidelines",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": "https://science.nasa.gov/earth/earth-observatory/nebraskas-wide-rolling-domain/",
+      "files": [
+        {
+          "src": "/images/atlas/nebraska-sandhills-forage-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/nebraska-sandhills-forage-960.webp",
+          "width": 960,
+          "height": 640
+        }
+      ]
+    }
+  }
+}
