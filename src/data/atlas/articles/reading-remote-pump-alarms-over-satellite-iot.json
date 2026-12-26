@@ -1,0 +1,295 @@
+{
+  "id": "atlas-039",
+  "title": "Reading remote pump alarms over satellite IoT",
+  "slug": "reading-remote-pump-alarms-over-satellite-iot",
+  "family": "Remote telemetry",
+  "industry": "telecommunications",
+  "type": "Telemetry",
+  "tags": [
+    "low-power sensors",
+    "industrial telemetry"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-26",
+  "reviewed": "2026-12-26",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Satellite IoT",
+    "Short-burst messaging",
+    "Pump instrumentation"
+  ],
+  "dek": "A pump can draw power while a tank runs empty. Combine local measurements with short satellite messages so an operator can decide which water point needs a visit.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Rural water utility or station water manager"
+    },
+    {
+      "label": "Decision",
+      "value": "Dispatch a technician, check the sensor or continue the planned route."
+    },
+    {
+      "label": "First purchase",
+      "value": "One instrumented water point and a month of message delivery."
+    },
+    {
+      "label": "Acceptance measure",
+      "value": "Time from a confirmed pump fault to a usable alert at the duty desk."
+    }
+  ],
+  "problem": [
+    "At Kalala Station in Australia’s Northern Territory, the bore runner oversees 67 bores. Myriota and Grundfos document an installed Solar Connect monitor that reports pump condition and estimated flow. The practical question before a long drive is whether the tank is losing water, the pump has stopped, or the monitor has simply gone quiet. [1]",
+    "In Kenya’s Turkana County, Lodwar Water and Sanitation Company participated in a satellite-linked borehole monitoring project. A utility dispatcher needs a site, an observation time and enough evidence to choose a crew. A green icon from yesterday is poor evidence for keeping today’s visit off the route. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure water and machine state",
+      "text": "Read the controller’s run contact and compare it with a flow meter or tank-level sensor. A pulse-output meter counts increments of volume. Counts over a timed window give average flow. A submerged pressure probe measures the head of water above it. For a vented probe, divide gauge pressure by water density and gravity to estimate depth. Calibrate against a manual reading at the site. A controller’s estimated flow should be labelled separately from a meter reading. [1]"
+    },
+    {
+      "title": "Qualify the alarm locally",
+      "text": "For a commissioning example, time how long normal startup takes to establish flow. Raise a running-without-flow event only after that interval and an agreed margin. Use a separate low-tank alarm and a scheduled health message. Silence then appears as stale telemetry, with its own response. [1] [2]"
+    },
+    {
+      "title": "Send a small record",
+      "text": "Store site ID, event code, measurement time, sequence number, validity flags, level and battery voltage in a compact record. Buffer it during a link outage. A two-way modem can send queued records when a satellite is visible. Deduplicate repeated sequences at the server. [3] [4]"
+    },
+    {
+      "title": "Close the work order",
+      "text": "The gateway delivers the message to the service endpoint. Record receipt time alongside measurement time. Present the latest level, pump state and age to the duty operator. Link the dispatcher’s decision and the technician’s finding to the event. A delivery receipt and a repaired pump are separate milestones. [2] [5]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "At the well",
+      "text": "A RockBLOCK 9603 provides an example two-way satellite terminal. Add a logger with compatible sensor inputs, a weatherproof enclosure, a correctly sited antenna and independent backup power where the pump supply can fail. Size the battery against measured transmit peaks and the energy consumed during a poor-sky retry sequence. [3]"
+    },
+    {
+      "title": "In orbit",
+      "text": "Iridium’s operational L-band payloads serve user terminals from about 780 km in interconnected orbital planes. A narrowband receiver collects a weak radio signal from the pump antenna. Link margin depends on radiated power, path loss, receiving antenna gain and receiver noise. A metal roof or steep bank can obstruct the path even in a covered region. [4]"
+    },
+    {
+      "title": "For a new payload",
+      "text": "Specify receiver sensitivity, antenna coverage, frequency stability and Doppler tolerance for moving terminals relative to the satellite. A host must supply pointing, peak electrical power, thermal control, storage and a gateway downlink. The ground team needs spectrum rights, compatible terminals, gateways, message routing and on-call operations. Lacuna demonstrated an IoT gateway aboard JoeySat. A service contract must establish coverage and latency separately. [4] [6]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational and demonstrated",
+      "geometry": "At roughly 780 km, successive Iridium spacecraft move across the terminal’s sky. [4]",
+      "performance": "A large interconnected fleet can forward bursts promptly with a clear path. A single store-and-forward spacecraft may wait for both a site pass and a gateway pass. [4] [6]",
+      "decision": "Record the longest observed outage and the 95th-percentile end-to-end delay at each installed antenna."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Possible with a compatible service",
+      "geometry": "At a hypothetical 8,000 km directly overhead, free-space loss is about 20 dB greater than at 780 km at the same frequency: 20 log10(8000/780). [4]",
+      "performance": "Longer views can help, but that geometric comparison holds antenna gains and transmit power fixed. The network still needs capacity, spectrum and a supported field terminal.",
+      "decision": "Require a named service, terminal battery measurements and usable site coverage before including MEO in a tender."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Commercial messaging",
+      "geometry": "A geostationary satellite stays in nearly the same direction. Inmarsat’s IsatData Pro is an L-band, two-way messaging option. [5]",
+      "performance": "A stationary antenna can maintain one clear path. A ridge in that direction can cause persistent obstruction. Sky visibility and gateway delivery matter more to dispatch than propagation delay alone.",
+      "decision": "Survey the bearing and elevation at the well and test actual message delivery before installation."
+    }
+  ],
+  "providers": [
+    {
+      "name": "Grundfos and Myriota",
+      "status": "Documented field installation",
+      "text": "Kalala Station used a Solar Connect monitor for bore oversight. Its reported readings and field experience establish a civilian deployment. The case gives no contractual alarm deadline. [1]"
+    },
+    {
+      "name": "Iridium and Ground Control",
+      "status": "Commercial network and terminal",
+      "text": "RockBLOCK provides an integration path to Iridium Short Burst Data. Use the reseller’s current airtime rules and the specific terminal configuration for a pilot. [3] [4] [7] [8]"
+    },
+    {
+      "name": "Lacuna Space and OneWeb",
+      "status": "Commissioned hosted demonstration",
+      "text": "JoeySat launched in May 2023 with Lacuna’s gateway aboard. Lacuna reported successful commissioning and trials in March 2024. That milestone validates reception in orbit, while a pump operator still needs a delivery service and support agreement. [6]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy messaging",
+      "headline": "US$27 for one line and the smallest credit bundle",
+      "unit": "One RockBLOCK, one month and 50 prepaid credits.",
+      "detail": "December 2026 published tariff: US$17 line rental plus US$10 for 50 credits. One message costs one credit per 50 bytes or part thereof, sent or received. An empty mailbox check also costs one credit. A 30-day pilot with one daily 40-byte health message and ten 40-byte alarm messages uses 40 credits before extra checks or replies. A 51-byte health message would double the credits for each daily report. Excludes terminal, power, sensors, installation, tax and technician response. [7] [8]"
+    },
+    {
+      "model": "Host a receiver",
+      "headline": "Host and integration price unavailable",
+      "unit": "Request one payload slot and a defined service term.",
+      "detail": "As of December 2026 the JoeySat commissioning report supplies no USD rate or minimum term. Seek separate line items for payload development, qualification, launch allocation, host operations, downlink and data delivery. Require the host to quote contact opportunities over the sites and identify who supplies the ground terminals. [6]"
+    },
+    {
+      "model": "Own a spacecraft",
+      "headline": "US$350,000 advertised launch starting price",
+      "unit": "One 50 kg rideshare allocation to Sun-synchronous orbit.",
+      "detail": "SpaceX’s December 2026 listing gives a transport benchmark and US$7,000 per additional kilogram. It excludes the mission budget for spacecraft, payload, ground segment, spectrum coordination, testing, operations and replacement. A single spacecraft cannot reproduce a fleet’s alert availability. A complete pump-telemetry spacecraft price was unavailable. [4] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -16.3,
+      "longitude": 133.4,
+      "reason": "The Kalala Station case south of Katherine gives a purchasing test for remote pastoral properties: can tank and bore readings redirect inspection trips when wet-season access is difficult? Require site-specific evidence of operating temperature and power autonomy. [1]"
+    },
+    {
+      "country": "Kenya",
+      "iso": "KE",
+      "latitude": 3.12,
+      "longitude": 35.6,
+      "reason": "In Turkana County, the documented partnership with Lodwar Water and Sanitation Company used satellite reports to identify boreholes needing attention. A pilot can measure dispatch delay and repair confirmation alongside the existing maintenance process. [2]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Instrument one site for 30 days",
+      "text": "Pick a site with a known route cost and an operator who can independently log visits. Record an initial tank reading, pump state, antenna view, battery voltage and local clock. Agree on a dispatch deadline based on usable water reserve and consumption. [1] [2]"
+    },
+    {
+      "title": "Exercise three different failures",
+      "text": "With the operator present, inject test events at the logger for no flow, falling level and loss of monitor power. Keep pump protection active. Restore the link after a planned telemetry interruption and verify that a delayed alarm preserves its original time. Compare the dashboard with manual readings."
+    },
+    {
+      "title": "Count the whole delivery",
+      "text": "Measure valid alerts, duplicates, missed events, false dispatches, delivery delay, longest silence and energy per delivered report. Compare billed credits with the event log. An illustrative acceptance rule is that every staged critical event is visible before the agreed dispatch deadline and every replay is identifiable. Report the number of trials with the result. [7] [8]"
+    },
+    {
+      "title": "Decide on expansion",
+      "text": "Compare fuel, staff time and unscheduled journeys with monthly service and maintenance costs. Repeat at a second site with poorer sky visibility before committing to a fleet tariff."
+    }
+  ],
+  "limits": [
+    {
+      "title": "Power loss can look like a healthy pump",
+      "text": "Use an independently powered monitor or mark an overdue heartbeat as an unknown state. Local interlocks handle immediate dry-run protection even when the network is unavailable. [1]"
+    },
+    {
+      "title": "The installation determines what the message means",
+      "text": "A stuck float, blocked impulse line or bad flow calibration can produce a plausible reading. Compare independent measurements during a visit. Use timestamps to distinguish delayed delivery from a fresh event. [1] [2]"
+    }
+  ],
+  "conclusion": [
+    "Buy a month of field evidence first. A useful pilot shows which event changed a dispatch decision, how long the operator had to act, and how many credits and battery watt-hours the decision consumed."
+  ],
+  "sources": [
+    {
+      "publisher": "Myriota and Grundfos",
+      "title": "Solar pump monitoring at Kalala Station",
+      "date": "Accessed December 2026",
+      "url": "https://myriota.com/case-studies/grundfos-myriota-case-study-solar-pump-remote-monitoring-a-smart-work-tool-on-a-remote-outback-cattle-station/",
+      "id": 1
+    },
+    {
+      "publisher": "FAO e-Agriculture",
+      "title": "Satellite monitoring for water management in Turkana County",
+      "date": "2017",
+      "url": "https://www.fao.org/e-agriculture/news/satellite-monitoring-innovative-solution-water-management",
+      "id": 2
+    },
+    {
+      "publisher": "Ground Control",
+      "title": "RockBLOCK 9603 satellite messaging module",
+      "date": "Accessed December 2026",
+      "url": "https://store.groundcontrol.com/products/rockblock-9603",
+      "id": 3
+    },
+    {
+      "publisher": "Iridium",
+      "title": "Iridium Communications annual report",
+      "date": "2023",
+      "url": "https://investor.iridium.com/download/2023_Iridium_Annual_Report.pdf",
+      "id": 4
+    },
+    {
+      "publisher": "Inmarsat",
+      "title": "IsatData Pro architecture",
+      "date": "Accessed December 2026",
+      "url": "https://developer.inmarsat.com/technology/idp/",
+      "id": 5
+    },
+    {
+      "publisher": "Lacuna Space",
+      "title": "Commissioning of the IoT gateway on OneWeb’s JoeySat",
+      "date": "2024",
+      "url": "https://lacuna-space.com/lacuna-announces-the-successful-commissioning-of-their-iot-gateway-technology-on-oneweb-satellite/",
+      "id": 6
+    },
+    {
+      "publisher": "Ground Control",
+      "title": "Iridium Short Burst Data service plans",
+      "date": "Accessed December 2026",
+      "url": "https://www.groundcontrol.com/products/iridium/short-burst-data-range/short-burst-data-service-plans/",
+      "id": 7
+    },
+    {
+      "publisher": "Ground Control",
+      "title": "Iridium contract costs and mailbox checks",
+      "date": "Accessed December 2026",
+      "url": "https://docs.groundcontrol.com/iot/rockblock/web-services/iridium-contract-costs",
+      "id": 8
+    },
+    {
+      "publisher": "SpaceX",
+      "title": "SmallSat Rideshare Program pricing",
+      "date": "Accessed December 2026",
+      "url": "https://www.spacex.com/rideshare/",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A solar-powered well in Wardha",
+      "alt": "Solar pumping equipment at a farm well in Maharashtra.",
+      "caption": "A farm well in Wardha, India. Monitoring starts with the pump’s electrical state and the water it actually delivers.",
+      "source": "https://commons.wikimedia.org/wiki/File:Solar_water_pump_and_well.jpg",
+      "credit": "Shailsh Telang. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/wardha-solar-well-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/wardha-solar-well-960.webp",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    },
+    "evidence": {
+      "title": "A launch for the Iridium network",
+      "alt": "Falcon 9 on the launch pad carrying Iridium NEXT satellites.",
+      "caption": "Ten Iridium NEXT communications satellites aboard their launcher in California on January 13, 2017. A working telemetry service also requires gateways and message delivery on the ground.",
+      "source": "https://commons.wikimedia.org/wiki/File:Iridium-1_Mission_(31450835954).jpg",
+      "credit": "SpaceX. Resized and converted to WebP.",
+      "rights": "Public domain dedication",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:Iridium-1_Mission_(31450835954).jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/iridium-one-mission-480.webp",
+          "width": 480,
+          "height": 240
+        },
+        {
+          "src": "/images/atlas/iridium-one-mission-960.webp",
+          "width": 960,
+          "height": 480
+        }
+      ]
+    }
+  }
+}
