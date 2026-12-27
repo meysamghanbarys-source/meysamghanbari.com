@@ -1,0 +1,315 @@
+{
+  "id": "atlas-040",
+  "slug": "checking-movement-around-mine-tailings-facilities",
+  "title": "Checking movement around mine tailings facilities",
+  "industry": "energy-infrastructure",
+  "family": "Mining and materials",
+  "type": "Deformation screening",
+  "tags": [
+    "tailings",
+    "geotechnical monitoring"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-27",
+  "reviewed": "2026-12-27",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar interferometry",
+    "Ground surveys",
+    "Geotechnical instrumentation"
+  ],
+  "dek": "A radar time series can tell a mine engineer where to look more closely. Its value depends on which parts of the embankment it can see and whether a ground instrument confirms the trend.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Mine operator’s tailings team and its Engineer of Record"
+    },
+    {
+      "label": "Decision",
+      "value": "Which part of the facility needs a survey or inspection first?"
+    },
+    {
+      "label": "First purchase",
+      "value": "An archive study of one facility, checked against existing instruments."
+    },
+    {
+      "label": "Required output",
+      "value": "Dated displacement histories, their uncertainty and a map of unmeasured areas."
+    }
+  ],
+  "problem": [
+    "A survey prism records movement at one monument. A satellite can add observations between monuments, along an access road or on terrain beside the embankment. A time series becomes useful when the engineer can connect an observed change to a particular reach, review the construction log and arrange an independent check. Teck describes using satellite remote sensing alongside instruments including piezometers and inclinometers. [1]",
+    "The Global Industry Standard on Tailings Management calls for monitoring tied to the design assumptions and potential failure modes of each facility. The operator retains its existing inspection, escalation and emergency procedures. A missed overpass, an apparently quiet trend or an empty map must never delay an action already required by the site plan. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Define the inspection question",
+      "text": "Mark the crest, downstream face, toe, abutments and nearby reference terrain on the current site plan. Ask the Engineer of Record which directions of movement matter and what independent observations exist. Preserve dates of raises, grading and changes in deposition. [1] [2]"
+    },
+    {
+      "title": "Measure a change in range",
+      "text": "Sentinel-1 sends microwave pulses and records complex echoes. Compare the phase at the same reflecting patch on two passes with matching geometry. After correction, one full phase cycle corresponds to half a wavelength of line-of-sight range change: about 28 mm at 5.405 GHz. That is a phase ambiguity interval, not an accuracy specification. [3] [4]"
+    },
+    {
+      "title": "Separate displacement from other phase changes",
+      "text": "Use single-look complex data that retain phase. Co-register matching bursts, remove the predicted terrain phase using an elevation model and precise orbit information, then unwrap reliable phase differences and reference them to stable ground. Use a stack to test atmospheric delays and reference-point stability. Keep coherence, acquisition dates, uncertainty and sign convention with each result. [4] [5]"
+    },
+    {
+      "title": "Check the candidate in the field",
+      "text": "Project a survey or GNSS displacement vector onto the satellite look direction before comparing it with the radar series. Match dates and reference frames. Examine construction and water-management records. Piezometers measure pore pressure and help interpret conditions independently. Assign a person to investigate discrepancies and record the outcome. [1] [2] [4]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Flight instrument",
+      "text": "Sentinel-1 uses a side-looking C-band synthetic aperture radar with a 12 m antenna. Its interferometric wide-swath mode covers about 250 km at a nominal 5 × 20 m resolution. The radar combines echoes along the flight path. An individual narrow crest can share a resolution cell with adjacent surfaces. [3]"
+    },
+    {
+      "title": "Spacecraft and ground chain",
+      "text": "A repeat-pass mission needs controlled orbit geometry, accurate timing, pointing knowledge and calibrated phase, plus power for radar transmission and downlink capacity for complex echoes. Ground processing needs orbit files, terrain elevations, matching acquisitions, storage and a documented reference surface. An intensity-only browse image cannot supply the discarded phase. [3] [4] [5]"
+    },
+    {
+      "title": "Site instruments",
+      "text": "Inventory survey monuments and instrument maintenance histories before choosing comparison points. If the crest lacks persistent reflectors, ask the survey team whether a surveyed corner reflector is appropriate and visible from the selected orbit. Include installation, alignment and repeat ground checks in the quotation. [1] [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational repeat-pass radar",
+      "geometry": "Sentinel-1’s near-polar orbit is about 693 km high. The two-satellite design supports a nominal six-day repeat. [3]",
+      "performance": "A matching pass can still deliver unusable phase on water, fresh deposits or a regraded face. Ascending and descending views give different range projections. [4]",
+      "decision": "Request the actual same-track acquisition dates and usable area by embankment reach."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Possible in principle",
+      "geometry": "A more distant radar has longer transmit and return paths. For a point reflector with other radar parameters fixed, received echo power scales as inverse range to the fourth power.",
+      "performance": "A useful design would need a link budget, suitable range bandwidth, controlled repeat geometry and enough coherent observations. Longer visibility alone says little about displacement precision. [3] [4]",
+      "decision": "Require a demonstrated repeat-pass product on terrain comparable to the facility before considering a MEO offer."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Specialized geometry",
+      "geometry": "A nominally stationary spacecraft sees a facility from nearly the same direction. A synthetic aperture requires relative motion and coherent integration.",
+      "performance": "Long range and atmospheric phase variation complicate weak-echo recovery. Frequent viewing from one direction still leaves transverse movement unresolved. [4]",
+      "decision": "For this pilot, procure an established LEO archive. Price a GEO alternative only against measured coverage, uncertainty and latency."
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-1",
+      "status": "Operational archive",
+      "text": "The archive provides phase-preserving radar products. Check the acquisition plan and actual usable history for each facility. The data catalogue alone does not supply a geotechnical opinion. [3] [5] [6]"
+    },
+    {
+      "name": "University of Nottingham and collaborators",
+      "status": "Retrospective tailings case",
+      "text": "Grebby and colleagues reconstructed movement on parts of the Brumadinho facility before its January 2019 collapse. Their study used historical satellite data. A prospective warning service would also need timely processing, independent checks and a tested response procedure. [7]"
+    },
+    {
+      "name": "NASA and ISRO",
+      "status": "Validated NISAR data released",
+      "text": "NISAR combines L- and S-band radar in a dedicated mission. NASA announced validated data in November 2026. Before adopting either band, check acquisitions for the site, viewing geometry, processing maturity and agreement with surveys. [8]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Canada",
+      "iso": "CA",
+      "latitude": 50.5,
+      "longitude": -121.0,
+      "reason": "Teck’s Highland Valley Copper operation in British Columbia provides a concrete setting for a purchase. Ask its tailings team to specify the reaches of interest and the seasonal survey record. Test the fraction of the crest measurable through seasonal changes before buying recurring reports. [1]"
+    },
+    {
+      "country": "Chile",
+      "iso": "CL",
+      "latitude": -24.3,
+      "longitude": -69.1,
+      "reason": "NASA’s Landsat record documents the expansion of the Escondida mining complex in the Atacama Desert. An operator commissioning a radar study here could use that optical history to flag construction changes, then test visibility on retaining walls separately from the surrounding slopes. [9]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy data and engineering review",
+      "headline": "US$0 Sentinel data access; US$5,600 illustrative pilot",
+      "unit": "One facility, one historical stack and one engineering review.",
+      "detail": "December 2026 planning budget: 40 analyst hours at US$100 plus eight engineering hours at US$200. The archive has no paid scene minimum. These assumed rates exclude new surveys, reflector installation, commercial tasking, taxes and recurring alert coverage. A managed-service minimum area, term and fee require a supplier quote. Ask how a month with no usable crest measurements is billed. [4] [6]"
+    },
+    {
+      "model": "Host a radar",
+      "headline": "No published comparable hosting rate",
+      "unit": "One repeat-pass instrument, host term subject to quotation.",
+      "detail": "NASA’s SIR-C/X-SAR flew aboard Endeavour in 1994, demonstrating a hosted imaging radar. Its short campaigns do not establish recurring coverage or a commercial price. Request December 2026 USD quotations separating instrument development, integration, peak power, thermal control, orbit repeatability, downlink and operating term. No comparable minimum order was verified. [10]"
+    },
+    {
+      "model": "Commission a dedicated mission",
+      "headline": "US$1,158.9 million NASA lifecycle estimate",
+      "unit": "US contribution to NISAR in NASA’s FY 2026 budget submission.",
+      "detail": "This historical project estimate covers NASA’s scope. ISRO supplied the spacecraft bus and launch vehicle among other contributions. A separate benchmark is NASA’s 2016 SWOT launch-services award of about US$112 million, including associated services. These figures describe different missions and scopes. Neither is a turnkey quote for mining surveillance. No dedicated small-mission tariff was identified. [8] [11] [12]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Scope one facility",
+      "text": "Use a full year of archive data where available and include a known maintenance period or survey excursion. Set an engineering review deadline, decision-relevant uncertainty and minimum usable coverage per reach before revealing the comparison surveys. [2] [4]"
+    },
+    {
+      "title": "Test a plausible disagreement",
+      "text": "Suppose the radar shows 6 mm away from the satellite and levelling shows 4 mm downward. The numbers alone cannot establish agreement: horizontal motion also projects onto the radar line of sight. Obtain the look vector and a three-component survey measurement, or report which component remains unknown. [4]"
+    },
+    {
+      "title": "Score the service",
+      "text": "For each reach, report the percentage with usable measurements, longest observation gap and delay to delivery. Compare independently surveyed points in the same line of sight and report bias, scatter and sample count. Record seasonal data loss and the engineering disposition of every flagged trend. [2] [4]"
+    },
+    {
+      "title": "Make the buying decision",
+      "text": "Expand only where the service reliably changes inspection priorities within the site’s agreed review window. Deliver raw observation dates, quality masks, trends and a map of blind areas so a different engineer can reproduce the decision. Leave uncovered reaches on the site’s existing ground-monitoring plan. [2]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A blank crest is an unknown",
+      "text": "Pond water, snow, new fill and maintenance traffic can change the scatterers. Layover and shadow can hide a steep face. A coloured facility average can conceal a completely unmeasured reach. [4]"
+    },
+    {
+      "title": "Movement has more than one explanation",
+      "text": "Settlement, construction and atmospheric delays can all contribute to an apparent trend. A quiet surface history says little about internal pore pressure. The responsible engineering team interprets all observations within the facility’s monitoring and response plan. [1] [2] [4]"
+    }
+  ],
+  "conclusion": [
+    "The most useful deliverable is an annotated site plan showing where the next inspection should go, why the evidence supports that choice, and which reaches the satellite could not assess. Ask for that plan and its ground checks before paying for a portfolio-wide subscription."
+  ],
+  "sources": [
+    {
+      "publisher": "Teck",
+      "title": "Safe and secure management of tailings facilities",
+      "date": "Accessed December 2026",
+      "url": "https://www.teck.com/sustainability/sustainability-topics/tailings-management/safe-and-secure-management-of-tailings-facilities",
+      "id": 1
+    },
+    {
+      "publisher": "Global Tailings Review",
+      "title": "Global Industry Standard on Tailings Management",
+      "date": "2020",
+      "url": "https://www.unep.org/resources/report/global-industry-standard-tailings-management",
+      "id": 2
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Sentinel-1 facts and figures",
+      "date": "Accessed December 2026",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/facts-and-figures",
+      "id": 3
+    },
+    {
+      "publisher": "Alaska Satellite Facility",
+      "title": "HyP3 InSAR product guide",
+      "date": "Accessed December 2026",
+      "url": "https://hyp3-docs.asf.alaska.edu/guides/insar_product_guide/",
+      "id": 4
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Sentinel-1 single-look complex bursts",
+      "date": "Accessed December 2026",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/Sentinel-1%20SLC%20Burst.html",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Open and free access to Copernicus Sentinel data",
+      "date": "Accessed December 2026",
+      "url": "https://dataspace.copernicus.eu/about",
+      "id": 6
+    },
+    {
+      "publisher": "Grebby et al., Mendeley Data",
+      "title": "Brumadinho tailings dam displacement time series and associated study",
+      "date": "2020",
+      "url": "https://data.mendeley.com/datasets/pf9x7375vd/1",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "NISAR mission and validated data release",
+      "date": "2026",
+      "url": "https://science.nasa.gov/mission/nisar/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Scientific Visualization Studio",
+      "title": "Growth of the Escondida Mine, Chile",
+      "date": "2026",
+      "url": "https://science.nasa.gov/svs/growth-of-the-escondida-mine-chile/",
+      "id": 9
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Spaceborne Imaging Radar-C and X-band SAR",
+      "date": "1994 mission record",
+      "url": "https://www.jpl.nasa.gov/missions/spaceborne-imaging-radar-c-x-band-synthetic-aperture-radar-sir-c-x-sar/",
+      "id": 10
+    },
+    {
+      "publisher": "NASA",
+      "title": "FY 2026 budget technical supplement, NISAR lifecycle scope and partner contributions",
+      "date": "2025",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/05/fy-2026-budget-technical-supplement-002.pdf",
+      "id": 11
+    },
+    {
+      "publisher": "NASA",
+      "title": "SWOT launch service award and exclusions from mission scope",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 12
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Highland Valley Copper from the air",
+      "alt": "Aerial view of the mine and tailings storage area at Highland Valley Copper in British Columbia.",
+      "caption": "Highland Valley Copper, August 2012. The pond, embankment and surrounding ground need separate coverage checks when commissioning radar monitoring.",
+      "source": "https://commons.wikimedia.org/wiki/File:Highland_Valley_Copper_Mine.JPG",
+      "credit": "Alvestrand, via Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "files": [
+        {
+          "src": "/images/atlas/highland-valley-tailings-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/highland-valley-tailings-960.webp",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Terrain fringes from two Sentinel-1 passes",
+      "alt": "Coloured radar interference fringes over southern Romania, with Bucharest near the lower right.",
+      "caption": "This Sentinel-1 pair over Romania illustrates a terrain signal. The coloured bands here trace topography. Analysts remove the predicted terrain contribution before estimating movement at a mine.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sentinel-1A_and_-1B_combined_ESA362263.jpg",
+      "credit": "Contains modified Copernicus Sentinel data (2016)/ESA/Norut. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/sentinel-romania-interferogram-480.webp",
+          "width": 480,
+          "height": 412
+        },
+        {
+          "src": "/images/atlas/sentinel-romania-interferogram-900.webp",
+          "width": 900,
+          "height": 773
+        }
+      ]
+    }
+  }
+}
