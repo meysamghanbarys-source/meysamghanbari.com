@@ -1,0 +1,315 @@
+{
+  "id": "atlas-041",
+  "slug": "time-aligning-measurements-across-an-electricity-grid",
+  "title": "Time-aligning measurements across an electricity grid",
+  "industry": "navigation-geospatial",
+  "family": "Timing and reference frames",
+  "type": "Timing and synchronization",
+  "tags": [
+    "utility timing",
+    "synchrophasors"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-28",
+  "reviewed": "2026-12-28",
+  "orbits": [
+    "MEO"
+  ],
+  "technologies": [
+    "GNSS timing",
+    "Phasor measurement units",
+    "Clock holdover"
+  ],
+  "dek": "Two substations can report different phase angles because their clocks disagree. A transmission operator can test the full timing chain before trusting a wide-area measurement.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Transmission operator and substation instrumentation team"
+    },
+    {
+      "label": "Decision",
+      "value": "Which measurements can the control room compare during a timing outage?"
+    },
+    {
+      "label": "First purchase",
+      "value": "A two-site timing assessment with an independent test reference."
+    },
+    {
+      "label": "Acceptance measure",
+      "value": "Time error at the measurement unit, plus how promptly stale timing is flagged."
+    }
+  ],
+  "problem": [
+    "A phasor measurement unit (PMU) estimates the magnitude and phase angle of an alternating voltage or current. A control centre compares angles from different locations to study how the network is behaving. That comparison assumes both instruments refer their estimates to the same instant. Fast packet delivery alone cannot establish that. [1] [2]",
+    "At 50 Hz, a 10 microsecond timing offset produces a 0.18 degree phase error: 360 × 50 × 0.000010. At 60 Hz the same offset gives 0.216 degrees. Either could be mistaken for a small physical change. These are calculated examples for an otherwise ideal sinusoid. The operator sets its acceptance budget for the actual application. [1] [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Establish time at the antenna",
+      "text": "Navigation satellites transmit coded radio signals referenced to onboard clocks. A surveyed receiver correlates a local code replica with the arriving signal. Using satellite position and clock corrections, the known antenna location and propagation corrections, it estimates its own clock offset. The broadcast time-system parameters relate the result to UTC. [3] [4] [5]"
+    },
+    {
+      "title": "Carry time to the measurement",
+      "text": "The receiver disciplines a local oscillator. A station clock distributes a pulse and time code or uses the Precision Time Protocol (PTP) to synchronize the PMU. Record antenna cable delay, distribution settings and where the reference is defined. A pulse marks a second boundary; the receiver also needs the correct second number. [2] [6]"
+    },
+    {
+      "title": "Time-tag the electrical waveform",
+      "text": "The PMU samples the electrical signal from instrument transformers and estimates a phasor for a specified reporting instant. A phasor data concentrator groups reports with matching time tags. Log packet arrival separately so communications delay is distinguishable from sampling-clock error. [1] [2]"
+    },
+    {
+      "title": "Qualify each comparison",
+      "text": "Keep the time-quality indicator with each record. During loss of the external reference, the local oscillator continues in holdover. Its accumulated error depends on prior calibration, temperature and time elapsed. Flag or withhold suspect comparisons according to the utility’s agreed policy and keep the original readings for review. [2] [6]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Space segment",
+      "text": "Galileo’s first-generation navigation payload carries passive hydrogen maser and rubidium clocks. A selected clock supplies the frequency reference for signal generation. An antenna broadcasts ranging codes and navigation data. A timing user needs a receiver compatible with the chosen service and bands. [3] [4]"
+    },
+    {
+      "title": "Ground segment",
+      "text": "Galileo’s monitoring and control infrastructure estimates orbit and clock corrections and uplinks navigation data. A utility receives the broadcast locally. The power measurements themselves travel over the utility’s communications network to the concentrator. Verify each chain independently. [1] [5]"
+    },
+    {
+      "title": "Station equipment",
+      "text": "Specify antenna and cable, station clock, oscillator option, distribution interface, PMU and test reference. The SEL-2488 is a commercial station-clock example with IRIG-B outputs and optional PTP grandmaster functionality. Obtain the supported constellations, ports and firmware for the quoted configuration. [6]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "MEO",
+      "status": "Operational navigation timing",
+      "geometry": "Galileo spacecraft orbit at about 23,200 km. Multiple moving satellites provide changing lines of sight and redundant observations. [3] [4]",
+      "performance": "Timing depends on satellite clock and orbit estimates, receive geometry, propagation and local delay calibration. A broadcast specification alone does not bound the error at the PMU. [2] [5]",
+      "decision": "Use a supported operational constellation for the initial pilot and measure performance at the final output."
+    },
+    {
+      "orbit": "LEO",
+      "status": "Hosted clock demonstrated",
+      "geometry": "A low-orbit spacecraft passes through a station’s sky. NASA’s Deep Space Atomic Clock flew on the General Atomics Orbital Test Bed from 2019 to 2021. [7]",
+      "performance": "That mission verified an onboard clock. Continuous utility timing would additionally require coverage, traceability to UTC, broadcast corrections and compatible terminals. [3] [7]",
+      "decision": "Require a documented timing service and measured handover performance before considering a LEO subscription."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Feasible with time transfer and coverage engineering",
+      "geometry": "A geostationary relay stays in a nearly fixed direction. A calibrated ground uplink can carry a time reference through the relay. [8]",
+      "performance": "One path can be persistently obscured. The service must account for changing propagation and equipment delay on the uplink and downlink. A communications lease alone supplies no timing accuracy commitment. [2] [8]",
+      "decision": "Ask for an end-to-end timing guarantee at the specified reference plane and an independent local fallback."
+    }
+  ],
+  "providers": [
+    {
+      "name": "European GNSS Service Centre",
+      "status": "Operational open service",
+      "text": "Galileo Open Service broadcasts ranging and timing information to compatible receivers without a service fee. Local installation and acceptance remain the operator’s responsibility. [3]"
+    },
+    {
+      "name": "Schweitzer Engineering Laboratories",
+      "status": "Commercial substation equipment",
+      "text": "The SEL-2488 distributes precise time to station equipment. The supplier lists different options for time distribution and holdover. Quote the exact clock configuration and test the installed chain. [6]"
+    },
+    {
+      "name": "NASA Jet Propulsion Laboratory",
+      "status": "Completed hosted demonstration",
+      "text": "NASA ended its Deep Space Atomic Clock experiment in September 2021. Its reported stability concerns the clock in orbit; it provides no PMU service-level guarantee. [7]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 45.5,
+      "longitude": -122.7,
+      "reason": "Bonneville Power Administration described a Western Interconnection synchrophasor expansion with the Western Electricity Coordinating Council and partner utilities. This identifies a practical procurement audience for cross-station event alignment and clock-quality reporting. Map marker denotes the operating region. [9]"
+    },
+    {
+      "country": "India",
+      "iso": "IN",
+      "latitude": 28.5,
+      "longitude": 77.1,
+      "reason": "GE reported commissioning the Northern Grid phase of a wide-area monitoring project for POWERGRID. A pilot at two consenting sites can check whether the same event reaches the concentrator with comparable timestamps and quality flags. The marker indicates the national operator region. [10]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Use existing navigation signals",
+      "headline": "US$0 signal fee; US$3,680 starting clock price",
+      "unit": "Galileo Open Service per compatible receiver; one SEL-2488 base unit as a separate equipment benchmark.",
+      "detail": "December 2026: Galileo imposes no paid order minimum for open signals. SEL lists its station clock starting at US$3,680. Two base units at that listing plus 24 integration hours at an assumed US$125/hour yield US$10,360 for a planning comparison. Confirm constellation support. Excludes PMUs, oscillator and PTP options, antenna and cable work, taxes, travel, calibration and backup reference. Ask for an installed quote. [3] [6]"
+    },
+    {
+      "model": "Host a timing payload",
+      "headline": "US$249.7 million historical GEO lease award",
+      "unit": "FAA’s 2012 award for two civil augmentation service leases.",
+      "detail": "This published award covered a specific aviation service. Its scope does not yield a standalone clock-hosting price. For one timing payload request prices for clock qualification, integration, ground time transfer, uplink, calibrated broadcast delay, operations, service term and replacement. A comparable USD tariff and minimum hosting term were unavailable in December 2026. [7] [8]"
+    },
+    {
+      "model": "Commission dedicated navigation spacecraft",
+      "headline": "US$112 million historical launch-services benchmark",
+      "unit": "One SWOT launch-services award, announced in 2016.",
+      "detail": "NASA’s SWOT award covered transportation and associated services for a different satellite and orbit. A dedicated MEO timing mission needs its own launch quote. Separately, ESA’s 2021 design-and-build contracts totalled €1.47 billion for 12 next-generation Galileo satellites. The awards have different scopes and generations. Budget ground clocks, monitoring, uplinks, operations and replacement capacity separately. No turnkey utility timing mission price was identified. [11] [12]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Agree on the point of measurement",
+      "text": "Use two test PMUs or spare channels and a common recorded waveform. Choose the permitted inter-site timing difference, holdover duration and uncertainty of an independent reference before reviewing results. Keep trial equipment independent of live protection actions. [1] [2]"
+    },
+    {
+      "title": "Measure normal operation",
+      "text": "Measure timing offsets at the station clock output and at the PMU input over a normal operating cycle. Compare the reported phasors for the common test waveform. Record cable lengths, distribution path, time quality, packet arrival and any clock-source changes. [2] [6]"
+    },
+    {
+      "title": "Test holdover on the bench",
+      "text": "Remove the external timing input on an isolated test clock and measure drift against the independent reference. For illustration, a constant fractional frequency error of one part in a billion accumulates 3.6 microseconds per hour. Real oscillators also age and respond to temperature. Measure the recovery transient when reference time returns. [2] [6]"
+    },
+    {
+      "title": "Set the buying decision",
+      "text": "Compare worst observed time offset, time until the acceptance limit was crossed, time to flag unreliable samples and recovery duration. Buy the oscillator and distribution options that passed the agreed test. If only the station output passes, investigate the downstream delay before adding spacecraft or receivers."
+    }
+  ],
+  "limits": [
+    {
+      "title": "Shared errors can disappear in a comparison",
+      "text": "Two units fed by the same faulty reference can agree with each other. An independent calibrated time source is needed to establish absolute offset from UTC. Include its uncertainty in the acceptance record. [2]"
+    },
+    {
+      "title": "A clock cannot correct every phasor error",
+      "text": "Instrument-transformer phase shift, analogue filtering, PMU estimation and time distribution all affect the reported angle. A clock’s output specification covers only its own part of that chain. [1] [2]"
+    }
+  ],
+  "conclusion": [
+    "The purchase is justified when the control centre can tell which two readings it can compare, how old their timing reference is and how much error could have accumulated. A time-quality flag that reaches the operator alongside the measurement is as important as the clock on the rack."
+  ],
+  "sources": [
+    {
+      "publisher": "US Department of Energy",
+      "title": "Synchrophasor technology advancement in ARRA projects",
+      "date": "March 2016",
+      "url": "https://www.energy.gov/sites/prod/files/2016/03/f30/Advancement%20of%20Sychrophasor%20Technology%20Report%20March%202016.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "National Institute of Standards and Technology",
+      "title": "Technical Note 2189: dependency on GPS timing",
+      "date": "2021",
+      "url": "https://tf.nist.gov/general/pdf/3140.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "European GNSS Service Centre",
+      "title": "Galileo Open Service",
+      "date": "Accessed December 2026",
+      "url": "https://www.gsc-europa.eu/galileo/services/galileo-open-service",
+      "id": 3
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Galileo satellites and constellation",
+      "date": "Accessed December 2026",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/galileo/galileo-satellites",
+      "id": 4
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Galileo on the ground",
+      "date": "System description",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/galileo/galileo-on-the-ground",
+      "id": 5
+    },
+    {
+      "publisher": "Schweitzer Engineering Laboratories",
+      "title": "SEL-2488 Satellite-Synchronized Network Clock",
+      "date": "US product listing checked December 2026",
+      "url": "https://selinc.com/products/2488/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA",
+      "title": "Deep Space Atomic Clock completes mission",
+      "date": "2021",
+      "url": "https://www.nasa.gov/centers-and-facilities/jpl/working-overtime-nasas-deep-space-atomic-clock-completes-mission/",
+      "id": 7
+    },
+    {
+      "publisher": "Federal Aviation Administration",
+      "title": "WAAS GEO satellite service lease award, SatNav News",
+      "date": "Fall 2012, page 4",
+      "url": "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/ato/SatNavNews_Fall_2012_final_web.pdf",
+      "id": 8
+    },
+    {
+      "publisher": "Bonneville Power Administration",
+      "title": "Communications requirements for the Western Interconnection synchrophasor project",
+      "date": "Project comments",
+      "url": "https://www.energy.gov/sites/prod/files/gcprod/documents/BonnevillePower_Comments_CommsReqs.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "GE T&D India",
+      "title": "Northern Grid wide-area monitoring handover to POWERGRID",
+      "date": "2018",
+      "url": "https://www.gevernova.com/gev/sites/default/files/tdindia/GETDIL_Analyst%20Presentation%201Q2019.pdf",
+      "id": 10
+    },
+    {
+      "publisher": "NASA",
+      "title": "SWOT launch service award and exclusions from mission scope",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 11
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Design and build contracts for new generation of Galileo",
+      "date": "2021",
+      "url": "https://www.esa.int/Applications/Satellite_navigation/ESA_signs_contract_for_new_generation_of_Galileo",
+      "id": 12
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A 150 kV switchyard",
+      "alt": "Outdoor electrical switchyard with high-voltage conductors and insulators.",
+      "caption": "A 150 kV switchyard photographed in 2007. Time-stamped voltage and current measurements let operators compare conditions at distant substations.",
+      "source": "https://commons.wikimedia.org/wiki/File:Switchyard_of_electric_substation.jpg",
+      "credit": "Novoklimov, via Wikimedia Commons. Resized and converted to WebP.",
+      "rights": "CC0 1.0",
+      "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "files": [
+        {
+          "src": "/images/atlas/grid-timing-switchyard-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/grid-timing-switchyard-960.webp",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Galileo spacecraft after thermal vacuum testing",
+      "alt": "Galileo navigation spacecraft being removed from a thermal vacuum test chamber.",
+      "caption": "A Galileo spacecraft after thermal vacuum testing. Onboard atomic clocks supply a stable reference for the ranging signal received at a ground antenna.",
+      "source": "https://commons.wikimedia.org/wiki/File:Galileo_vacuum_test_ESA383192.jpg",
+      "credit": "ESA–G. Porter. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/galileo-vacuum-test-480.webp",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "src": "/images/atlas/galileo-vacuum-test-900.webp",
+          "width": 900,
+          "height": 599
+        }
+      ]
+    }
+  }
+}
