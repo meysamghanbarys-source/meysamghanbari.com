@@ -1,0 +1,322 @@
+{
+  "id": "atlas-042",
+  "slug": "mapping-ground-movement-after-an-earthquake",
+  "title": "Mapping ground movement after an earthquake",
+  "industry": "weather-hazards",
+  "family": "Damage and recovery",
+  "type": "Displacement mapping",
+  "tags": [
+    "earthquakes",
+    "infrastructure triage"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-29",
+  "reviewed": "2026-12-29",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Radar interferometry",
+    "Satellite geodesy",
+    "Field surveying"
+  ],
+  "dek": "After an earthquake, road and rail operators need to choose which crossings to inspect first. A pair of satellite radar images can narrow the search and show where field crews still have to supply the evidence.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Road authority, railway infrastructure manager or engineering response team"
+    },
+    {
+      "label": "Decision",
+      "value": "Which route sections need an earlier ground survey?"
+    },
+    {
+      "label": "First purchase",
+      "value": "A dated displacement map, a coverage mask and a ranked list of crossings."
+    },
+    {
+      "label": "Critical distinction",
+      "value": "A radar pixel measures a change in range. An engineer assesses the condition of the asset."
+    }
+  ],
+  "problem": [
+    "The July 2019 Ridgecrest sequence damaged California State Route 178 between Ridgecrest and Trona. Caltrans repaired and reopened the route. Field teams could measure a displaced road at a known crossing, but a road authority responsible for a wider network also needs to decide where to send its next survey crew. [1] [2]",
+    "Two acquisitions give an interval, not the time of each movement. NASA’s ARIA team mapped the Ridgecrest sequence with ALOS-2 observations from April 16, 2018 and July 8, 2019. The interval includes both the July 4 magnitude 6.4 and July 5 magnitude 7.1 earthquakes. A route planner can use the spatial pattern while retaining that timing uncertainty on every inspection ticket. [3]"
+  ],
+  "workflow": [
+    {
+      "title": "Choose the pair against the event log",
+      "text": "List the mainshock, significant aftershocks, known closures and field observations. Find a pre-event complex radar acquisition and a post-event acquisition with matching track, mode, polarization and overlapping bursts. Record both timestamps and the processing time. Ask which events fall inside the interval. [3] [4]"
+    },
+    {
+      "title": "Measure the range change",
+      "text": "Radar transmits a microwave pulse and records the amplitude and phase of the echo. Align both complex images to the same terrain. Subtract the predicted topographic phase with an elevation model and orbit data. The remaining phase can include movement, atmospheric delay and noise. Phase unwrapping counts full cycles across coherent areas. [4]"
+    },
+    {
+      "title": "Read the map in the satellite’s direction",
+      "text": "A full phase cycle represents half a radar wavelength of range change because the signal travels out and back. In NASA’s Ridgecrest L-band map one cycle corresponds to about 12 cm along the line of sight. Three clean cycles would represent about 36 cm relative to the reference, with the sign set by the product convention. That calculation alone cannot give the vertical or horizontal component. [3] [4]"
+    },
+    {
+      "title": "Turn a map into a field list",
+      "text": "Overlay roads, rails and bridge approaches. For each crossing, record the track, confidence, nearest coherent measurements on both sides and any independent report. Compare GNSS displacement in the same look direction where available. Show unmeasured but consequential crossings in the field list too. The incident team retains responsibility for inspections, closures and reopening. [1] [4] [5]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Radar payload and spacecraft",
+      "text": "Sentinel-1 carries a side-looking 5.405 GHz C-band synthetic aperture radar with a 12 m antenna. Its wide-swath mode covers about 250 km. Precise pointing, orbit knowledge, stable phase, electrical power and sufficient downlink are necessary to form a repeat-pass pair. Narrow bridges can occupy only part of a resolution cell. [6]"
+    },
+    {
+      "title": "Ground processing and survey",
+      "text": "Order single-look complex data that preserve phase. Retain the elevation model, orbit solution, acquisition geometry, stable reference and mask identifying pixels with unreliable phase. Deliver the look vector, uncertainty and sign convention with the displacement layer so the surveyor can compare like with like. [4] [7]"
+    },
+    {
+      "title": "Near the rupture",
+      "text": "Strong motion gradients, collapsed slopes and changing scatterers can break phase continuity. Inspect the original images and coherence map. Seek a second viewing direction or an independent field measurement before joining two disconnected patches. Keep each patch’s reference explicit. [3] [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated earthquake mapping",
+      "geometry": "Sentinel-1 operates near 693 km. Its two-satellite design has a nominal six-day repeat. A qualifying event pair depends on the actual tracks collected. [6]",
+      "performance": "C-band and L-band missions offer different wavelengths and acquisition plans. Neither a nominal revisit nor a long archive guarantees a coherent pair across the relevant crossing. [3] [4]",
+      "decision": "Request the actual scene dates and earliest usable delivery for the route."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Conceptual for this purchase",
+      "geometry": "At a greater slant range, a comparable monostatic radar must close a longer outward and return radio path. Matching the ground detail and repeat geometry requires a new antenna, power and orbit assessment. [6]",
+      "performance": "Wide visibility alone does not preserve phase or produce a pre-event baseline.",
+      "decision": "Require a processed historical earthquake pair from the proposed instrument before budgeting for it."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Specialized radar architecture",
+      "geometry": "A geostationary spacecraft views one region from a nearly fixed direction. A synthetic aperture requires relative motion and a coherent integration interval.",
+      "performance": "The long range, integration time and atmospheric phase changes must be accounted for. One viewing direction still gives only a range projection. [4]",
+      "decision": "Compare a proposed service on usable coverage and delivery time for past events. The pilot uses demonstrated LEO data."
+    }
+  ],
+  "providers": [
+    {
+      "name": "JAXA ALOS-2 and NASA ARIA",
+      "status": "Documented event product",
+      "text": "NASA used JAXA’s ALOS-2 radar imagery to produce the Ridgecrest interferogram. Its source page specifies the dates, footprint, projection direction and 12 cm fringe scale. Use that metadata as a model for a tender deliverable. [3]"
+    },
+    {
+      "name": "Copernicus Sentinel-1",
+      "status": "Operational archive",
+      "text": "The Nepal example shows two Sentinel-1A acquisitions bracketing the April 25, 2015 earthquake. The open archive supports retrospective exercises, subject to matching scene availability. [7] [8] [9]"
+    },
+    {
+      "name": "NASA and ISRO NISAR",
+      "status": "Validated L-band products released",
+      "text": "NASA announced validated L-band products in November 2026. A prospective buyer should check whether the relevant acquisitions cover the route before specifying NISAR in a response contract. [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 35.62,
+      "longitude": -117.67,
+      "reason": "Caltrans’ documented repair of SR 178 and the publicly mapped Ridgecrest displacement make this corridor suitable for a retrospective procurement test. Withhold the known crossing initially and ask whether the supplier’s workflow identifies it or labels its coverage insufficient. [1] [2] [3]"
+    },
+    {
+      "country": "New Zealand",
+      "iso": "NZ",
+      "latitude": -42.4,
+      "longitude": 173.68,
+      "reason": "The 2016 Kaikōura earthquake closed State Highway 1 and the Main North Line. NZ Transport Agency and KiwiRail participated in the recovery alliance. Road and rail managers could share a regional displacement layer while assigning separate field inspections for adjacent assets. The documented recovery establishes the need, without implying either agency bought this service. [5]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy existing data and analysis",
+      "headline": "US$0 for open Sentinel data access",
+      "unit": "No paid scene minimum. One corridor and one archived event for the example.",
+      "detail": "December 2026 planning example: 24 radar analyst hours at US$100 plus eight infrastructure engineer hours at US$125 gives US$3,400. Those assumed rates cover desktop screening and review. They exclude commercial scenes, tasking, standby coverage, field survey, travel, tax and round-the-clock delivery. Seek a written minimum order and latency commitment for a managed emergency service. [4] [8]"
+    },
+    {
+      "model": "Host a radar payload",
+      "headline": "Comparable hosting tariff unavailable",
+      "unit": "One repeat-pass radar and an agreed operating term.",
+      "detail": "SIR-C/X-SAR flew on two shuttle missions in 1994, demonstrating a hosted radar. A short hosted campaign does not provide the recurring archive this use requires. Request separate USD prices for instrument, peak power, deployment, pointing, orbit repeatability, downlink and ground processing. No comparable minimum term or per-event hosting price was verified in December 2026. [11]"
+    },
+    {
+      "model": "Commission a dedicated spacecraft",
+      "headline": "US$1,158.9 million historical NASA project estimate",
+      "unit": "US scope of NISAR in NASA’s FY 2026 budget submission.",
+      "detail": "The estimate covers NASA’s contribution to a joint mission. ISRO supplied the spacecraft bus and launch among other elements. For scale, NASA’s separate 2016 SWOT award was about US$112 million for launch and related services. The figures describe different missions and cannot be added to price a dedicated earthquake service. A complete small-mission quote was unavailable. [10] [12] [13]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay one event",
+      "text": "Select a corridor, freeze the pre-event asset register and agree when inspection assignments would have been made. Give the analyst only the scenes and reports that existed at each simulated decision time. Record when the first suitable post-event acquisition became available. [1] [3]"
+    },
+    {
+      "title": "Deliver one actionable sheet",
+      "text": "Submit a map and a table with crossing IDs, nearest coherent pixel, range-change estimate, uncertainty, acquisition interval and survey recommendation. Include a separate queue for crossings where the radar yields no reliable estimate. [4]"
+    },
+    {
+      "title": "Check against the field record",
+      "text": "Have a second engineer compare the ranked list with withheld road offsets, GNSS observations or survey notes. Count known affected crossings reviewed, unnecessary visits, unmeasured segments and hours to first usable list. Report the number checked in each group. [1] [2]"
+    },
+    {
+      "title": "Agree on the service boundary",
+      "text": "Renew only if the map arrives in time to improve a dispatch decision and the gaps are clearly marked. Arrange routine access to a pre-event archive and name the duty reviewer. Keep bridge-condition assessments and authority to reopen with the responsible engineering teams. [1] [5]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Ground movement and shaking answer different questions",
+      "text": "A displacement product records net change over the acquisition interval. It cannot recover peak shaking or establish that a particular bridge remained serviceable. Pair it with seismic information, inspection reports and observations of landslides or rockfall. [1] [3] [5]"
+    },
+    {
+      "title": "Blank pixels need a decision",
+      "text": "Water, vegetation or a disrupted surface can produce an unreliable phase difference. Mark these sections unknown. Where access or consequences are important, an unknown crossing may justify an earlier visit than a clean, low-displacement segment. [4]"
+    }
+  ],
+  "conclusion": [
+    "Buy an inspection list with a map attached. The list should tell a crew where to go, which observations support the visit, and which intervals or blind spots limit interpretation. A striking fringe pattern without those details is difficult to use during a response."
+  ],
+  "sources": [
+    {
+      "publisher": "California Governor’s Office of Emergency Services",
+      "title": "2019 Ridgecrest Earthquake After Action Report",
+      "date": "Incident review",
+      "url": "https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/2019-Ridgecrest-AAR-Approved_508-JK.pdf",
+      "id": 1
+    },
+    {
+      "publisher": "Ken Hudnut, US Geological Survey",
+      "title": "Field observation of road offset following the Ridgecrest earthquake",
+      "date": "July 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:July_5,_2019,_Ridgecrest_earthquake_road_offset.jpg",
+      "id": 2
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "ARIA maps Southern California earthquake displacement",
+      "date": "July 2019",
+      "url": "https://www.jpl.nasa.gov/images/pia23150-nasas-aria-maps-southern-california-quake-damage/",
+      "id": 3
+    },
+    {
+      "publisher": "Alaska Satellite Facility",
+      "title": "HyP3 InSAR product guide",
+      "date": "Accessed December 2026",
+      "url": "https://hyp3-docs.asf.alaska.edu/guides/insar_product_guide/",
+      "id": 4
+    },
+    {
+      "publisher": "NZ Transport Agency Waka Kotahi",
+      "title": "Kaikōura earthquake response",
+      "date": "Recovery project record",
+      "url": "https://www.nzta.govt.nz/projects/kaikoura-earthquake-response",
+      "id": 5
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Sentinel-1 facts and figures",
+      "date": "Accessed December 2026",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/facts-and-figures",
+      "id": 6
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Sentinel-1 single-look complex bursts",
+      "date": "Accessed December 2026",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/Sentinel-1%20SLC%20Burst.html",
+      "id": 7
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Open and free access to Copernicus Sentinel data",
+      "date": "Accessed December 2026",
+      "url": "https://dataspace.copernicus.eu/about",
+      "id": 8
+    },
+    {
+      "publisher": "European Space Agency",
+      "title": "Nepal earthquake deformation, Sentinel-1A interferogram",
+      "date": "2015",
+      "url": "https://commons.wikimedia.org/wiki/File:Nepal_earthquake_deformation_ESA339299.jpg",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "NISAR mission and validated data release",
+      "date": "2026",
+      "url": "https://science.nasa.gov/mission/nisar/",
+      "id": 10
+    },
+    {
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "Spaceborne Imaging Radar-C and X-band SAR",
+      "date": "1994 mission record",
+      "url": "https://www.jpl.nasa.gov/missions/spaceborne-imaging-radar-c-x-band-synthetic-aperture-radar-sir-c-x-sar/",
+      "id": 11
+    },
+    {
+      "publisher": "NASA",
+      "title": "FY 2026 budget technical supplement, NISAR lifecycle scope and partner contributions",
+      "date": "2025",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/05/fy-2026-budget-technical-supplement-002.pdf",
+      "id": 12
+    },
+    {
+      "publisher": "NASA",
+      "title": "SWOT launch service award and exclusions from mission scope",
+      "date": "2016",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-launch-services-for-global-surface-water-survey-mission/",
+      "id": 13
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "A road crossing the Ridgecrest rupture",
+      "alt": "Field teams examine a road displaced across the fault after the Ridgecrest earthquake.",
+      "caption": "California, July 6, 2019. The road offset provided a field measurement at a fault crossing after the magnitude 7.1 event.",
+      "source": "https://commons.wikimedia.org/wiki/File:July_5,_2019,_Ridgecrest_earthquake_road_offset.jpg",
+      "credit": "Ken Hudnut, USGS. Resized and converted to WebP.",
+      "rights": "Public domain (United States)",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:July_5,_2019,_Ridgecrest_earthquake_road_offset.jpg#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/ridgecrest-road-offset-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/ridgecrest-road-offset-960.webp",
+          "width": 960,
+          "height": 641
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Kathmandu seen on two radar passes",
+      "alt": "Coloured interferometric fringes show a spatial pattern of range change around Kathmandu.",
+      "caption": "Sentinel-1A imaged Kathmandu on April 17 and 29, 2015. The pair spans the April 25 earthquake. Each complete colour cycle represents one additional cycle of radar phase.",
+      "source": "https://commons.wikimedia.org/wiki/File:Nepal_earthquake_deformation_ESA339299.jpg",
+      "credit": "Contains Copernicus data (2015)/ESA/DLR Microwaves and Radar Institute/GFZ/e-GEOS/INGV–ESA SEOM INSARAP study. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/kathmandu-earthquake-fringes-480.webp",
+          "width": 480,
+          "height": 352
+        },
+        {
+          "src": "/images/atlas/kathmandu-earthquake-fringes-960.webp",
+          "width": 960,
+          "height": 704
+        }
+      ]
+    }
+  }
+}
