@@ -1,0 +1,292 @@
+{
+  "id": "atlas-043",
+  "title": "Mapping impermeable surfaces for stormwater investment",
+  "slug": "mapping-impermeable-surfaces-for-stormwater-investment",
+  "type": "Runoff modeling support",
+  "industry": "cities-construction",
+  "family": "Urban environment",
+  "tags": [
+    "stormwater",
+    "drainage"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-30",
+  "reviewed": "2026-12-30",
+  "orbits": [
+    "LEO"
+  ],
+  "technologies": [
+    "Multispectral imaging"
+  ],
+  "dek": "Two roofs can look identical from orbit. One drains to a sewer and the other to a garden. A stormwater utility can map both, then use drainage records and field checks to decide where a retention project merits a survey.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Municipal stormwater utility or its drainage engineering consultant."
+    },
+    {
+      "label": "Decision",
+      "value": "Which subcatchment deserves the next site survey or retention feasibility study?"
+    },
+    {
+      "label": "First purchase",
+      "value": "A catchment-level map with dates, uncertainty and a field-check list. Request a separate price for parcel delineation."
+    },
+    {
+      "label": "Critical distinction",
+      "value": "Sealed area describes what covers the ground. Connected impervious area describes where the rain goes. [1] [2]"
+    }
+  ],
+  "problem": [
+    "A car park draining into a street inlet can send water to a pipe quickly. An equally large roof draining onto a lawn can deliver a different volume and peak. To choose between two proposed retention sites, the utility needs the paved area, its drainage path and the receiving system’s response. [2]",
+    "Philadelphia Water Department uses aerial imagery, land records and GIS to determine impervious area for property charges. Berlin maps sealing at block level and separately identifies sites suitable for removing pavement. These are distinct purchasing scales. A satellite screening contract should specify the smallest decision unit before anyone orders imagery. [3] [4]"
+  ],
+  "workflow": [
+    {
+      "title": "Measure the surface",
+      "text": "Start with cloud-screened, geographically aligned observations from comparable seasons. An optical detector measures sunlight reflected in each band. Vegetation typically reflects strongly in near infrared relative to red. Pavement, roofing and bare soil can overlap spectrally. Fit a fractional cover estimate using labeled local examples, or start with a published sealing product. [1] [5] [6]"
+    },
+    {
+      "title": "Turn pixels into hectares",
+      "text": "Weight each pixel’s sealed fraction by its area inside the catchment. A 10 m square pixel at 60% contributes 60 square metres where it falls entirely inside. Add areas before dividing by catchment area. Retain the acquisition year, cloud gaps and reference sample error. [5]"
+    },
+    {
+      "title": "Follow the drains",
+      "text": "Overlay the surface estimates with terrain, inlets, pipe records and known disconnections. Trace uncertain roof outlets in the field. Route paved runoff to the outlet or across pervious ground in EPA SWMM, using local rainfall and infiltration assumptions. [2]"
+    },
+    {
+      "title": "Test the investment decision",
+      "text": "Compare measured outlet hydrographs with simulated volume and peak timing for storms withheld from calibration. Repeat with disputed connections both open and closed. If the first-choice retention site changes, send the survey crew to those connections first. [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload and calibration",
+      "text": "Landsat 9’s Operational Land Imager-2 is a calibrated reflective multispectral instrument. Its bands distinguish responses across materials, while individual moderate-resolution pixels often mix streets, roofs and trees. Monitor radiometric consistency between dates before interpreting a small surface change. [6] [7]"
+    },
+    {
+      "title": "Spacecraft to map",
+      "text": "A dedicated optical platform needs stable pointing, attitude and time records, power, thermal control, onboard storage and a downlink sized for the strip width and imaging cadence. Ground processing must calibrate detector counts, correct atmosphere and terrain, and register dates to the same street grid. Inspect residual offsets against surveyed landmarks. [6] [7]"
+    },
+    {
+      "title": "Ground truth and delivery",
+      "text": "Specify an equal-area raster or area-preserving calculation, catchment polygons, drainage links and versioned uncertainty fields. Require a field engineer to reconcile outlets and update model routing. A satellite cannot see pipes beneath a parking lot. [2] [3]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Operational mapping",
+      "geometry": "Repeated daylight passes over a city.",
+      "performance": "Landsat supplies a free moderate-resolution archive. European Copernicus sealing layers offer 10 m cells for regional screening. Cloud and shadows can remove usable observations. [5] [6]",
+      "decision": "Start here and buy finer aerial coverage for disputed blocks."
+    },
+    {
+      "orbit": "MEO",
+      "status": "Weak fit",
+      "geometry": "Greater slant range means a larger ground footprint for the same angular sampling.",
+      "performance": "Matching a LEO footprint calls for finer angular sampling, tighter pointing and sufficient light per sample. A longer view adds little to an annual inventory.",
+      "decision": "Require evidence of usable block-scale classification before considering this orbit."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Ancillary weather context",
+      "geometry": "A fixed longitude affords frequent views over one region.",
+      "performance": "Even a frequent image cannot separate surfaces smaller than its footprint. Oblique viewing and shadows further complicate urban interpretation.",
+      "decision": "Use local rainfall data for event forcing and LEO or aerial observations for the cover map. [2] [5]"
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy existing data and analysis",
+      "headline": "US$0 for Landsat archive data",
+      "unit": "No paid scene minimum. Example covers three catchments.",
+      "detail": "December 2026 planning budget: 20 GIS hours at US$90 plus eight drainage-engineer hours at US$125 totals US$2,800. Assumed rates cover desktop screening and review. Field visits, gauges, licensed aerial imagery, tax and design are extra. Request written scene minimums and reuse terms for commercial imagery. [6]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Hosting price requires a proposal",
+      "unit": "One instrument, agreed host lifetime and delivery rights.",
+      "detail": "DESIS on the ISS demonstrates hosted land imaging. No applicable host tariff or minimum order is given in its mission description. NASA’s 2015 US$19.3 million estimated OLI-2 letter contract is instrument-development context only. Request host integration, vibration testing, downlink, calibration, tasking and operations as separate lines. [7] [8]"
+    },
+    {
+      "model": "Own a dedicated satellite",
+      "headline": "US$153.8 million historical launch benchmark",
+      "unit": "One Landsat 9 launch procurement, 2017 US dollars.",
+      "detail": "NASA’s figure covers the launch service and associated mission-related costs. A dedicated system also needs payload, spacecraft, integration, ground processing, operations and disposal. No all-in price or order minimum for a city-scale mission is documented here. Compare lifetime cost per independently validated catchment update. [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 39.95,
+      "longitude": -75.16,
+      "reason": "Philadelphia Water Department documents parcel-specific measurements for stormwater charges. A catchment screening layer could guide surveys, while billing decisions require the department’s finer property evidence. [3]"
+    },
+    {
+      "country": "Germany",
+      "iso": "DE",
+      "latitude": 52.52,
+      "longitude": 13.4,
+      "reason": "Berlin’s Environmental Atlas reports sealing and identifies candidate sites for de-sealing with borough expertise. A consultant could compare the regional satellite layer against these local records before proposing a site visit. [4] [5]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "USGS and NASA",
+      "status": "Operational archive and derived products",
+      "text": "Annual NLCD fractional impervious surface estimates the share of each pixel covered by artificial material. Vegetated portions of developed land can contribute runoff too. Use the product definition when interpreting the percentage. [1] [6]"
+    },
+    {
+      "name": "Copernicus Land Monitoring Service",
+      "status": "Published European product",
+      "text": "The 2024 Imperviousness Density product reports 0–100% sealing at 10 m and 100 m for Europe from Sentinel-2 data. Select the 10 m layer for local screening and retain its reference year. [5]"
+    },
+    {
+      "name": "DLR and Teledyne Brown Engineering",
+      "status": "Flight-proven hosted instrument",
+      "text": "DESIS acquired hyperspectral imagery from the MUSES platform on the ISS starting in 2018. The documented 30 m ground sampling illustrates that more spectral channels need not resolve a narrow driveway. [8]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "What lies under a tree?",
+      "text": "Tree crowns, deep shadow and mixed pixels obscure asphalt. Include shaded streets and gravel yards in the independent validation sample. Report cover bias separately for residential and industrial blocks. [1] [5]"
+    },
+    {
+      "title": "A surface change can be too small to act on",
+      "text": "A shifted image boundary can mimic new paving. Inspect change against local aerial imagery from the appropriate year. Where only one or two mixed pixels drive a proposed survey, label the result uncertain. [3] [5]"
+    },
+    {
+      "title": "Separate volume from peak flow",
+      "text": "Ten millimetres of rain on one hectare supplies 100 cubic metres before losses. Pipe capacity, storage, infiltration and timing determine what reaches the outlet and when. Use observations to check both the volume and the peak. [2]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Choose three contrasting catchments",
+      "text": "Select a dense commercial area, a shaded residential area and a redeveloping block with mapped outlets and rainfall and flow records. Freeze the survey date. Build a baseline from the utility’s existing land-cover and drainage assumptions."
+    },
+    {
+      "title": "Test the uncertainty that changes the ranking",
+      "text": "Sample disputed roofs, gravel and tree-covered pavement. Have a second interpreter label a withheld set against dated aerial imagery. Compare sealed-area error in hectares and replay independent storms with and without the updated connections. [2] [3]"
+    },
+    {
+      "title": "Agree on a purchase trigger",
+      "text": "Deliver a ranked survey list with a map of uncertain outlets. Buy finer coverage only if resolving those locations could change the first investment choice and the avoided survey or design cost exceeds the quoted price. If both scenarios pick the same site, proceed to a field visit."
+    }
+  ],
+  "conclusion": [
+    "Ask for the area that is sealed, the share that drains to each outlet and the observations supporting both. A consultant who can show which uncertain connection changes the project ranking gives the utility a concrete place to spend its next survey dollar."
+  ],
+  "sources": [
+    {
+      "publisher": "MRLC Consortium",
+      "title": "Annual NLCD fractional impervious surface",
+      "date": "Product reference",
+      "url": "https://www.mrlc.gov/data/type/fractional-impervious-surface",
+      "id": 1
+    },
+    {
+      "publisher": "US EPA",
+      "title": "Storm Water Management Model reference manual, volume I: Hydrology",
+      "date": "2016",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100NYRA.TXT",
+      "id": 2
+    },
+    {
+      "publisher": "Philadelphia Water Department",
+      "title": "Stormwater Credits and Appeals Manual",
+      "date": "Accessed December 2026",
+      "url": "https://water.phila.gov/wp-content/uploads/files/stormwater-credits-appeals-manual.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "Berlin Environmental Atlas",
+      "title": "Potential for removal of impervious soil coverage",
+      "date": "Accessed December 2026",
+      "url": "https://www.berlin.de/umweltatlas/en/soil/removal-of-impervious-soil-coverage/",
+      "id": 4
+    },
+    {
+      "publisher": "Copernicus Land Monitoring Service",
+      "title": "Imperviousness Density 2024, Europe",
+      "date": "2024 reference year",
+      "url": "https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness/imperviousness-density-2024",
+      "id": 5
+    },
+    {
+      "publisher": "NASA",
+      "title": "Landsat data products and access",
+      "date": "Mission reference",
+      "url": "https://science.nasa.gov/mission/landsat/data-overview/",
+      "id": 6
+    },
+    {
+      "publisher": "NASA",
+      "title": "Letter contract for Landsat 9 Imager-2",
+      "date": "2015",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-letter-contract-for-landsat-9-imager-2/",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "Commercial Satellite Data Acquisition: Teledyne Brown Engineering",
+      "date": "Mission reference",
+      "url": "https://science.nasa.gov/earth-science/csda/vendor-teledyne-brown-engineering/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for Landsat 9",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Suburban development in Las Vegas",
+      "alt": "Aerial photograph of rows of houses and streets in a Las Vegas neighborhood.",
+      "caption": "Las Vegas, April 2014. The roofs and streets are visible from above. Where each downspout discharges requires a closer look.",
+      "credit": "Marek Ślusarczyk. Resized and converted to WebP.",
+      "rights": "CC BY 3.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:05_Suburban_homes_in_Las_Vegas_-_American_suburbia_aerial_view.jpg",
+      "files": [
+        {
+          "width": 480,
+          "height": 320,
+          "src": "/images/atlas/las-vegas-suburbs-480.webp"
+        },
+        {
+          "width": 960,
+          "height": 640,
+          "src": "/images/atlas/las-vegas-suburbs-960.webp"
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Terminal 3 at Beijing Capital International Airport",
+      "alt": "Satellite image of the branching roof of Terminal 3 and its surrounding apron at Beijing Capital International Airport.",
+      "caption": "A 2014 Planet image of Beijing Capital International Airport shows the terminal roof and adjoining apron. A drainage plan is needed to establish whether they discharge to the same outlet.",
+      "source": "https://commons.wikimedia.org/wiki/File:Airport,_Beijing_China_-_Planet_Labs_satellite_image.jpg",
+      "credit": "Planet Labs Inc. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "files": [
+        {
+          "src": "/images/atlas/beijing-capital-terminal-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "/images/atlas/beijing-capital-terminal-900.webp",
+          "width": 900,
+          "height": 675
+        }
+      ]
+    }
+  }
+}
