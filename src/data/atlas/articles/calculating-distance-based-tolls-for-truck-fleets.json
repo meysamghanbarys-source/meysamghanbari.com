@@ -1,0 +1,293 @@
+{
+  "id": "atlas-044",
+  "title": "Calculating distance-based tolls for truck fleets",
+  "slug": "calculating-distance-based-tolls-for-truck-fleets",
+  "type": "Commercial positioning",
+  "industry": "transportation-logistics",
+  "family": "Road and rail operations",
+  "tags": [
+    "road charging",
+    "freight fleets"
+  ],
+  "scope": "civilian",
+  "published": "2026-12-31",
+  "reviewed": "2026-12-31",
+  "orbits": [
+    "MEO"
+  ],
+  "technologies": [
+    "GNSS positioning",
+    "Map matching"
+  ],
+  "dek": "A truck leaves the motorway and follows a parallel service road. Its odometer keeps counting. Should the toll meter? For a fleet, the useful deliverable is a statement that explains which road sections were charged, at which rate, for which vehicle.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "A haulage fleet’s transport manager and accounts team, or a road-charging operator evaluating an onboard service."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose a provider and vehicle unit accepted in the operating territory. Test whether the fleet can reconcile journeys to charges. [1] [2]"
+    },
+    {
+      "label": "First purchase",
+      "value": "One supported onboard unit per participating truck, plus access to journey and invoice records. Confirm the return conditions before scaling. [2] [3]"
+    },
+    {
+      "label": "Acceptance test",
+      "value": "A reviewer can trace a disputed charge to a road section, the applicable tariff and the vehicle configuration in force for that trip."
+    }
+  ],
+  "problem": [
+    "A kilometre on a paid motorway and a kilometre on a nearby local road can look almost identical in a coarse vehicle track. Summing the straight-line distances between fixes can cut across junctions and miss bends. Charging needs a dated road network and a record of the sections traversed. Germany’s Toll Collect describes how the onboard unit transmits position records to its processing centre. [1] [4]",
+    "Keep the toll operator’s statement as the billing record and use fleet telematics as an independent check. Ask whether a disputed total reflects the route, the vehicle class or the rate in effect on the trip date. Satellic’s payment guide explains how the vehicle documents affect classification. [3]"
+  ],
+  "workflow": [
+    {
+      "title": "Receive time and orbit data",
+      "text": "A satellite broadcasts a coded radio signal and navigation data. The truck receiver compares the received code with a local replica to estimate travel time. Multiplying travel time by the speed of light gives a pseudorange containing clock and propagation errors. Four suitably placed satellites allow the receiver to estimate three position coordinates and its clock offset. [5]"
+    },
+    {
+      "title": "Associate the track with a road",
+      "text": "Retain timestamps and quality flags. For an independent audit, compare candidate road sections using heading, plausible travel time and road connectivity. Check a sequence of fixes across an interchange before assigning the exit. A reflected signal can move an apparent fix to the parallel road. [4] [5]"
+    },
+    {
+      "title": "Apply the scheme’s charging rules",
+      "text": "For each matched section, look up its chargeable length and effective tariff for the vehicle and date. Sum length multiplied by rate across sections. For an illustrative 12 km section at an assumed US$0.25/km, the check amount is US$3.00. Preserve section IDs and rounding rules so accounts staff can reproduce the total. [1] [3]"
+    },
+    {
+      "title": "Reconcile the statement",
+      "text": "Join the operator’s trip record to vehicle, date and route. Compare kilometres first and currency second. Split errors into wrong section, stale class, missing journey and tariff mismatch. Carry an unresolved segment forward for manual review. [1] [3]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Navigation payload",
+      "text": "Galileo’s MEO spacecraft distribute a time reference and predicted orbit in their radio broadcasts. Stable onboard clocks, signal generation and an Earth-facing navigation antenna let many receivers use the same transmission. Ground stations monitor orbit and clock offsets and upload updates. The spacecraft receives no truck identity from this positioning measurement. [5] [6]"
+    },
+    {
+      "title": "Vehicle installation",
+      "text": "The onboard unit needs power, a suitable antenna view, an assigned vehicle and a communications link. Toll Collect describes model-dependent GPS and Galileo reception and transmission to its data centre over cellular service. Its service partners install LTE-capable units. Confirm the approved installation and replacement arrangements for the vehicle type. [1] [4]"
+    },
+    {
+      "title": "Processing and custody",
+      "text": "Keep the road-network version, effective tariff, vehicle class and transaction identifier together. Agree access controls, retention and permitted exports with the provider. Test that delayed cellular delivery preserves journey order and that replayed records do not duplicate charges. [4]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "MEO",
+      "status": "Operational positioning",
+      "geometry": "Galileo spacecraft orbit at about 23,222 km in three planes. [6]",
+      "performance": "Several satellites across the sky provide different lines of sight. Bridges, tunnels and buildings can still interrupt or reflect signals. [5]",
+      "decision": "Use approved GNSS equipment and test the difficult route segments."
+    },
+    {
+      "orbit": "LEO",
+      "status": "Augmentation under evaluation",
+      "geometry": "Lower orbits have smaller individual footprints and faster-moving lines of sight.",
+      "performance": "ESA’s Celeste programme assesses how LEO can complement existing navigation services. A fleet would need compatible receiving equipment and demonstrated service coverage. [5]",
+      "decision": "Give a proposed LEO service a separate trial only if it changes invoice reconciliation."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional augmentation",
+      "geometry": "An EGNOS transponder relays a ground-generated message from a fixed direction in the sky. [7]",
+      "performance": "Corrections and integrity information supplement navigation signals. One relay alone cannot provide four independent ranging directions or establish which ramp a truck used. [5] [7]",
+      "decision": "Check receiver support and regional availability before assigning value to augmentation."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy positioning and a toll service",
+      "headline": "US$0 direct civil GPS signal fee",
+      "unit": "One onboard unit per participating truck. Road charges accrue separately.",
+      "detail": "December 2026 planning example for ten trucks: 16 analyst hours at US$90 plus four workshop hours at US$100 totals US$1,840 for setup review and reconciliation. Add tolls, installation materials, subscriptions, deposits, taxes and downtime. Satellic specifies a refundable €135 per unit subject to return condition, or €1,350 tied up for ten. [3] [8]"
+    },
+    {
+      "model": "Host a navigation payload",
+      "headline": "Host integration and carriage require a quote",
+      "unit": "One transponder plus a contracted service term and region.",
+      "detail": "EGNOS demonstrates hosting on communications satellites. Request separate USD prices for payload manufacture, qualification, host power and antenna accommodation, uplink, monitoring, service continuity and end-of-life obligations. The cited architecture publishes no applicable host price or minimum term. Hosting does not supply an approved road map or billing service. [7]"
+    },
+    {
+      "model": "Commission dedicated spacecraft",
+      "headline": "€1.47 billion design-and-build precedent",
+      "unit": "Two contracts for a batch of 12 Galileo Second Generation satellites, signed in 2021.",
+      "detail": "At an explicitly assumed planning exchange rate of US$1.10/€, the historical award scales to about US$1.62 billion. This conversion is illustrative. The award is for spacecraft design and build. It gives no fleet-scale quote, launch price or total operating cost. Launch, ground control, network monitoring, replacement and receiver deployment need separate budgets. A single spacecraft cannot independently locate a truck. [5] [9]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Germany",
+      "iso": "DE",
+      "latitude": 52.52,
+      "longitude": 13.4,
+      "reason": "Toll Collect operates automatic truck toll collection using onboard positioning and cellular reporting. A German road haulier can test motorway exits and compare the resulting sections with the operator’s records. [1] [4]"
+    },
+    {
+      "country": "Belgium",
+      "iso": "BE",
+      "latitude": 50.85,
+      "longitude": 4.35,
+      "reason": "Viapass directs fleets to designated service providers and requires activation before entering Belgium. Its national provider Satellic distributes units at service points. Compare supported countries, activation and deposit exposure before equipping a cross-border fleet. [2] [3]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Toll Collect",
+      "status": "Operating German collection service",
+      "text": "Its onboard option supports automatic log-on. A fleet can use the documented service-partner route to install a compatible unit. [1]"
+    },
+    {
+      "name": "Viapass and Satellic",
+      "status": "Operating Belgian scheme and national service provider",
+      "text": "Viapass identifies designated providers. Satellic documents unit payment, deposits and return conditions. A supplier’s geographic coverage and exportable records belong in the bid comparison. [2] [3]"
+    },
+    {
+      "name": "Galileo and EGNOS",
+      "status": "Deployed civil space infrastructure",
+      "text": "Galileo provides navigation signals from MEO. EGNOS uses hosted GEO transponders to distribute augmentation. Neither service supplies the authority’s vehicle class or road-section tariff. [6] [7]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A good fix can still give the wrong invoice",
+      "text": "A parallel road can be closer than the intended road to a noisy fix. Compare full route continuity, dated roadworks and operator transactions before disputing a charge. [4] [5]"
+    },
+    {
+      "title": "Signal loss and data delay are different",
+      "text": "A tunnel may interrupt ranging. A cellular outage may delay delivery of records already collected. Verify provider procedures for each and record exceptions without inventing fixes or silently filling a missing journey. [1] [4]"
+    },
+    {
+      "title": "Protect the driver’s journey history",
+      "text": "Give accounts staff the fields needed for a charge dispute. Define who can inspect detailed trajectories and when those records expire. Keep test exports confined to the participating fleet."
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay one billing cycle",
+      "text": "Proposed scope: ten trucks, one provider and one invoice cycle. Select ordinary journeys plus repeated interchanges, parallel roads and a tunnel. Obtain the correct vehicle documents, provider statements, depot departure records and authorized trip logs. [1] [3]"
+    },
+    {
+      "title": "Reproduce costs in the billing currency",
+      "text": "Count missing and duplicate trips. Record absolute section-distance error, currency difference per invoice and reviewer minutes per exception. Examine offsetting overcharges and undercharges separately. Have a second reviewer check disputed sections against signed route or dispatch records."
+    },
+    {
+      "title": "Make a fleet buying decision",
+      "text": "Before signing, request a sample statement and a worked dispute. Agree the maximum unresolved amount and staff time the fleet can tolerate. Expand only when a reviewer can explain class changes, inconsistent routes and data gaps within the dispute window."
+    }
+  ],
+  "conclusion": [
+    "Ask the supplier to reproduce one disputed journey, including the section lengths, vehicle class and tariff date. That demonstration reveals what the fleet will actually receive for its hardware, deposits and service fees."
+  ],
+  "sources": [
+    {
+      "publisher": "Toll Collect",
+      "title": "Automatic log-on with the onboard unit",
+      "date": "Operator guidance",
+      "url": "https://www.toll-collect.de/en/toll_collect/fahren/einbuchung/automatisch_einbuchen_mit_der_on_board_unit/Einbuchung.html",
+      "id": 1
+    },
+    {
+      "publisher": "Viapass",
+      "title": "Getting an onboard unit and paying the kilometre charge",
+      "date": "Scheme guidance",
+      "url": "https://www.viapass.be/en/how",
+      "id": 2
+    },
+    {
+      "publisher": "Satellic",
+      "title": "Payment guide, including the OBU deposit and refund conditions",
+      "date": "March 2026",
+      "url": "https://www.satellic.be/sites/default/files/202603_MarCom_Manual_CFS_Payment-Guide-Full_EN.pdf",
+      "id": 3
+    },
+    {
+      "publisher": "Toll Collect",
+      "title": "How truck toll collection works in Germany",
+      "date": "Operator technical overview",
+      "url": "https://company.toll-collect.de/de/produkte-loesungen/mautsystem-erhebung/lkw-mautsystem/",
+      "id": 4
+    },
+    {
+      "publisher": "ESA",
+      "title": "How satellite navigation works",
+      "date": "Technical overview",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/how-satellite-navigation-works",
+      "id": 5
+    },
+    {
+      "publisher": "ESA",
+      "title": "What is Galileo?",
+      "date": "Mission overview",
+      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/navigation/galileo/what-is-galileo",
+      "id": 6
+    },
+    {
+      "publisher": "ESA",
+      "title": "EGNOS architecture and geostationary transponders",
+      "date": "Architecture reference",
+      "url": "https://gssc.esa.int/navipedia/index.php?title=EGNOS_Architecture",
+      "id": 7
+    },
+    {
+      "publisher": "GPS.gov",
+      "title": "Policies and documentation on civil GPS access",
+      "date": "Policy reference",
+      "url": "https://www.gps.gov/policies-and-documentation",
+      "id": 8
+    },
+    {
+      "publisher": "ESA",
+      "title": "Contracts for the new generation of Galileo",
+      "date": "2021",
+      "url": "https://www.esa.int/articles/esa-signs-contract-for-new-generation-of-galileo",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Onboard unit for German truck toll collection",
+      "alt": "Front panel of a German truck toll unit with display and driver controls.",
+      "caption": "An onboard unit photographed in 2008. It illustrates the driver interface used in German truck tolling. Current installation options are listed by Toll Collect.",
+      "source": "https://commons.wikimedia.org/wiki/File:On-Board-Unit_(Mautsystem).JPG",
+      "credit": "Elkawe. Resized and converted to WebP.",
+      "rights": "Released into the public domain by the photographer",
+      "rightsUrl": "https://commons.wikimedia.org/wiki/File:On-Board-Unit_(Mautsystem).JPG#Licensing",
+      "files": [
+        {
+          "src": "/images/atlas/truck-toll-unit-480.webp",
+          "width": 480,
+          "height": 175
+        },
+        {
+          "src": "/images/atlas/truck-toll-unit-900.webp",
+          "width": 900,
+          "height": 328
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Galileo spacecraft after thermal vacuum testing",
+      "alt": "Galileo navigation spacecraft being removed from a thermal vacuum test chamber.",
+      "caption": "A Galileo spacecraft after thermal vacuum testing. Its payload broadcasts a common time reference that receivers can use across many vehicles.",
+      "source": "https://commons.wikimedia.org/wiki/File:Galileo_vacuum_test_ESA383192.jpg",
+      "credit": "ESA–G. Porter. Resized and converted to WebP.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "files": [
+        {
+          "src": "/images/atlas/galileo-vacuum-test-480.webp",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "src": "/images/atlas/galileo-vacuum-test-900.webp",
+          "width": 900,
+          "height": 599
+        }
+      ]
+    }
+  }
+}
