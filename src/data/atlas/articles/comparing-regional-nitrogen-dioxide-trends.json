@@ -1,0 +1,293 @@
+{
+  "id": "atlas-045",
+  "title": "Comparing regional nitrogen dioxide trends",
+  "slug": "comparing-regional-nitrogen-dioxide-trends",
+  "type": "Atmospheric trend analysis",
+  "industry": "environment-climate",
+  "family": "Emissions and air quality",
+  "tags": [
+    "air quality",
+    "urban emissions"
+  ],
+  "scope": "civilian",
+  "published": "2027-01-01",
+  "reviewed": "2027-01-01",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Atmospheric spectroscopy"
+  ],
+  "dek": "A port introduces cleaner engines and the satellite map looks paler the following spring. Did the air change, or did the satellite see more windy afternoons? An air-quality team can test which explanation fits before commissioning a field campaign.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "An air-quality authority, a port environmental manager or a consultancy evaluating a regional clean-air programme."
+    },
+    {
+      "label": "Decision",
+      "value": "Choose where a change warrants a monitor, an emissions inventory review or a closer study of traffic and industrial activity."
+    },
+    {
+      "label": "Measurement",
+      "value": "Nitrogen dioxide (NO₂) integrated through the troposphere above each footprint, reported as an amount per unit area. [1]"
+    },
+    {
+      "label": "First purchase",
+      "value": "A reproducible regional comparison with a coverage map, uncertainty range and matched ground observations."
+    }
+  ],
+  "problem": [
+    "Traffic, shipping and industry can contribute to the same regional enhancement. Wind can carry that enhancement past a monitor or across the boundary of a study area. A satellite provides the spatial context for a monitor’s local record. The surface instrument samples air at its inlet, while a satellite column includes gas well above it. [1] [2]",
+    "The US Environmental Protection Agency and state partners in Connecticut, New York and New Jersey used ground and ship observations around Long Island Sound to validate early TEMPO measurements. That campaign gives a buyer a practical model for checking a coastal signal where land and water meet. [2]"
+  ],
+  "workflow": [
+    {
+      "title": "Retrieve the column",
+      "text": "An imaging spectrometer separates reflected sunlight into wavelengths. NO₂ absorbs a characteristic pattern in the visible spectrum. Fit that pattern against a solar reference to estimate the amount along the light path. Separate the stratospheric contribution and divide the tropospheric slant column by an air-mass factor to estimate the vertical column. The factor depends on cloud, geometry, surface reflectance and the assumed vertical profile. [1]"
+    },
+    {
+      "title": "Match the observations",
+      "text": "Choose the same geographic polygons, months, weekdays and local hours before comparing years. Apply the quality and cloud screening for the exact product release. Intersect valid footprints with each polygon and area-weight them. Save observation counts and accepted area for every day. A grid cell can be smaller than the sensor footprint. [1] [3]"
+    },
+    {
+      "title": "Estimate the change",
+      "text": "Compare regional means on matched days or within similar wind, season and temperature groups. Report the absolute difference in one common unit and the percentage relative to an explicitly stated baseline. Resample whole days or multi-day blocks to quantify sampling uncertainty. Repeat after removing poorly sampled areas and changing the cloud filter."
+    },
+    {
+      "title": "Investigate the cause",
+      "text": "Check column measurements with an independent ground-based spectrometer where available. Compare surface monitor time series at matching hours separately. Use wind direction, traffic counts, port calls and operating records to test possible drivers. If the sign changes across plausible filters, investigate coverage before recommending an intervention. [2] [4]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Payload",
+      "text": "Sentinel-5 Precursor carries TROPOMI, an imaging absorption spectrometer. Its visible measurements support the NO₂ retrieval. A comparable instrument needs calibrated wavelength and radiance response, low stray light and accurate geolocation to separate weak absorption from broadband brightness changes. [1] [5]"
+    },
+    {
+      "title": "Spacecraft and data path",
+      "text": "The spacecraft must hold the line of sight stable, time-tag each exposure and record viewing geometry. A scanning GEO payload also needs a repeatable scan and registration across hours. Buffer and downlink spectra and calibration observations. Ground processors convert calibrated radiances to geolocated Level 2 columns, quality flags and uncertainties, then aggregate accepted observations for the buyer. [1] [3]"
+    },
+    {
+      "title": "Ground network",
+      "text": "Record station coordinates, measurement height, local time and instrument type. Compare a ground spectrometer with the overlying satellite footprint and use regulatory surface monitors to check near-ground behaviour. Coastal sites also need wind records to separate sea-breeze transport from a change in local sources. [2]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Demonstrated regional trend archive",
+      "geometry": "A polar-orbiting platform samples successive swaths at broadly comparable local times.",
+      "performance": "TROPOMI has measured NO₂ from Sentinel-5P since its 2017 launch. An afternoon sample can miss the morning commute and a cloudy overpass can remove an entire day. [1] [4]",
+      "decision": "Use matched seasons and overpass hours for multi-year comparisons."
+    },
+    {
+      "orbit": "MEO",
+      "status": "No demonstrated product identified for this pilot",
+      "geometry": "Greater range than LEO, with a moving view of the region.",
+      "performance": "For the same angular sample, ground footprints grow with range. Recovering urban detail requires finer angular sampling and enough photons per spectral bin. Repeat coverage depends on the constellation.",
+      "decision": "Request independently validated urban columns and actual revisit records before considering a proposal."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Demonstrated daytime observations",
+      "geometry": "TEMPO scans its North American field of regard from a geostationary host.",
+      "performance": "Repeated daylight scans reveal changes within the day. A region observed later in the scan has a different measurement time. Cloud and long viewing paths near the field edge still matter. [2] [3]",
+      "decision": "Use this geometry when the buying decision depends on hourly variation within the covered territory."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy existing data and analysis",
+      "headline": "US$0 Copernicus data access",
+      "unit": "No paid scene minimum. One region and one reference region for the example.",
+      "detail": "January 2027 desktop budget: 24 analyst hours at an assumed US$90 plus eight atmospheric-scientist hours at US$125 totals US$3,160. Includes collocation, screening and interpretation. Compute, tax, new monitors, site visits and recurring reporting are extra. Require a separate quote for ongoing analysis. [1] [6]"
+    },
+    {
+      "model": "Host an instrument",
+      "headline": "Historical instrument ceiling of US$90 million",
+      "unit": "NASA TEMPO selection, 2012, for one science instrument.",
+      "detail": "NASA’s selection announcement set a ceiling for instrument development. It gives no market tariff for hosting. TEMPO flew on the commercial Intelsat 40e platform. Ask for instrument, accommodation, calibration access, downlink and operations as separate prices. The selection ceiling is neither a host fee nor an all-in mission cost. [7] [8]"
+    },
+    {
+      "model": "Buy a dedicated spacecraft",
+      "headline": "€45.5 million satellite-system contract",
+      "unit": "One Sentinel-5P prime contract announced in 2011.",
+      "detail": "At an assumed US$1.10 per euro this is about US$50.1 million, a scope illustration in nominal dollars. ESA describes platform delivery and integration. A new mission needs separate costing for its spectrometer, launch, ground processing, validation, operations and disposal. No applicable launch-only or turnkey quote is established by this award. [5]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "United States",
+      "iso": "US",
+      "latitude": 41.05,
+      "longitude": -73.1,
+      "reason": "The Long Island Sound campaign brought together EPA and state partners to investigate coastal air quality. A Connecticut agency or its contractor could test a corridor comparison against those types of ground observations. [2]"
+    },
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "latitude": 52.1,
+      "longitude": 5.18,
+      "reason": "KNMI documents TROPOMI retrieval development and uses of NO₂ measurements to study Dutch nitrogen issues. A regional consultant can start with the same archive and request local traffic and monitoring records to interpret an observed change. [4]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-5P / KNMI",
+      "status": "Established LEO data product",
+      "text": "The operational retrieval separates tropospheric and stratospheric columns. KNMI’s ongoing work on photon transport and atmospheric profiles illustrates why the processing version belongs in every trend report. [1] [4]"
+    },
+    {
+      "name": "NASA and Smithsonian TEMPO",
+      "status": "Flown hosted GEO spectrometer",
+      "text": "First observations were validated in the 2023 field campaign. NASA publishes processed daytime North American observations. Use native-footprint Level 2 data for detailed collocation or inspect the gridding assumptions in a Level 3 product. [2] [3]"
+    },
+    {
+      "name": "NASA Aura / OMI",
+      "status": "Historical multi-year comparison",
+      "text": "NASA’s published eastern US visualisation uses OMI observations from 2015 through 2023. Use it as a documented example of regional comparison. Cross-calibrate instruments over common dates before combining their time series. [9]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Clear days can bias the comparison",
+      "text": "Compare the distributions of wind, season and sampling time among retained days. Report both an all-valid result and a common-sample result. More frequent scans give additional opportunities, but persistent cloud can hide an entire episode. [1] [3]"
+    },
+    {
+      "title": "A column cannot by itself establish surface exposure",
+      "text": "The vertical distribution of NO₂ changes the retrieval sensitivity. Two columns of the same size can accompany different surface concentrations. A regulatory or exposure claim needs near-surface measurements or a separately validated model. [1] [2]"
+    },
+    {
+      "title": "Attribution needs independent evidence",
+      "text": "A decline over one district may follow cleaner engines, displaced activity, changing weather or a processing update. Check a comparison region, source activity and sensitivity to the retrieval version before assigning a cause. [2] [4]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Freeze the question",
+      "text": "Choose one port corridor and one comparable coastal corridor. Select two comparable seasons before and after a dated fleet change, or several years on each side if available. Write down a minimum useful change and the survey decision it would affect."
+    },
+    {
+      "title": "Replay the archive",
+      "text": "Deliver date-matched column maps, wind-stratified differences, valid-day counts and withheld monitor comparisons. Report the fraction of days lost to cloud and the fraction of each polygon sampled. Test whether apparent differences persist on weekdays and weekends separately. [1] [2]"
+    },
+    {
+      "title": "Decide what to fund",
+      "text": "Commission a short ground campaign where the difference is repeatable, exceeds the buyer’s predefined threshold and is corroborated by activity records. Where surface and column records disagree, investigate vertical mixing or station representativeness before assigning an emissions change. [2]"
+    }
+  ],
+  "conclusion": [
+    "Ask the analyst to show which days entered the comparison and whether the conclusion survives when weather and sampling time are matched. A regional change that passes those checks gives the buyer a defensible place to investigate."
+  ],
+  "sources": [
+    {
+      "publisher": "TROPOMI",
+      "title": "Nitrogen dioxide Level 2 retrieval",
+      "date": "Product reference",
+      "url": "https://www.tropomi.eu/data-products/nitrogen-dioxide",
+      "id": 1
+    },
+    {
+      "publisher": "US EPA",
+      "title": "Collaboration to validate satellite air quality measurements",
+      "date": "2023 field campaign",
+      "url": "https://www.epa.gov/air-research/epa-collaboration-validate-satellite-air-quality-measurements",
+      "id": 2
+    },
+    {
+      "publisher": "NASA Earthdata",
+      "title": "TEMPO nitrogen dioxide product catalogue",
+      "date": "Archive reference",
+      "url": "https://search.earthdata.nasa.gov/search?q=TEMPO+NO2+PROVISIONAL",
+      "id": 3
+    },
+    {
+      "publisher": "KNMI",
+      "title": "Next Generation TROPOMI NO₂",
+      "date": "Project description",
+      "url": "https://www.knmi.nl/research/satellite-observations/projects/next-generation-tropomi-no2-no2next-mso-project",
+      "id": 4
+    },
+    {
+      "publisher": "ESA",
+      "title": "Prime contract for the Sentinel-5 Precursor satellite system",
+      "date": "December 2011",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/esa-selects-astrium-to-build-sentinel-5-precursor-satellite",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Open and free access to Earth observation data",
+      "date": "Access terms",
+      "url": "https://dataspace.copernicus.eu/about",
+      "id": 6
+    },
+    {
+      "publisher": "NASA",
+      "title": "Earth Venture Instrument selection announcement",
+      "date": "2012",
+      "url": "https://essp.larc.nasa.gov/EV-I/index.html",
+      "id": 7
+    },
+    {
+      "publisher": "NASA",
+      "title": "Host and launch provider for TEMPO",
+      "date": "Mission procurement",
+      "url": "https://www.nasa.gov/centers-and-facilities/langley/launch-provider-named-for-nasa-air-pollution-sensor/",
+      "id": 8
+    },
+    {
+      "publisher": "NASA Scientific Visualization Studio",
+      "title": "Tropospheric NO₂ column over the eastern United States, 2015–2023",
+      "date": "OMI data visualisation",
+      "url": "https://science.nasa.gov/svs/tropspheric-no2-column-over-eastern-united-states-2015-2023/",
+      "id": 9
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Refrigerated containers at the port of Leixões",
+      "alt": "Refrigerated containers at the port of Leixões. White containers sit on truck chassis near a warehouse.",
+      "caption": "The port of Leixões, Portugal. A port district brings ships, road traffic and cargo handling into the same satellite footprint. The photograph documents the setting.",
+      "credit": "TrainLearnGrow. Resized and converted to WebP.",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Reefer_on_container_chassis.jpg",
+      "files": [
+        {
+          "src": "/images/atlas/reefer-port-chassis-480.webp",
+          "width": 480,
+          "height": 359
+        },
+        {
+          "src": "/images/atlas/reefer-port-chassis-900.webp",
+          "width": 900,
+          "height": 673
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Spring nitrogen dioxide columns in the northeastern United States",
+      "alt": "OMI map for March 20 to May 20, 2015, showing elevated nitrogen dioxide columns around New York City and adjoining urban corridors.",
+      "caption": "Aura’s Ozone Monitoring Instrument, 20 March to 20 May 2015. Colours show the tropospheric column in molecules per square centimetre. This frame from NASA’s multi-year series shows the spatial pattern for one spring.",
+      "source": "https://science.nasa.gov/svs/tropspheric-no2-column-over-eastern-united-states-2015-2023/",
+      "rights": "NASA informational reuse guidelines",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "credit": "NASA Scientific Visualization Studio. Trent L. Schindler, Bryan Duncan and Lok Lamsal. Blue Marble background by Reto Stockli, NASA/GSFC. Resized and converted to WebP.",
+      "files": [
+        {
+          "src": "/images/atlas/omi-northeast-no2-480.webp",
+          "width": 480,
+          "height": 270
+        },
+        {
+          "src": "/images/atlas/omi-northeast-no2-960.webp",
+          "width": 960,
+          "height": 540
+        }
+      ]
+    }
+  }
+}
