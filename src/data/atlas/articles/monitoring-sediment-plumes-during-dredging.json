@@ -1,0 +1,313 @@
+{
+  "id": "atlas-046",
+  "title": "Monitoring sediment plumes during dredging",
+  "slug": "monitoring-sediment-plumes-during-dredging",
+  "type": "Compliance screening",
+  "industry": "maritime-coastal",
+  "family": "Coastal engineering",
+  "tags": [
+    "dredging",
+    "turbidity"
+  ],
+  "scope": "civilian",
+  "published": "2027-01-02",
+  "reviewed": "2027-01-02",
+  "orbits": [
+    "LEO",
+    "GEO"
+  ],
+  "technologies": [
+    "Ocean colour",
+    "Multispectral imaging"
+  ],
+  "dek": "A dredger is working on an ebb tide when a pale streak appears near a seagrass bed. Where should the survey boat sample first? A satellite image can locate the surface feature. Tide records, dredger logs and water samples help establish what caused it and how deep it extends.",
+  "glance": [
+    {
+      "label": "Buyer",
+      "value": "Port environmental manager, dredging contractor or independent water-quality monitor."
+    },
+    {
+      "label": "Decision",
+      "value": "Move the next sampling transect or investigate a change in operating conditions under the project’s agreed monitoring plan."
+    },
+    {
+      "label": "Deliverable",
+      "value": "A time-stamped plume outline with the observed area, cloud and glare masks, sample locations and uncertainty at the boundary."
+    },
+    {
+      "label": "First purchase",
+      "value": "Replay one previous dredging campaign with existing satellite scenes and monitoring logs before ordering new imagery. [1] [2]"
+    }
+  ],
+  "problem": [
+    "A fixed turbidity logger can record the passage of a plume but tells the team little about the water a kilometre to either side. A satellite can show that wider pattern on a clear overpass. A plume near the bed can pass beneath the optically visible layer. Place a transect across the mapped edge and take depth profiles to connect the two observations. [1] [2]",
+    "Gladstone Ports Corporation monitors water quality during dredging as well as ambient harbour conditions. In Western Australia, WAMSI’s synthesis documents a satellite-observed dredging plume at Barrow Island alongside water-quality monitoring sites. These are precedents for investigating an observed feature. A bright patch alone cannot identify the responsible operation. [2] [3]"
+  ],
+  "workflow": [
+    {
+      "title": "Build a tidal baseline",
+      "text": "Select historical scenes from before work and a reference area outside the expected plume path. Group observations by tidal phase, recent rainfall and wind. Record dredging, overflow and placement times separately. A sediment-rich river or tidal resuspension can resemble a project plume. [1] [4]"
+    },
+    {
+      "title": "Retrieve a surface signal",
+      "text": "Sunlight entering the water is absorbed and scattered. Suspended particles scatter light back toward the sensor. Correct measured radiance for atmosphere and surface reflection to estimate water-leaving reflectance. Mask glint, cloud, whitecaps, bright bottom and shoreline mixtures. Red reflectance can support a turbidity retrieval at lower levels; near-infrared can retain sensitivity when the red response starts to saturate. [5]"
+    },
+    {
+      "title": "Calibrate at the overpass",
+      "text": "Take paired turbidity readings and water samples inside, across and outside the feature, recording time, depth and tide. Turbidity is an optical measurement; suspended solids in mg/L require a mass measurement or a locally validated conversion. Dredged sediment may scatter differently from the ambient mixture. Hold out entire sampling dates when evaluating calibration. [1] [5]"
+    },
+    {
+      "title": "Choose the next transect",
+      "text": "Subtract a tide-matched background estimate. Map the contiguous area above a project-agreed screening level, with uncertain edge pixels flagged. Compare the outline with current direction and the timed operations log. Sample where moving the edge within its uncertainty would change the investigation decision. Keep obscured water marked unknown. [1] [2]"
+    }
+  ],
+  "hardware": [
+    {
+      "title": "Instrument and orbit",
+      "text": "Sentinel-2’s Multispectral Instrument records red and near-infrared bands on a 10 m sampling grid. Those bands can distinguish a broad surface plume from surrounding water. A bank, vessel or narrow streak can share a pixel with open water. Specify the minimum feature width the contractor must validate. [5] [6]"
+    },
+    {
+      "title": "Spacecraft to shore",
+      "text": "A dedicated optical mapper would need stable pointing, calibrated detectors, time-tagged attitude, daylight access to the harbour and enough storage and downlink for each imaging strip. On shore, register scenes to a common coastline, apply a water-appropriate atmospheric correction and retain the original footprints, flags and acquisition times. [5] [6]"
+    },
+    {
+      "title": "Field package",
+      "text": "Equip the survey team with a calibrated turbidity probe, depth and position logging, sample bottles and access to a suspended-solids laboratory. Use the tide gauge and current observations to evaluate motion between sampling and overpass. Compare like depths and flag samples outside the agreed time window. [1] [2]"
+    }
+  ],
+  "orbitsCompared": [
+    {
+      "orbit": "LEO",
+      "status": "Available optical archives",
+      "geometry": "Repeated daylight passes give discrete snapshots.",
+      "performance": "Sentinel-2 offers fine coastal detail, but neither the next clear view nor its tidal phase can be guaranteed. A cloud-free image taken after flood tide may show a different feature from a morning transect. [1] [6]",
+      "decision": "Use for spatial screening and schedule field measurements around viable overpasses."
+    },
+    {
+      "orbit": "MEO",
+      "status": "No validated harbour product identified here",
+      "geometry": "At longer range a detector with the same angular sampling covers more water per pixel.",
+      "performance": "Maintaining fine spatial sampling and sufficient signal over dark water would require a different optical and observation design. A moving platform would also need a demonstrated revisit schedule.",
+      "decision": "Require validated water reflectance, usable harbour coverage and delivery times before considering a proposal."
+    },
+    {
+      "orbit": "GEO",
+      "status": "Regional ocean-colour precedent",
+      "geometry": "A geostationary imager can return repeatedly to a fixed region in daylight.",
+      "performance": "GOCI on COMS demonstrated eight-band imaging around Korea at about 500 m. A port entrance may occupy only a few pixels. Frequent views can show a broad feature evolving while narrow dredge tracks remain unresolved. [7]",
+      "decision": "Check the actual field of regard and footprint before requesting a regional time series."
+    }
+  ],
+  "costs": [
+    {
+      "model": "Buy archive data and analysis",
+      "headline": "US$0 for open Sentinel imagery",
+      "unit": "No paid scene minimum. Example covers one harbour and one historical campaign.",
+      "detail": "January 2027 planning estimate: 18 image-analyst hours at US$90 plus eight coastal-scientist hours at US$125 totals US$2,620. This assumes the port provides time-stamped field data and logs. Boat time, lab assays, commercial tasking, tax and emergency turnaround are extra. For commercial scenes request minimum area, cloud terms and a delivery deadline. [6] [8]"
+    },
+    {
+      "model": "Host an ocean-colour instrument",
+      "headline": "Host and instrument prices require quotes",
+      "unit": "One payload, agreed field of view and service term.",
+      "detail": "HICO collected coastal spectra from the International Space Station from 2009 to 2014. That engineering precedent supplies no current USD host tariff or minimum contract. Price optical calibration, pointing access, integration, power, downlink and ground processing separately. Ask how often daylight access would coincide with site operations. [9]"
+    },
+    {
+      "model": "Own a dedicated spacecraft",
+      "headline": "US$153.8 million historical launch benchmark",
+      "unit": "NASA launch-services award for Landsat 9, 2017 US dollars.",
+      "detail": "NASA’s estimate included launch service and related mission costs. It does not price a dedicated coastal mission. Request spacecraft, payload, integration, launch, operations, validation and disposal lines. A smaller mission needs its own quote. Compare cost per usable, field-validated scene over the harbour. [10]"
+    }
+  ],
+  "markets": [
+    {
+      "country": "Australia",
+      "iso": "AU",
+      "latitude": -23.84,
+      "longitude": 151.25,
+      "reason": "Gladstone Ports Corporation documents monitoring of dredging activities and participates in the ambient Port Curtis programme. These two records could support a retrospective comparison if the operator provides dated field observations. [3]"
+    },
+    {
+      "country": "Belgium",
+      "iso": "BE",
+      "latitude": 51.36,
+      "longitude": 3.19,
+      "reason": "Researchers measured currents and turbidity across the outer harbour of Zeebrugge to estimate sediment flux. A local dredging contractor can use such cross-channel profiles to test whether an apparent surface edge persists at operating depth. [11]"
+    }
+  ],
+  "providers": [
+    {
+      "name": "Copernicus Sentinel-2",
+      "status": "Established civil imagery service",
+      "text": "Use the open archive and MSI band documentation to check acquisition geometry, band resolution and available dates before buying new tasking. Local validation determines whether the product can support a quantitative turbidity estimate. [5] [6] [8]"
+    },
+    {
+      "name": "HICO on the ISS",
+      "status": "Completed hosted instrument demonstration",
+      "text": "The instrument operated from 2009 through 2014 and sampled the visible and near-infrared spectrum. Its record demonstrates coastal imaging from a host platform. It is no longer a source of new acquisitions. [9]"
+    },
+    {
+      "name": "Western Australian Marine Science Institution",
+      "status": "Documented field and imagery evidence",
+      "text": "WAMSI’s Barrow Island example shows a plume observed by Japan’s ALOS during dredging. The field programme provides context for interpreting its footprint. A single image gives no duration or cumulative exposure at a reef. [2]"
+    },
+    {
+      "name": "EOMAP",
+      "status": "Commercial project example",
+      "text": "For a Woodside dredging project, the supplier reports delivering maps on average every two days for more than two years. Ask for the distribution of usable intervals at the proposed harbour and the minimum order. The case study gives no current tariff. [1]"
+    }
+  ],
+  "limits": [
+    {
+      "title": "A surface outline can miss the dominant plume",
+      "text": "A dense near-bed layer may create little change in surface colour. Use vertical profiles at the boundary and near sensitive habitat. Avoid reporting a full-depth volume or deposited mass from surface area alone. [1] [11]"
+    },
+    {
+      "title": "Bright water has several explanations",
+      "text": "A shallow sand bank, breaking wave, sediment-laden river or sun glint can create an apparent boundary. Inspect a matching pre-work scene and contrast upstream and downstream samples. The Yangtze Bank image below shows a natural regional sediment signal. [4]"
+    },
+    {
+      "title": "A clear scene is a sample in time",
+      "text": "The optical record omits cloudy intervals and darkness. Report the observed fraction of the work window. Where the project specifies continuous triggers, use the agreed field instrumentation and response procedure. [1] [3]"
+    }
+  ],
+  "pilot": [
+    {
+      "title": "Replay a completed campaign",
+      "text": "Choose one dredging area, one reference area and one sensitive receptor. Request dated lab results, probe calibration records, operation logs and tide records. First count clear acquisitions coincident with operations, then commit to the analysis scope. [1]"
+    },
+    {
+      "title": "Test an independent decision",
+      "text": "Fit the reflectance relationship on selected sampling days and predict turbidity on withheld days. Report bias and error in the field instrument’s units, valid area, and false and missed screening alerts. For a missing or unusable scene, record no decision. [1] [5]"
+    },
+    {
+      "title": "Buy only the coverage that helps",
+      "text": "Ask the field team to choose transects first from the logs alone and then with the maps. Record whether the extra transect finds a verified anomaly, how long the map took to arrive and what the boat trip cost. Procure finer or faster imagery only where that result would change a sampling decision."
+    }
+  ],
+  "conclusion": [
+    "Ask for one map that tells the boat crew where to sample, one profile that checks what the satellite could see and a clear account of the water left unobserved. Those deliverables let a port judge whether repeat imagery earns a place in its monitoring plan."
+  ],
+  "sources": [
+    {
+      "publisher": "EOMAP",
+      "title": "Dredge plume monitoring using satellite-based turbidity mapping",
+      "date": "Woodside project case study",
+      "url": "https://eomap.com/dredge-plume-monitoring-using-satellite-based-turbidity-mapping/",
+      "id": 1
+    },
+    {
+      "publisher": "WAMSI",
+      "title": "Review and consolidation of environmental monitoring data",
+      "date": "July 2019",
+      "url": "https://wamsi.org.au/wp-content/uploads/bsk-pdf-manager/2019/10/Dredging-Science-Final-Report-PROJ-1-Review-and-Consolidation-Environmental-Monitoring-Data-Jones-and-Twomey-July-2019.pdf",
+      "id": 2
+    },
+    {
+      "publisher": "Gladstone Ports Corporation",
+      "title": "Water quality monitoring",
+      "date": "Operator programme",
+      "url": "https://gpcl.com.au/environment/environmental-monitoring/water-quality/",
+      "id": 3
+    },
+    {
+      "publisher": "NASA Earth Observatory",
+      "title": "Sediment fans out over the Yangtze Bank",
+      "date": "February 2024 observation",
+      "url": "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+      "id": 4
+    },
+    {
+      "publisher": "Dogliotti et al.",
+      "title": "A single algorithm to retrieve turbidity from remotely-sensed data in all coastal and estuarine waters",
+      "date": "2015",
+      "url": "https://biblio.naturalsciences.be/library-1/rbins-staff-publications/dogliotti_single_2015",
+      "id": 5
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Sentinel-2 bands and RGB composites",
+      "date": "Instrument documentation",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/UserGuides/Sentinel2BandsComposites.html",
+      "id": 6
+    },
+    {
+      "publisher": "NASA Goddard",
+      "title": "Geostationary Ocean Color Imager",
+      "date": "Instrument overview",
+      "url": "https://science.gsfc.nasa.gov/earth/oceanecology/projects/556/",
+      "id": 7
+    },
+    {
+      "publisher": "Copernicus Data Space Ecosystem",
+      "title": "Open access to Earth observation data",
+      "date": "Access terms",
+      "url": "https://dataspace.copernicus.eu/about",
+      "id": 8
+    },
+    {
+      "publisher": "NASA",
+      "title": "Space station research results: HICO coastal imaging",
+      "date": "2017",
+      "url": "https://www.nasa.gov/wp-content/uploads/2022/03/iss_annual_results_highlights_2017_singlepage_11-9-17.pdf",
+      "id": 9
+    },
+    {
+      "publisher": "NASA",
+      "title": "Launch services contract for Landsat 9",
+      "date": "2017",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-launch-services-contract-for-landsat-9-mission/",
+      "id": 10
+    },
+    {
+      "publisher": "Claeys, Dumon, Lanckneus and Trouw",
+      "title": "Mobile turbidity measurement in access channels to estuarine ports",
+      "date": "September 2001",
+      "url": "https://www.vliz.be/imisdocs/publications/98291.pdf",
+      "id": 11
+    }
+  ],
+  "images": {
+    "hero": {
+      "title": "Hopper dredger at Zeebrugge",
+      "alt": "The trailing suction hopper dredger Pallieter working at the Belgian port of Zeebrugge.",
+      "caption": "Pallieter dredging at Zeebrugge, Belgium. The vessel log can locate a working dredger at overpass time. A field transect tests the water around it.",
+      "source": "https://commons.wikimedia.org/wiki/File:Pallieter_(dredging).jpg",
+      "rights": "CC BY-SA 4.0",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "© Hans Hillewaert. Resized and converted to WebP under the same licence.",
+      "files": [
+        {
+          "src": "/images/atlas/pallieter-zeebrugge-480.webp",
+          "width": 480,
+          "height": 312
+        },
+        {
+          "src": "/images/atlas/pallieter-zeebrugge-900.webp",
+          "width": 900,
+          "height": 585
+        }
+      ]
+    },
+    "evidence": {
+      "title": "Suspended sediment on the Yangtze Bank",
+      "alt": "Satellite view of pale suspended sediment extending offshore from the Chinese coast into darker water.",
+      "caption": "NOAA-20 VIIRS, 12 February 2024. This natural winter plume illustrates why a port needs a tide-matched baseline before attributing bright water to dredging.",
+      "source": "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+      "rights": "NASA informational reuse guidelines",
+      "rightsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "credit": "NASA Earth Observatory, Wanmei Liang. VIIRS data from NASA EOSDIS LANCE, GIBS/Worldview and JPSS. Resized and converted to WebP.",
+      "files": [
+        {
+          "src": "/images/atlas/yangtze-bank-sediment-480.webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "/images/atlas/yangtze-bank-sediment-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    }
+  }
+}
